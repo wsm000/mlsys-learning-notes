@@ -1,0 +1,49 @@
+#!/bin/bash
+# Task5 E4-lite final bench: 4 cells with correct t5_bench.py args (--url / --levels)
+set -u
+export CUDA_HOME=$HOME/cuda-home/usr/local/cuda-12.8
+export CXX=/usr/bin/g++-11
+export TVM_FFI_CACHE_DIR=$HOME/.cache/tvm-ffi
+export PATH=$HOME/mini-sglang/.venv/bin:$HOME/bin:$CUDA_HOME/bin:$HOME/.local/bin:$PATH
+export LD_LIBRARY_PATH=$CUDA_HOME/lib64:${LD_LIBRARY_PATH:-}
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONUNBUFFERED=1
+NV=$HOME/.local/lib/python3.10/site-packages/nvidia
+if [ -d "$NV" ]; then export CPATH=$NV/cublas/include:$NV/cusparse/include:$NV/cusparselt/include:$NV/cusolver/include:$NV/curand/include:$NV/cufft/include:$NV/nvjitlink/include:$NV/cudnn/include:$NV/cuda_runtime/include; fi
+PY=$HOME/mini-sglang/.venv/bin/python
+MODEL=$HOME/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca
+EV=$HOME/minisgl-task5-evidence
+killport() {
+  local p
+  for p in $(ss -tlnp 2>/dev/null | grep -oP 'pid=\K[0-9]+' | sort -u); do kill -9 $p 2>/dev/null; done
+  pkill -9 -f 'minisgl --model' 2>/dev/null
+  pkill -9 -f 'multiprocessing.spawn' 2>/dev/null
+  sleep 3
+}
+run_cell() {
+  local ATTNS=$1 G=$2 PORT=$3
+  local TAG=attn-$(echo $ATTNS | tr ',' '-')-g$G
+  echo "########## $TAG (port $PORT) ##########"
+  killport
+  $PY -m minisgl --model "$MODEL" --port $PORT --attn "$ATTNS" --cuda-graph-max-bs $G \
+      --max-running-requests 256 --cache-type naive --memory-ratio 0.5 > $EV/server_$TAG.log 2>&1 &
+  local SRV=$! READY=0 i code
+  for i in $(seq 1 150); do
+    code=$(curl -s -m 2 -o /dev/null -w "%{http_code}" "http://127.0.0.1:$PORT/v1" 2>/dev/null)
+    [ "$code" = "200" ] && { READY=1; break; }
+    kill -0 $SRV 2>/dev/null || { echo SERVER_DIED; break; }
+    sleep 1
+  done
+  grep -aE 'Auto-selected|hybrid|Allocating|capturing CUDA graphs with sizes' $EV/server_$TAG.log | sed -e 's/\x1b\[[0-9;]*m//g' | tail -3
+  if [ "$READY" = "1" ]; then
+    $PY $HOME/minisgl-task5-work/t5_bench.py --url http://127.0.0.1:$PORT --tag $TAG \
+        --mode single --in-len 128 --out-len 64 --reps 3 --out-json $EV/bench_$TAG.json 2>&1 | grep -E 'T5|ROW'
+    $PY $HOME/minisgl-task5-work/t5_bench.py --url http://127.0.0.1:$PORT --tag $TAG \
+        --mode conc --in-len 128 --out-len 64 --reps 2 --levels 1,8 --out-json $EV/benchc_$TAG.json 2>&1 | grep -E 'T5|ROW'
+  fi
+  killport
+}
+run_cell fa    0  2051
+run_cell fa    32 2052
+run_cell fa,fi 0  2053
+run_cell fa,fi 32 2054
+echo E4BENCH_DONE

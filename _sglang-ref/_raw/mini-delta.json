@@ -1,0 +1,496 @@
+{
+ "tally": {
+  "SAME": 118,
+  "DIFF": 2,
+  "LOCAL_ONLY": 1
+ },
+ "upOnly": [
+  ".dockerignore"
+ ],
+ "rows": [
+  {
+   "p": ".gitignore",
+   "status": "SAME"
+  },
+  {
+   "p": ".pre-commit-config.yaml",
+   "status": "SAME"
+  },
+  {
+   "p": "assets/logo.png",
+   "status": "SAME"
+  },
+  {
+   "p": "benchmark/offline/bench.py",
+   "status": "SAME"
+  },
+  {
+   "p": "benchmark/offline/bench_wildchat.py",
+   "status": "SAME"
+  },
+  {
+   "p": "benchmark/online/bench_qwen.py",
+   "status": "SAME"
+  },
+  {
+   "p": "benchmark/online/bench_simple.py",
+   "status": "SAME"
+  },
+  {
+   "p": "Dockerfile",
+   "status": "SAME"
+  },
+  {
+   "p": "docs/features.md",
+   "status": "SAME"
+  },
+  {
+   "p": "docs/structures.md",
+   "status": "SAME"
+  },
+  {
+   "p": "LICENSE",
+   "status": "SAME"
+  },
+  {
+   "p": "pyproject.toml",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/attention/base.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/attention/fa.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/attention/fi.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/attention/trtllm.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/attention/utils.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/attention/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/benchmark/client.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/benchmark/perf.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/core.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/distributed/impl.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/distributed/info.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/distributed/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/engine/config.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/engine/engine.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/engine/graph.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/engine/sample.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/engine/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/env.py",
+   "status": "DIFF"
+  },
+  {
+   "p": "python/minisgl/kernel/csrc/include/minisgl/nccl227.h",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/csrc/include/minisgl/tensor.h",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/csrc/include/minisgl/utils.cuh",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/csrc/include/minisgl/utils.h",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/csrc/include/minisgl/warp.cuh",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/csrc/jit/index.cu",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/csrc/jit/store.cu",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/csrc/src/pynccl.cu",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/csrc/src/radix.cpp",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/csrc/src/tensor.cpp",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/index.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/moe_impl.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/pynccl.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/radix.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/store.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/tensor.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/triton/fused_moe.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/utils.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kernel/__main__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kvcache/base.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kvcache/mha_pool.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kvcache/naive_cache.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kvcache/radix_cache.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/kvcache/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/layers/activation.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/layers/attention.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/layers/base.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/layers/embedding.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/layers/linear.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/layers/moe.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/layers/norm.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/layers/rotary.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/layers/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/llm/llm.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/llm/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/message/backend.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/message/frontend.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/message/tokenizer.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/message/utils.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/message/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/base.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/config.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/llama.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/mistral.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/qwen2.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/qwen3.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/qwen3_moe.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/register.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/utils.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/weight.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/models/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/moe/base.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/moe/fused.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/moe/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/scheduler/cache.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/scheduler/config.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/scheduler/decode.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/scheduler/io.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/scheduler/prefill.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/scheduler/scheduler.py",
+   "status": "DIFF"
+  },
+  {
+   "p": "python/minisgl/scheduler/table.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/scheduler/utils.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/scheduler/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/server/api_server.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/server/args.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/server/launch.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/server/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/shell.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/tokenizer/detokenize.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/tokenizer/server.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/tokenizer/tokenize.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/tokenizer/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/utils/arch.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/utils/hf.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/utils/logger.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/utils/misc.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/utils/mp.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/utils/registry.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/utils/torch_utils.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/utils/__init__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "python/minisgl/__main__.py",
+   "status": "SAME"
+  },
+  {
+   "p": "README.md",
+   "status": "SAME"
+  },
+  {
+   "p": "tests/core/test_cache_allocate.py",
+   "status": "SAME"
+  },
+  {
+   "p": "tests/core/test_scheduler.py",
+   "status": "SAME"
+  },
+  {
+   "p": "tests/core/test_scheduler_overlap.py",
+   "status": "LOCAL_ONLY"
+  },
+  {
+   "p": "tests/kernel/test_comm.py",
+   "status": "SAME"
+  },
+  {
+   "p": "tests/kernel/test_index.py",
+   "status": "SAME"
+  },
+  {
+   "p": "tests/kernel/test_store.py",
+   "status": "SAME"
+  },
+  {
+   "p": "tests/kernel/test_tensor.py",
+   "status": "SAME"
+  },
+  {
+   "p": "tests/misc/test_serialize.py",
+   "status": "SAME"
+  }
+ ]
+}

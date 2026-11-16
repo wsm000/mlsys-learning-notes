@@ -1,0 +1,14 @@
+{
+ "mode": "single",
+ "tag": "attn-fa-fi-g32",
+ "in_len": 128,
+ "out_len": 64,
+ "reps": 3,
+ "ok": 3,
+ "ttft_ms_median": 15.5,
+ "ttft_ms_min": 14.93,
+ "ttft_ms_max": 71.3,
+ "tpot_ms_median": 1.9285,
+ "latency_ms_median": 136.99,
+ "errors": []
+}

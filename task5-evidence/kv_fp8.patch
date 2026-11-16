@@ -1,0 +1,231 @@
+Only in /home/simin/minisgl-task5-work/python/minisgl/attention: fp8kv.py
+diff -ru /home/simin/mini-sglang/python/minisgl/attention/__init__.py /home/simin/minisgl-task5-work/python/minisgl/attention/__init__.py
+--- /home/simin/mini-sglang/python/minisgl/attention/__init__.py	2026-10-25 19:25:52.522099667 +0800
++++ /home/simin/minisgl-task5-work/python/minisgl/attention/__init__.py	2026-11-15 21:23:33.234155833 +0800
+@@ -61,11 +61,22 @@
+             logger.info(f"Using hybrid attention backend: prefill={p_backend}, decode={d_backend}")
+             p_backend = create_attention_backend(p_backend, config)
+             d_backend = create_attention_backend(d_backend, config)
+-            return HybridBackend(p_backend, d_backend)
++            return _maybe_wrap_fp8(HybridBackend(p_backend, d_backend))
+         backend = p_backend  # both are the same, fall through to single backend
+         logger.warning(f"P/D attention backends are the same: {backend}, using single backend.")
+ 
+-    return SUPPORTED_ATTENTION_BACKENDS[backend](config)
++    return _maybe_wrap_fp8(SUPPORTED_ATTENTION_BACKENDS[backend](config))
++
++
++def _maybe_wrap_fp8(backend: BaseAttnBackend) -> BaseAttnBackend:
++    """Task5 experiment hook: serve the bf16 backend from an fp8 KV cache pool."""
++    from minisgl.env import ENV
++
++    if not ENV.KV_FP8.value:
++        return backend
++    from .fp8kv import wrap_fp8kv_backend
++
++    return wrap_fp8kv_backend(backend)
+ 
+ 
+ __all__ = [
+Only in /home/simin/minisgl-task5-work/python/minisgl/attention/__pycache__: fp8kv.cpython-310.pyc
+Binary files /home/simin/mini-sglang/python/minisgl/attention/__pycache__/__init__.cpython-310.pyc and /home/simin/minisgl-task5-work/python/minisgl/attention/__pycache__/__init__.cpython-310.pyc differ
+diff -ru /home/simin/mini-sglang/python/minisgl/engine/engine.py /home/simin/minisgl-task5-work/python/minisgl/engine/engine.py
+--- /home/simin/mini-sglang/python/minisgl/engine/engine.py	2026-10-25 19:25:53.008099343 +0800
++++ /home/simin/minisgl-task5-work/python/minisgl/engine/engine.py	2026-11-15 21:23:33.234155833 +0800
+@@ -147,13 +147,23 @@
+ 
+     def _determine_num_pages(self, old_free_memory: int, config: EngineConfig) -> int:
+         new_free_memory = self._sync_get_memory()[1]
++        from minisgl.env import ENV
++
++        local_kv_heads = div_even(
++            config.model_config.num_kv_heads, config.tp_info.size, allow_replicate=True
++        )
++        # Task5 experiment: e4m3 halves the payload byte, but the per-(token, kv_head)
++        # fp32 scales still cost 2 * 4 bytes per token per layer.
++        kv_itemsize = 1 if ENV.KV_FP8.value else self.dtype.itemsize
++        scale_bytes_per_page = 2 * local_kv_heads * 4 * config.page_size if ENV.KV_FP8.value else 0
+         cache_per_page = (
+             2  # key + value
+             * config.model_config.head_dim
+-            * div_even(config.model_config.num_kv_heads, config.tp_info.size, allow_replicate=True)
++            * local_kv_heads
+             * config.page_size
+-            * self.dtype.itemsize
++            * kv_itemsize
+             * config.model_config.num_layers
++            + scale_bytes_per_page * config.model_config.num_layers
+         )
+         num_pages = config.num_page_override
+         if num_pages is None:
+Binary files /home/simin/mini-sglang/python/minisgl/engine/__pycache__/engine.cpython-310.pyc and /home/simin/minisgl-task5-work/python/minisgl/engine/__pycache__/engine.cpython-310.pyc differ
+diff -ru /home/simin/mini-sglang/python/minisgl/env.py /home/simin/minisgl-task5-work/python/minisgl/env.py
+--- /home/simin/mini-sglang/python/minisgl/env.py	2026-10-31 15:21:22.188666789 +0800
++++ /home/simin/minisgl-task5-work/python/minisgl/env.py	2026-11-15 21:23:33.233155827 +0800
+@@ -73,6 +73,12 @@
+     SCHEDULER_TRACE_MEMORY = EnvBool(False)
+     PYNCCL_MAX_BUFFER_SIZE = EnvMem(1024**3)
+ 
++    # ---- Task5 experiment: fp8 (e4m3) KV cache, read back with an unfused dequant ----
++    KV_FP8 = EnvBool(False)                  # MINISGL_KV_FP8=1
++    KV_FP8_NATIVE = EnvBool(False)           # MINISGL_KV_FP8_NATIVE=1 -> hunt for a fused fp8 path
++    KV_FP8_STAGING_TOKENS = EnvInt(65536)    # MINISGL_KV_FP8_STAGING_TOKENS
++
++
+     def __new__(cls):
+         # single instance
+         if cls._instance is None:
+diff -ru /home/simin/mini-sglang/python/minisgl/kvcache/__init__.py /home/simin/minisgl-task5-work/python/minisgl/kvcache/__init__.py
+--- /home/simin/mini-sglang/python/minisgl/kvcache/__init__.py	2026-10-25 19:25:55.039097991 +0800
++++ /home/simin/minisgl-task5-work/python/minisgl/kvcache/__init__.py	2026-11-15 21:23:33.234155833 +0800
+@@ -31,6 +31,21 @@
+     dtype: torch.dtype,
+     device: torch.device,
+ ) -> BaseKVCachePool:
++    from minisgl.env import ENV
++
++    if ENV.KV_FP8.value:
++        from .mha_pool import FP8MHAKVCache
++
++        return FP8MHAKVCache(
++            num_kv_heads=model_config.num_kv_heads,
++            num_pages=num_pages,
++            page_size=page_size,
++            num_layers=model_config.num_layers,
++            head_dim=model_config.head_dim,
++            device=device,
++            dtype=dtype,
++        )
++
+     from .mha_pool import MHAKVCache  # TODO: support other variants (e.g. MLA)
+ 
+     return MHAKVCache(
+diff -ru /home/simin/mini-sglang/python/minisgl/kvcache/mha_pool.py /home/simin/minisgl-task5-work/python/minisgl/kvcache/mha_pool.py
+--- /home/simin/mini-sglang/python/minisgl/kvcache/mha_pool.py	2026-10-25 19:25:54.894098087 +0800
++++ /home/simin/minisgl-task5-work/python/minisgl/kvcache/mha_pool.py	2026-11-15 21:23:33.235155838 +0800
+@@ -66,3 +66,122 @@
+     @property
+     def num_layers(self) -> int:
+         return self._num_layers
++
++
++FP8_E4M3_MAX = 448.0
++
++
++class FP8MHAKVCache(BaseKVCachePool):
++    """KV cache stored as float8_e4m3 with a per-(token, kv_head) dynamic scale.
++
++    Deliberately *unfused*: the dequant_to() helper is a plain gather + elementwise
++    rescale that materialises bf16 K/V into a staging buffer before the attention
++    kernel runs, i.e. the configuration the SGLang docs warn about (dequant not
++    fused into the attention operator).
++    """
++
++    def __init__(
++        self,
++        num_kv_heads: int,
++        num_layers: int,
++        head_dim: int,
++        num_pages: int,
++        page_size: int,
++        dtype: torch.dtype,
++        device: torch.device,
++    ) -> None:
++        tp_info = get_tp_info()
++        local_kv_heads = div_even(num_kv_heads, tp_info.size, allow_replicate=True)
++        self._kv_buffer = torch.empty(
++            (2, num_layers, num_pages, page_size, local_kv_heads, head_dim),
++            device=device,
++            dtype=torch.float8_e4m3fn,
++        )
++        self._k_buffer = self._kv_buffer[0]
++        self._v_buffer = self._kv_buffer[1]
++        num_tokens = num_pages * page_size
++        # per (k/v, layer, token, kv_head) fp32 scale -> 2 * 4 bytes per token per layer
++        self._scale = torch.zeros(
++            (2, num_layers, num_tokens, local_kv_heads), device=device, dtype=torch.float32
++        )
++        self._k_scale = self._scale[0]
++        self._v_scale = self._scale[1]
++        self._num_layers = num_layers
++        self._num_pages = num_pages
++        self._page_size = page_size
++        self._local_kv_heads = local_kv_heads
++        self._head_dim = head_dim
++        self._device = device
++        self._storage_shape = (num_tokens, local_kv_heads, head_dim)
++        self.num_kv_heads_total = num_kv_heads
++
++    @property
++    def num_pages(self) -> int:
++        return self._num_pages
++
++    @property
++    def page_size(self) -> int:
++        return self._page_size
++
++    @property
++    def local_kv_heads(self) -> int:
++        return self._local_kv_heads
++
++    @property
++    def head_dim(self) -> int:
++        return self._head_dim
++
++    def k_cache(self, index: int) -> torch.Tensor:
++        return self._k_buffer[index]
++
++    def v_cache(self, index: int) -> torch.Tensor:
++        return self._v_buffer[index]
++
++    @staticmethod
++    def _quant_store(buf, scale, x, index) -> None:
++        amax = x.float().abs().amax(dim=-1).clamp_min(1e-12)
++        s = amax / FP8_E4M3_MAX
++        q = (x.float() / s.unsqueeze(-1)).clamp(-FP8_E4M3_MAX, FP8_E4M3_MAX)
++        buf[index] = q.to(torch.float8_e4m3fn)
++        scale[index] = s
++
++    def store_kv(
++        self, k: torch.Tensor, v: torch.Tensor, out_loc: torch.Tensor, layer_id: int
++    ) -> None:
++        h, d = self._local_kv_heads, self._head_dim
++        kk = k.reshape(-1, h, d)
++        vv = v.reshape(-1, h, d)
++        self._quant_store(
++            self._k_buffer[layer_id].view(self._storage_shape), self._k_scale[layer_id], kk, out_loc
++        )
++        self._quant_store(
++            self._v_buffer[layer_id].view(self._storage_shape), self._v_scale[layer_id], vv, out_loc
++        )
++
++    def dequant_to(self, layer_id: int, src, dst, dst_k: torch.Tensor, dst_v: torch.Tensor) -> None:
++        """Gather fp8 slots [src] and write bf16 K/V into slots [dst] of the staging pool."""
++        for buf, sc, out in (
++            (self._k_buffer[layer_id], self._k_scale[layer_id], dst_k),
++            (self._v_buffer[layer_id], self._v_scale[layer_id], dst_v),
++        ):
++            val = buf.view(self._storage_shape)[src].float()
++            val *= sc[src].unsqueeze(-1)
++            out[dst] = val.to(torch.bfloat16)
++
++    @property
++    def device(self) -> torch.device:
++        return self._device
++
++    @property
++    def dtype(self) -> torch.dtype:
++        return self._kv_buffer.dtype
++
++    @property
++    def num_layers(self) -> int:
++        return self._num_layers
++
++    def payload_bytes(self) -> int:
++        return self._kv_buffer.numel() * self._kv_buffer.element_size()
++
++    def scale_bytes(self) -> int:
++        return self._scale.numel() * self._scale.element_size()
+Binary files /home/simin/mini-sglang/python/minisgl/kvcache/__pycache__/__init__.cpython-310.pyc and /home/simin/minisgl-task5-work/python/minisgl/kvcache/__pycache__/__init__.cpython-310.pyc differ
+Binary files /home/simin/mini-sglang/python/minisgl/kvcache/__pycache__/mha_pool.cpython-310.pyc and /home/simin/minisgl-task5-work/python/minisgl/kvcache/__pycache__/mha_pool.cpython-310.pyc differ
+Binary files /home/simin/mini-sglang/python/minisgl/__pycache__/env.cpython-310.pyc and /home/simin/minisgl-task5-work/python/minisgl/__pycache__/env.cpython-310.pyc differ

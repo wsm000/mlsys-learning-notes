@@ -1,0 +1,140 @@
+{
+ "mode": "conc",
+ "tag": "bf16_nograph",
+ "in_len": 4096,
+ "out_len": 16,
+ "levels": [
+  {
+   "level": 1,
+   "ok": 1,
+   "fail": 0,
+   "wall_s": 0.201,
+   "max_overlap": 1,
+   "ttft_ms_median": 78.3,
+   "ttft_ms_max": 78.3,
+   "tpot_ms_median": 8.152,
+   "tokens_per_s": 79.6,
+   "errors": []
+  },
+  {
+   "level": 2,
+   "ok": 2,
+   "fail": 0,
+   "wall_s": 0.282,
+   "max_overlap": 2,
+   "ttft_ms_median": 114.4,
+   "ttft_ms_max": 151.7,
+   "tpot_ms_median": 11.111,
+   "tokens_per_s": 113.4,
+   "errors": []
+  },
+  {
+   "level": 4,
+   "ok": 4,
+   "fail": 0,
+   "wall_s": 0.358,
+   "max_overlap": 4,
+   "ttft_ms_median": 182.9,
+   "ttft_ms_max": 222.2,
+   "tpot_ms_median": 11.498,
+   "tokens_per_s": 179.0,
+   "errors": []
+  },
+  {
+   "level": 8,
+   "ok": 8,
+   "fail": 0,
+   "wall_s": 0.552,
+   "max_overlap": 8,
+   "ttft_ms_median": 271.5,
+   "ttft_ms_max": 412.1,
+   "tpot_ms_median": 18.321,
+   "tokens_per_s": 231.8,
+   "errors": []
+  },
+  {
+   "level": 12,
+   "ok": 12,
+   "fail": 0,
+   "wall_s": 0.744,
+   "max_overlap": 12,
+   "ttft_ms_median": 366.0,
+   "ttft_ms_max": 604.9,
+   "tpot_ms_median": 24.729,
+   "tokens_per_s": 258.0,
+   "errors": []
+  },
+  {
+   "level": 16,
+   "ok": 16,
+   "fail": 0,
+   "wall_s": 0.955,
+   "max_overlap": 16,
+   "ttft_ms_median": 457.8,
+   "ttft_ms_max": 784.4,
+   "tpot_ms_median": 32.388,
+   "tokens_per_s": 268.0,
+   "errors": []
+  },
+  {
+   "level": 20,
+   "ok": 20,
+   "fail": 0,
+   "wall_s": 1.176,
+   "max_overlap": 20,
+   "ttft_ms_median": 553.8,
+   "ttft_ms_max": 984.9,
+   "tpot_ms_median": 40.403,
+   "tokens_per_s": 272.0,
+   "errors": []
+  },
+  {
+   "level": 24,
+   "ok": 24,
+   "fail": 0,
+   "wall_s": 1.511,
+   "max_overlap": 23,
+   "ttft_ms_median": 650.8,
+   "ttft_ms_max": 1365.3,
+   "tpot_ms_median": 45.292,
+   "tokens_per_s": 254.1,
+   "errors": []
+  },
+  {
+   "level": 32,
+   "ok": 32,
+   "fail": 0,
+   "wall_s": 1.917,
+   "max_overlap": 23,
+   "ttft_ms_median": 843.6,
+   "ttft_ms_max": 1762.7,
+   "tpot_ms_median": 35.116,
+   "tokens_per_s": 267.1,
+   "errors": []
+  },
+  {
+   "level": 48,
+   "ok": 48,
+   "fail": 0,
+   "wall_s": 2.876,
+   "max_overlap": 23,
+   "ttft_ms_median": 1425.9,
+   "ttft_ms_max": 2736.0,
+   "tpot_ms_median": 36.403,
+   "tokens_per_s": 267.0,
+   "errors": []
+  },
+  {
+   "level": 64,
+   "ok": 64,
+   "fail": 0,
+   "wall_s": 3.669,
+   "max_overlap": 23,
+   "ttft_ms_median": 1796.3,
+   "ttft_ms_max": 3443.4,
+   "tpot_ms_median": 23.855,
+   "tokens_per_s": 279.1,
+   "errors": []
+  }
+ ]
+}

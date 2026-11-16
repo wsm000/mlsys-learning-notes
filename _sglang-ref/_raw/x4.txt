@@ -1,0 +1,740 @@
+########## FULL python/sglang/srt/arg_groups/fields/spec.py (305 lines)
+    1|"""Config fields of the ``spec`` namespace."""
+    2|
+    3|from __future__ import annotations
+    4|
+    5|import argparse
+    6|from typing import (
+    7|    Literal,
+    8|    Optional,
+    9|)
+   10|
+   11|import msgspec
+   12|
+   13|from sglang.srt.arg_groups.arg_utils import (
+   14|    A,
+   15|    Arg,
+   16|)
+   17|from sglang.srt.arg_groups.choices import (
+   18|    LOAD_FORMAT_CHOICES,
+   19|    MOE_RUNNER_BACKEND_CHOICES,
+   20|    QUANTIZATION_CHOICES,
+   21|)
+   22|
+   23|
+   24|class Spec(msgspec.Struct):
+   25|    """Namespace ``spec``."""
+   26|
+   27|    _NS_PATH = "spec"
+   28|    # -------------------------------------------------------------------------
+   29|    # Speculative decoding
+   30|    # -------------------------------------------------------------------------
+   31|    speculative_algorithm: A[
+   32|        Optional[str],
+   33|        "Speculative algorithm. Builtins: EAGLE, EAGLE3, NEXTN, STANDALONE, NGRAM, DFLASH, DSPARK, UNO. Or any name registered via `SpeculativeAlgorithm.register`.",
+   34|    ] = None
+   35|    uno_lora_path: A[Optional[str], "Path to the UNO draft LoRA checkpoint."] = None
+   36|    speculative_draft_model_path: A[
+   37|        Optional[str],
+   38|        Arg(
+   39|            help="The path of the draft model weights. This can be a local folder or a Hugging Face repo ID.",
+   40|            aliases=["--speculative-draft-model"],
+   41|        ),
+   42|    ] = None
+   43|    speculative_boundary_reduction: A[
+   44|        Literal["ar", "rs", "rsv", "rs+rsv"],
+   45|        Arg(no_cli=True, resolvable=True),
+   46|    ] = "rs+rsv"
+   47|    speculative_draft_model_revision: A[
+   48|        Optional[str],
+   49|        "The specific draft model version to use. It can be a branch name, a tag name, or a commit id. If unspecified, will use the default version.",
+   50|    ] = None
+   51|    speculative_draft_load_format: A[
+   52|        Optional[str],
+   53|        Arg(
+   54|            help="The format of the draft model weights to load. If not specified, will use the same format as --load-format. Use 'dummy' to initialize draft model weights with random values for profiling.",
+   55|            choices=LOAD_FORMAT_CHOICES,
+   56|        ),
+   57|    ] = None
+   58|    speculative_num_steps: A[
+   59|        Optional[int],
+   60|        "The number of steps sampled from draft model in Speculative Decoding.",
+   61|    ] = None
+   62|    speculative_eagle_topk: A[
+   63|        Optional[int],
+   64|        "The number of tokens sampled from the draft model in eagle2 each step.",
+   65|    ] = None
+   66|    speculative_num_draft_tokens: A[
+   67|        Optional[int],
+   68|        "The number of tokens sampled from the draft model in Speculative Decoding.",
+   69|    ] = None
+   70|    speculative_dflash_block_size: A[
+   71|        Optional[int],
+   72|        "DFLASH only. Block size (verify window length). Alias of --speculative-num-draft-tokens for DFLASH.",
+   73|    ] = None
+   74|    speculative_domino_candidate_pool_size: A[
+   75|        int,
+   76|        "Domino only. Size of the approximate block-shared base-logit candidate pool. Set to 0 to score the full vocabulary.",
+   77|    ] = 2048
+   78|    speculative_dspark_block_size: A[
+   79|        Optional[int],
+   80|        "DSPARK only. Draft block size gamma (number of proposed draft tokens). The verify window is gamma + 1, so this sets --speculative-num-draft-tokens = gamma + 1. Omit to auto-infer gamma from the draft checkpoint block_size.",
+   81|    ] = None
+   82|    speculative_dspark_sps_table_path: A[
+   83|        Optional[str],
+   84|        "DSPARK only. Path to a pre-profiled SPS cost table (JSON) built offline with "
+   85|        "sglang.benchmark.dspark_sps_profiler, consumed by the ragged-verify "
+   86|        "scheduler (cap-accept / compact). Omit for an uninitialized flat "
+   87|        "constant-SPS table: the budget degenerates to verify-all (zero throughput "
+   88|        "gain by itself).",
+   89|    ] = None
+   90|    speculative_dspark_confidence_sts_path: A[
+   91|        Optional[str],
+   92|        "DSPARK only. Optional path to a per-position STS (sequential temperature "
+   93|        "scaling) calibration JSON, fit offline with sglang.benchmark.dspark_sts_fit. "
+   94|        "Calibrates the confidence-head survival probabilities the ragged-verify "
+   95|        "scheduler consumes. Omit to use identity (no calibration); losslessness is "
+   96|        "unaffected either way.",
+   97|    ] = None
+   98|    speculative_dspark_align_verify_tokens_to_graph_tier: A[
+   99|        bool,
+  100|        "DSPARK compact ragged-verify only. Fill the per-request verify lengths so "
+  101|        "the total verify-token count reaches the cuda-graph tier the forward is "
+  102|        "already padded to: round the dp-max scheduled total up to the captured "
+  103|        "token bucket and let the top-k allocator admit that many real draft tokens "
+  104|        "(confidence-ordered). This recovers the padding the forward pays for anyway "
+  105|        "-- both the cuda-graph bucket round-up and the dp cross-rank max -- turning "
+  106|        "it into extra real verification at the same step time. Off by default; when "
+  107|        "off the schedule is byte-for-byte unchanged.",
+  108|    ] = False
+  109|    speculative_accept_threshold_single: A[
+  110|        float,
+  111|        "Accept a draft token if its probability in the target model is greater than this threshold.",
+  112|    ] = 1.0
+  113|    speculative_accept_threshold_acc: A[
+  114|        float,
+  115|        "The accept probability of a draft token is raised from its target probability p to min(1, p / threshold_acc).",
+  116|    ] = 1.0
+  117|    speculative_use_rejection_sampling: A[
+  118|        bool, "Use rejection sampling for speculative decoding (requires topk=1)."
+  119|    ] = False
+  120|    speculative_use_block_verification: A[
+  121|        bool,
+  122|        "Use block verification for EAGLE/EAGLE3/NEXTN (requires topk=1) or for "
+  123|        "sampled DFLASH/DSPARK drafts, on CUDA or ROCm.",
+  124|    ] = False
+  125|    speculative_token_map: A[
+  126|        Optional[str],
+  127|        "The path of the draft model's small vocab table.",
+  128|    ] = None
+  129|    speculative_attention_mode: A[
+  130|        str,
+  131|        Arg(
+  132|            help="Attention backend for speculative decoding operations (both target verify and draft extend). Can be one of 'prefill' (default) or 'decode'.",
+  133|            choices=["prefill", "decode"],
+  134|            resolvable=True,
+  135|        ),
+  136|    ] = "prefill"
+  137|    speculative_draft_attention_backend: A[
+  138|        Optional[str],
+  139|        Arg(
+  140|            help="Attention backend for speculative decoding drafting.",
+  141|            resolvable=True,
+  142|        ),
+  143|    ] = None
+  144|    speculative_dsa_topk_backend: A[
+  145|        str,
+  146|        Arg(
+  147|            help="DSA indexer top-k backend for speculative draft workers. Options: 'sgl-kernel', 'torch', 'flashinfer'. The 'torch' backend currently requires SGLANG_DSA_FUSE_TOPK=false.",
+  148|            choices=["sgl-kernel", "torch", "flashinfer"],
+  149|        ),
+  150|    ] = "sgl-kernel"
+  151|    speculative_draft_kv_cache_dtype: A[
+  152|        Optional[str],
+  153|        Arg(
+  154|            help="KV cache dtype for the speculative draft model only. The draft pool is "
+  155|            "allocated with one slot per target token (draft and target share a slot index "
+  156|            "space), so for a small draft it can still rival the target pool: a 5-layer "
+  157|            "DFLASH draft costs 10240 bytes/token in bf16. Setting fp8_e4m3 halves the draft "
+  158|            "pool; the saving shows up as free device memory, so raise "
+  159|            "--mem-fraction-static to convert it into KV capacity. Default follows "
+  160|            "--kv-cache-dtype.",
+  161|            choices=["auto", "fp8_e5m2", "fp8_e4m3", "bf16", "bfloat16"],
+  162|            resolvable=True,
+  163|        ),
+  164|    ] = None
+  165|    speculative_dspark_lm_head_dtype: A[
+  166|        Optional[str],
+  167|        Arg(
+  168|            help="DSPARK only. Quantized dtype for the draft's projection through the "
+  169|            "target lm_head; the weight is quantized once and cached (about one extra "
+  170|            "byte per lm_head parameter). 'fp8' runs torch._scaled_mm and requires "
+  171|            "gfx95x; 'mxfp8' runs FlashInfer's CuTe DSL mm_mxfp8 and requires "
+  172|            "Blackwell. Target verify logits are unaffected. Default keeps the "
+  173|            "lm_head's own dtype.",
+  174|            choices=["fp8", "mxfp8"],
+  175|            resolvable=True,
+  176|        ),
+  177|    ] = None
+  178|    speculative_draft_window_size: A[
+  179|        Optional[int],
+  180|        "Sliding window size for the draft model. Honored by Llama EAGLE-3 (`LlamaForCausalLMEagle3`), DFLASH, and the built-in EAGLE/MTP draft-decode path on the Triton and FlashInfer draft backends; other EAGLE-3 backends (e.g. MLA-based drafters) silently ignore it. For Llama EAGLE-3, the drafter only attends to the most recent N keys (verifier hidden states + its own outputs); the verifier is unaffected. For DFLASH, the draft worker keeps a recent target-token window in its local KV cache (paged backends may retain up to one extra page on the left for alignment). For the built-in EAGLE/MTP draft, each draft-decode step attends to a --speculative-draft-sink-size sink plus the most recent N tokens, leaving the target verify pass unchanged; it is ignored (with a warning) if the draft model has a native sliding window of its own. Default is full attention/context.",
+  181|    ] = None
+  182|    speculative_dflash_draft_kv_ring: A[
+  183|        bool,
+  184|        Arg(
+  185|            help="(Resolved) A DFLASH draft keeps its KV in a per-request ring of "
+  186|            "window + verify-block rows. On for an all-sliding-window MLA draft on "
+  187|            "trtllm_mla / cutedsl_mla unless SGLANG_ENABLE_DFLASH_DRAFT_KV_RING=0.",
+  188|            no_cli=True,
+  189|            resolvable=True,
+  190|        ),
+  191|    ] = False
+  192|    speculative_draft_sink_size: A[
+  193|        Optional[int],
+  194|        "Number of leading 'attention sink' tokens the draft always attends to, in addition to the --speculative-draft-window-size recent window (StreamingLLM-style). Honored only by the built-in EAGLE/MTP draft-decode path on the Triton and FlashInfer draft backends; the Llama EAGLE-3 and DFLASH windows ignore it. 0/unset => pure recent window. Requires --speculative-draft-window-size.",
+  195|    ] = None
+  196|    speculative_moe_runner_backend: A[
+  197|        Optional[str],
+  198|        Arg(
+  199|            help="Choose the runner backend for MoE in speculative decoding. Defaults to --moe-runner-backend, except flashinfer_megamoe defaults the draft to flashinfer_trtllm (draft layers are typically unquantized, which flashinfer_megamoe's global-expert-id dispatch doesn't support).",
+  200|            choices=MOE_RUNNER_BACKEND_CHOICES,
+  201|            resolvable=True,
+  202|        ),
+  203|    ] = None
+  204|    speculative_moe_a2a_backend: A[
+  205|        Optional[str],
+  206|        Arg(
+  207|            help="Choose the backend for MoE A2A in speculative decoding. Defaults to --moe-a2a-backend, except flashinfer_megamoe defaults the draft to none (draft layers are typically unquantized, which flashinfer_megamoe's global-expert-id dispatch doesn't support). ascend_ops is supported on NPU and uses --moe-ascend-ops-config. 'flashinfer' is a deprecated alias for 'flashinfer_nvlink_one_sided'.",
+  208|            choices=[
+  209|                "none",
+  210|                "deepep",
+  211|                "mooncake",
+  212|                "nixl",
+  213|                "mori",
+  214|                "ascend_fuseep",
+  215|                "flashinfer_nvlink_one_sided",
+  216|                "flashinfer",  # Deprecated alias for "flashinfer_nvlink_one_sided"
+  217|                "megamoe",
+  218|                "deepep_v2",
+  219|                "pplx",
+  220|                "ascend_ops",
+  221|            ],
+  222|            resolvable=True,
+  223|        ),
+  224|    ] = None
+  225|    speculative_enable_w4a4_mxfp4_megamoe: A[
+  226|        Optional[bool],
+  227|        Arg(
+  228|            help="Whether the draft model's MXFP4 MegaMoE layers use the W4A4 "
+  229|            "mxf4xmxf4 MMA type (see --enable-w4a4-mxfp4-megamoe). Pass "
+  230|            "--no-speculative-enable-w4a4-mxfp4-megamoe to keep the draft on "
+  231|            "fp8xfp4 (W4A8) while the target runs W4A4. Same as "
+  232|            "--enable-w4a4-mxfp4-megamoe if unset.",
+  233|            action=argparse.BooleanOptionalAction,
+  234|        ),
+  235|    ] = None
+  236|    speculative_draft_model_quantization: A[
+  237|        Optional[str],
+  238|        Arg(
+  239|            help="The quantization method for speculative model.",
+  240|            choices=QUANTIZATION_CHOICES,
+  241|            resolvable=True,
+  242|        ),
+  243|    ] = None
+  244|    # Internal provenance used after the public draft quantization inherits the
+  245|    # target value. It is a dataclass field so ServerArgs round-trips preserve
+  246|    # whether the user explicitly set the draft option; it has no CLI surface.
+  247|    _speculative_draft_quantization_explicitly_set: A[
+  248|        Optional[bool],
+  249|        Arg(no_cli=True),
+  250|    ] = None
+  251|    enable_multi_layer_eagle: A[
+  252|        bool,
+  253|        Arg(
+  254|            help="Enable multi-layer Eagle speculative decoding.",
+  255|            resolvable=True,
+  256|        ),
+  257|    ] = False
+  258|    speculative_adaptive: A[
+  259|        bool,
+  260|        "Enable adaptive speculative decoding that dynamically adjusts num_steps based on acceptance rate.",
+  261|    ] = False
+  262|    speculative_adaptive_config: A[
+  263|        Optional[str],
+  264|        "Path to a JSON config file for adaptive speculative decoding tuning knobs.",
+  265|    ] = None
+  266|    spec_trace_dir: A[
+  267|        Optional[str], "Directory to write decoupled speculative decoding trace files."
+  268|    ] = None
+  269|
+  270|    # -------------------------------------------------------------------------
+  271|    # Speculative decoding (ngram)
+  272|    # -------------------------------------------------------------------------
+  273|    speculative_ngram_min_bfs_breadth: A[
+  274|        int,
+  275|        "The minimum breadth for BFS (Breadth-First Search) in ngram speculative decoding.",
+  276|    ] = 1
+  277|    speculative_ngram_max_bfs_breadth: A[
+  278|        int,
+  279|        "The maximum breadth for BFS (Breadth-First Search) in ngram speculative decoding.",
+  280|    ] = 10
+  281|    speculative_ngram_match_type: A[
+  282|        Literal["BFS", "PROB"],
+  283|        "The match type for cache tree.",
+  284|    ] = "BFS"
+  285|    speculative_ngram_max_trie_depth: A[
+  286|        int,
+  287|        "The max trie depth for ngram speculative decoding.",
+  288|    ] = 18
+  289|    speculative_ngram_capacity: A[
+  290|        int,
+  291|        "The cache capacity for ngram speculative decoding.",
+  292|    ] = 10 * 1000 * 1000
+  293|    speculative_ngram_external_corpus_path: A[
+  294|        Optional[str],
+  295|        "Path to an external JSONL corpus to pre-load into SAM at startup. Additional corpora can be added at runtime via POST /add_external_corpus.",
+  296|    ] = None
+  297|    speculative_ngram_external_sam_budget: A[
+  298|        int,
+  299|        "Number of draft nodes reserved for the external SAM subtree in ngram speculative decoding.",
+  300|    ] = 0
+  301|    speculative_ngram_external_corpus_max_tokens: A[
+  302|        int,
+  303|        "Fail startup if the tokenized external ngram corpus exceeds this many tokens. Tune this based on your CPU memory budget.",
+  304|    ] = 10000000
+  305|
+########## RANGES python/sglang/srt/speculative/spec_info.py (total 540)
+--- python/sglang/srt/speculative/spec_info.py:31-100
+   31|class SpeculativeAlgorithm(Enum):
+   32|    """Builtin speculative decoding algorithms. Plugin-registered ones are
+   33|    ``CustomSpecAlgo`` instances; ``from_string`` returns either type, and
+   34|    both expose the same ``is_*()`` / ``create_worker`` interface so callers
+   35|    dispatch uniformly without isinstance checks.
+   36|    """
+   37|
+   38|    DFLASH = auto()
+   39|    UNO = auto()
+   40|    DSPARK = auto()
+   41|    EAGLE = auto()
+   42|    EAGLE3 = auto()
+   43|    FROZEN_KV_MTP = auto()
+   44|    STANDALONE = auto()
+   45|    NGRAM = auto()
+   46|    NONE = auto()
+   47|
+   48|    @classmethod
+   49|    def from_string(
+   50|        cls, name: Optional[str]
+   51|    ) -> Union[SpeculativeAlgorithm, CustomSpecAlgo]:
+   52|        if name is None:
+   53|            return cls.NONE
+   54|        upper = name.upper()
+   55|        try:
+   56|            return cls[upper]
+   57|        except KeyError:
+   58|            pass
+   59|        if upper in _RESERVED_ALIASES:
+   60|            return cls.EAGLE
+   61|        spec = _get_registered_spec(upper)
+   62|        if spec is not None:
+   63|            return spec
+   64|        raise ValueError(f"Unknown speculative algorithm name: {name}")
+   65|
+   66|    @classmethod
+   67|    def register(
+   68|        cls,
+   69|        name: str,
+   70|        *,
+   71|        supports_overlap: bool = False,
+   72|        validate_server_args: Optional[ServerArgsValidator] = None,
+   73|        spec_class: Type[CustomSpecAlgo] = CustomSpecAlgo,
+   74|    ) -> Callable[[WorkerFactory], WorkerFactory]:
+   75|        """Decorator to register a plugin speculative algorithm. The factory
+   76|        takes ``server_args`` and returns the worker class. Pass a
+   77|        ``CustomSpecAlgo`` subclass via ``spec_class`` to override any
+   78|        ``is_*()`` / ``create_worker`` method.
+   79|
+   80|        Example:
+   81|            @SpeculativeAlgorithm.register("MY_SPEC", supports_overlap=False)
+   82|            def _factory(server_args):
+   83|                return MySpecWorker
+   84|        """
+   85|        return _register_algorithm(
+   86|            name,
+   87|            supports_overlap=supports_overlap,
+   88|            validate_server_args=validate_server_args,
+   89|            spec_class=spec_class,
+   90|        )
+   91|
+   92|    def is_some(self) -> bool:
+   93|        return self != SpeculativeAlgorithm.NONE
+   94|
+   95|    def is_none(self) -> bool:
+   96|        return self == SpeculativeAlgorithm.NONE
+   97|
+   98|    def is_speculative(self) -> bool:
+   99|        return self != SpeculativeAlgorithm.NONE
+  100|
+--- python/sglang/srt/speculative/spec_info.py:300-380
+  300|        return num_draft_tokens
+  301|
+  302|    def get_platform_worker_cls(self) -> Optional[type]:
+  303|        """Out-of-tree platform's replacement worker, or None for the built-in one."""
+  304|        from sglang.srt.platforms import current_platform
+  305|
+  306|        if not current_platform.is_out_of_tree():
+  307|            return None
+  308|        return current_platform.get_speculative_worker_cls(algorithm=self.name)
+  309|
+  310|    def create_worker(
+  311|        self, server_args: ServerArgs
+  312|    ) -> Optional[Union[Type[BaseSpecWorker], Type[TpModelWorker], Type[NGRAMWorker]]]:
+  313|
+  314|        cfg = resolving_view(server_args)
+  315|        assert not self.is_none(), (
+  316|            "Cannot create worker for NONE speculative algorithm."
+  317|        )
+  318|
+  319|        platform_worker_cls = self.get_platform_worker_cls()
+  320|        if platform_worker_cls is not None:
+  321|            return platform_worker_cls
+  322|
+  323|        if self.is_dflash():
+  324|            # V2 worker drives both overlap and non-overlap (scheduler runs it
+  325|            # synchronously when overlap is disabled), same as EAGLE.
+  326|            from sglang.srt.speculative.dflash_worker_v2 import DFlashWorkerV2
+  327|
+  328|            return DFlashWorkerV2
+  329|
+  330|        if self.is_uno():
+  331|            from sglang.srt.speculative.uno_worker_v2 import UnoWorkerV2
+  332|
+  333|            return UnoWorkerV2
+  334|
+  335|        if self.is_dspark():
+  336|            from sglang.srt.speculative.dspark_components.dspark_worker_v2 import (
+  337|                DSparkWorkerV2,
+  338|            )
+  339|
+  340|            return DSparkWorkerV2
+  341|
+  342|        if self.is_frozen_kv_mtp():
+  343|            # V2 worker drives both overlap and non-overlap (scheduler runs it
+  344|            # synchronously when overlap is disabled), same as EAGLE.
+  345|            from sglang.srt.speculative.frozen_kv_mtp_worker_v2 import (
+  346|                FrozenKVMTPWorkerV2,
+  347|            )
+  348|
+  349|            return FrozenKVMTPWorkerV2
+  350|
+  351|        # EAGLE / EAGLE3 / STANDALONE / MULTI_LAYER always use the V2 worker,
+  352|        # even with overlap disabled (scheduler drives it synchronously).
+  353|        if self.is_eagle() and cfg.enable_multi_layer_eagle:
+  354|            from sglang.srt.speculative.multi_layer_eagle_worker_v2 import (
+  355|                MultiLayerEagleWorkerV2,
+  356|            )
+  357|
+  358|            return MultiLayerEagleWorkerV2
+  359|
+  360|        elif self.is_eagle():
+  361|            from sglang.srt.speculative.eagle_worker_v2 import EAGLEWorkerV2
+  362|
+  363|            return EAGLEWorkerV2
+  364|        elif self.is_standalone():
+  365|            from sglang.srt.speculative.standalone_worker_v2 import StandaloneWorkerV2
+  366|
+  367|            return StandaloneWorkerV2
+  368|        elif self.is_ngram():
+  369|            from sglang.srt.speculative.ngram_worker import NGRAMWorker
+  370|
+  371|            return NGRAMWorker
+  372|
+  373|        raise ValueError("Unreachable code path in create_worker.")
+  374|
+  375|
+  376|class SpecInputType(IntEnum):
+  377|    # NOTE: introduce this to distinguish the SpecInput types of multiple algorithms when asserting in attention backends.
+  378|    # If all algorithms can share the same datastrucutre of draft_input and verify_input, consider simplify it
+  379|    EAGLE_DRAFT = auto()
+  380|    EAGLE_DRAFT_EXTEND = auto()
+########## RANGES python/sglang/srt/speculative/eagle_utils.py (total 1389)
+--- python/sglang/srt/speculative/eagle_utils.py:190-300
+  190|
+  191|    return parent_list, top_scores_index, draft_tokens
+  192|
+  193|
+  194|def default_tree_mask_mode() -> TreeMaskMode:
+  195|    # The CPU verify attention kernel (intel_amx) consumes the qlen x qlen
+  196|    # QLEN_ONLY tree mask directly; FULL_MASK is for the GPU kernels.
+  197|    return TreeMaskMode.QLEN_ONLY if _is_cpu else TreeMaskMode.FULL_MASK
+  198|
+  199|
+  200|def build_tree_kernel_efficient(
+  201|    bonus_tokens: torch.Tensor,
+  202|    parent_list: List[torch.Tensor],
+  203|    top_scores_index: torch.Tensor,
+  204|    draft_tokens: torch.Tensor,
+  205|    seq_lens: torch.Tensor,
+  206|    seq_lens_sum: int,
+  207|    topk: int,
+  208|    spec_steps: int,
+  209|    num_verify_tokens: int,
+  210|    tree_mask_mode: TreeMaskMode = TreeMaskMode.FULL_MASK,
+  211|    tree_mask_buf: Optional[torch.Tensor] = None,
+  212|    fill_prefix_mask: bool = True,
+  213|):
+  214|    draft_tokens = torch.cat((bonus_tokens.unsqueeze(1), draft_tokens), dim=1).flatten()
+  215|
+  216|    # seq_lens_sum == sum(seq_lens); seq_lens: sequence length without draft tokens
+  217|    bs = seq_lens.numel()
+  218|    device = seq_lens.device
+  219|    # e.g. for bs=1, tree_mask: num_draft_token, seq_lens_sum + num_draft_token (flattened)
+  220|    # where each row indicates the attending pattern of each draft token
+  221|    # if use_partial_packed_tree_mask is True, tree_mask: num_draft_token (flattened, packed)
+  222|    if tree_mask_buf is not None:
+  223|        tree_mask = tree_mask_buf
+  224|        if tree_mask_mode == TreeMaskMode.QLEN_ONLY:
+  225|            tree_mask.fill_(True)
+  226|        elif tree_mask_mode == TreeMaskMode.QLEN_ONLY_BITPACKING:
+  227|            tree_mask.fill_(0)
+  228|        elif tree_mask_mode == TreeMaskMode.FULL_MASK:
+  229|            # Only the [0, seq_len) prefix columns depend on this fill; the
+  230|            # kernel below writes every tree cell itself. Skip the (up to
+  231|            # 100s of MB) per-step memset when nothing reads the mask.
+  232|            if fill_prefix_mask:
+  233|                tree_mask.fill_(True)
+  234|        else:
+  235|            raise NotImplementedError(f"Invalid tree mask: {tree_mask_mode=}")
+  236|    elif tree_mask_mode == TreeMaskMode.QLEN_ONLY:
+  237|        tree_mask = torch.full(
+  238|            (num_verify_tokens * bs * num_verify_tokens,),
+  239|            True,
+  240|            dtype=torch.bool,
+  241|            device=device,
+  242|        )
+  243|    elif tree_mask_mode == TreeMaskMode.QLEN_ONLY_BITPACKING:
+  244|        packed_dtypes = [torch.uint8, torch.uint16, torch.uint32]
+  245|        packed_dtype_idx = int(math.ceil(math.log2((num_verify_tokens + 7) // 8)))
+  246|        tree_mask = torch.zeros(
+  247|            (num_verify_tokens * bs,),
+  248|            dtype=packed_dtypes[packed_dtype_idx],
+  249|            device=device,
+  250|        )
+  251|    elif tree_mask_mode == TreeMaskMode.FULL_MASK:
+  252|        mask_shape = (
+  253|            seq_lens_sum * num_verify_tokens
+  254|            + num_verify_tokens * num_verify_tokens * bs,
+  255|        )
+  256|        # Same reasoning as the preallocated branch above.
+  257|        tree_mask = (
+  258|            torch.full(mask_shape, True, dtype=torch.bool, device=device)
+  259|            if fill_prefix_mask
+  260|            else torch.empty(mask_shape, dtype=torch.bool, device=device)
+  261|        )
+  262|    else:
+  263|        raise NotImplementedError(f"Invalid tree mask: {tree_mask_mode=}")
+  264|
+  265|    # TODO: make them torch.empty and fuse them into `sgl_build_tree_kernel`
+  266|    retrieve_buf = torch.full(
+  267|        (3, bs, num_verify_tokens), -1, device=device, dtype=torch.long
+  268|    )
+  269|    retrieve_index, retrieve_next_token, retrieve_next_sibling = retrieve_buf
+  270|    # position: where each token belongs to
+  271|    # e.g. if depth of each draft token is [0, 1, 1, 2] and the prompt length is 7
+  272|    # then, positions = [7, 8, 8, 9]
+  273|    positions = torch.empty((bs * num_verify_tokens,), device=device, dtype=torch.long)
+  274|
+  275|    build_tree_kernel_efficient_func(
+  276|        parent_list,
+  277|        top_scores_index,
+  278|        seq_lens,
+  279|        tree_mask,
+  280|        positions,
+  281|        retrieve_index,
+  282|        retrieve_next_token,
+  283|        retrieve_next_sibling,
+  284|        topk,
+  285|        spec_steps,
+  286|        num_verify_tokens,
+  287|        tree_mask_mode,
+  288|    )
+  289|    return (
+  290|        tree_mask,
+  291|        positions,
+  292|        retrieve_index,
+  293|        retrieve_next_token,
+  294|        retrieve_next_sibling,
+  295|        draft_tokens,
+  296|    )
+  297|
+  298|
+  299|def get_draft_input_from_target_hidden_dim(model_runner: ModelRunner) -> int:
+  300|    """Width of the target hidden states fed into the draft model.
+########## RANGES python/sglang/srt/speculative/eagle_info.py (total 477)
+--- python/sglang/srt/speculative/eagle_info.py:18-100
+   18|class EagleVerifyInput(SpecInput):
+   19|    draft_token: torch.Tensor
+   20|    # Keep this dataclass argument required despite SpecInput's None default;
+   21|    # otherwise the required positions field would follow a defaulted field.
+   22|    custom_mask: torch.Tensor = field()
+   23|    positions: torch.Tensor
+   24|    retrieve_index: torch.Tensor
+   25|    retrieve_next_token: torch.Tensor
+   26|    retrieve_next_sibling: torch.Tensor
+   27|    retrieve_cum_len: torch.Tensor
+   28|    spec_steps: int
+   29|    topk: int
+   30|    draft_token_num: int
+   31|    capture_hidden_mode: CaptureHiddenMode
+   32|    seq_lens_sum: int
+   33|    seq_lens_cpu: torch.Tensor
+   34|    # Stacked per-step draft proposal distribution q, shape (bs, num_steps,
+   35|    # vocab); only set under rejection sampling. Consumed by the verify kernel.
+   36|    draft_probs: torch.Tensor = None
+   37|    prepared_out_cache_loc: Optional[torch.Tensor] = None
+   38|    prepared_mrope_positions: Optional[torch.Tensor] = None
+   39|    # The iteration's plan when the draft planned the verify window
+   40|    # (`prepared_out_cache_loc`); verify and draft extend take it.
+   41|    iteration_ids: Optional[IterationIds] = None
+   42|
+   43|    # Shape info for padding
+   44|    num_tokens_per_req: int = -1  # -1 auto-fills from draft_token_num.
+   45|
+   46|    def __post_init__(self):
+   47|        super().__init__(SpecInputType.EAGLE_VERIFY)
+   48|        if self.num_tokens_per_req < 0:
+   49|            self.num_tokens_per_req = self.draft_token_num
+   50|        self.num_tokens_for_logprob_per_req = self.draft_token_num
+   51|
+   52|    @property
+   53|    def max_tree_depth(self) -> int:
+   54|        """Longest root-to-leaf chain of the verify tree, incl. the root;
+   55|        bounds the accept_index row width. EAGLE trees are depth-bounded by
+   56|        the draft loop. Algorithms with other tree shapes override this."""
+   57|        return self.spec_steps + 1
+   58|
+   59|    @property
+   60|    def tree_topk(self) -> int:
+   61|        """Branching factor passed to the tree-verify kernels; -1 means an
+   62|        irregular tree (no fixed per-level branching)."""
+   63|        return self.topk
+   64|
+   65|    @classmethod
+   66|    def create_idle_input(
+   67|        cls, topk: int, spec_steps: int, num_verify_tokens: int, device: str
+   68|    ):
+   69|        return cls(
+   70|            draft_token=torch.empty((0,), dtype=torch.long, device=device),
+   71|            custom_mask=torch.full((0,), True, dtype=torch.bool, device=device),
+   72|            positions=torch.empty((0,), dtype=torch.int64, device=device),
+   73|            retrieve_index=torch.full(
+   74|                (0, num_verify_tokens), -1, dtype=torch.long, device=device
+   75|            ),
+   76|            retrieve_next_token=torch.full(
+   77|                (0, num_verify_tokens), -1, dtype=torch.long, device=device
+   78|            ),
+   79|            retrieve_next_sibling=torch.full(
+   80|                (0, num_verify_tokens), -1, dtype=torch.long, device=device
+   81|            ),
+   82|            retrieve_cum_len=None,
+   83|            topk=topk,
+   84|            draft_token_num=num_verify_tokens,
+   85|            spec_steps=spec_steps,
+   86|            capture_hidden_mode=CaptureHiddenMode.FULL,
+   87|            seq_lens_sum=0,
+   88|            seq_lens_cpu=torch.empty((0,), dtype=torch.int64),
+   89|        )
+   90|
+   91|    def generate_attn_arg_prefill(
+   92|        self,
+   93|        *,
+   94|        req_pool_indices: torch.Tensor,
+   95|        paged_kernel_lens: torch.Tensor,
+   96|        paged_kernel_lens_sum: int,
+   97|        runner_ids: RunnerIds,
+   98|        plan: IterationIds,
+   99|        kind: IdSpaceKind = IdSpaceKind.FULL,
+  100|        window: Optional[WindowRead] = None,
+--- python/sglang/srt/speculative/eagle_info.py:91-171
+   91|    def generate_attn_arg_prefill(
+   92|        self,
+   93|        *,
+   94|        req_pool_indices: torch.Tensor,
+   95|        paged_kernel_lens: torch.Tensor,
+   96|        paged_kernel_lens_sum: int,
+   97|        runner_ids: RunnerIds,
+   98|        plan: IterationIds,
+   99|        kind: IdSpaceKind = IdSpaceKind.FULL,
+  100|        window: Optional[WindowRead] = None,
+  101|    ):
+  102|        """CSR verify args. ``paged_kernel_lens`` excludes the verify tokens and
+  103|        is widened here; the `RunnerIds` packs the read ids straight into
+  104|        ``kv_indices``. Under a ``window`` read, the mask carries the window."""
+  105|        device = req_pool_indices.device
+  106|        batch_size = req_pool_indices.numel()
+  107|        qo_indptr = torch.arange(
+  108|            0,
+  109|            (1 + batch_size) * self.draft_token_num,
+  110|            step=self.draft_token_num,
+  111|            dtype=torch.int32,
+  112|            device=device,
+  113|        )
+  114|        cum_kv_seq_len = torch.zeros(
+  115|            (batch_size + 1,), dtype=torch.int32, device=device
+  116|        )
+  117|
+  118|        paged_kernel_lens = paged_kernel_lens + self.draft_token_num
+  119|        cum_kv_seq_len[1:] = torch.cumsum(paged_kernel_lens, dim=0)
+  120|
+  121|        total_tokens = paged_kernel_lens_sum + self.draft_token_num * batch_size
+  122|        kv_indices = torch.empty(total_tokens, dtype=torch.int32, device=device)
+  123|        runner_ids.pack_read_stream(
+  124|            plan,
+  125|            req_pool_indices=req_pool_indices,
+  126|            seq_lens=paged_kernel_lens,
+  127|            indptr=cum_kv_seq_len,
+  128|            out=kv_indices,
+  129|            kind=kind,
+  130|            kv_start_idx=None if window is None else window.start,
+  131|            # The runner_ids tiles the gather over token blocks, sized from
+  132|            # the length sum (an upper bound on the longest live row) while
+  133|            # it is still a host int.
+  134|            num_token_blocks=None,
+  135|            kv_lens_sum=paged_kernel_lens_sum,
+  136|        )
+  137|        mask_numel = (
+  138|            paged_kernel_lens_sum * self.draft_token_num
+  139|            + (self.draft_token_num**2) * batch_size
+  140|        )
+  141|        if self.custom_mask.numel() < mask_numel:
+  142|            # FIXME(attn): temporary fix for custom mask padding with cuda graph
+  143|            self.custom_mask = torch.cat(
+  144|                [
+  145|                    self.custom_mask,
+  146|                    torch.full(
+  147|                        (mask_numel - self.custom_mask.numel(),),
+  148|                        True,
+  149|                        dtype=torch.bool,
+  150|                        device=device,
+  151|                    ),
+  152|                ],
+  153|                dim=0,
+  154|            )
+  155|
+  156|        if window is not None:
+  157|            return (
+  158|                kv_indices,
+  159|                cum_kv_seq_len,
+  160|                qo_indptr,
+  161|                window.tree_mask(
+  162|                    self.custom_mask,
+  163|                    width=self.draft_token_num,
+  164|                    read_lens_sum=paged_kernel_lens_sum,
+  165|                ),
+  166|            )
+  167|        return kv_indices, cum_kv_seq_len, qo_indptr, self.custom_mask
+  168|
+  169|
+  170|@dataclass
+  171|class EagleDraftInput(SpecInput):

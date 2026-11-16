@@ -1,0 +1,119 @@
+[1m[2026-11-15|21:40:16][0m [32mINFO    [0m Parsed arguments:
+ServerArgs(model_path='/home/simin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca', tp_info=DistributedInfo(rank=0, size=1), dtype=torch.bfloat16, max_running_req=256, attention_backend='auto', moe_backend='auto', cuda_graph_bs=None, cuda_graph_max_bs=0, page_size=1, memory_ratio=0.9, distributed_timeout=60.0, use_dummy_weight=False, use_pynccl=True, max_seq_len_override=None, num_page_override=None, max_extend_tokens=8192, cache_type='radix', offline_mode=False, _unique_suffix='.pid=392320', server_host='127.0.0.1', server_port=1920, num_tokenizer=0, silent_output=False)
+[1m[2026-11-15|21:40:19|core|rank=0][0m [32mINFO    [0m Auto-selected attention backend: fi
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1m[2026-11-15|21:40:19|core|rank=0][0m [32mINFO    [0m Free memory before loading model: 22.76 GiB
+[1m[2026-11-15|21:40:19|initializer][0m [32mINFO    [0m Tokenize server 0 is ready
+Loading weights:   0%|          | 0/1 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.58it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.58it/s]
+[1m[2026-11-15|21:40:20|core|rank=0][0m [32mINFO    [0m Allocating 180128 tokens for KV cache, K + V = 19.24 GiB
+[1m[2026-11-15|21:40:20|core|rank=0][0m [32mINFO    [0m Free memory after initialization: 2.11 GiB
+[1m[2026-11-15|21:40:20|core|rank=0][0m [32mINFO    [0m CUDA graph is disabled.
+[1m[2026-11-15|21:40:21|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+[1m[2026-11-15|21:40:21|initializer][0m [32mINFO    [0m Scheduler is ready
+[1m[2026-11-15|21:40:21|FrontendAPI][0m [32mINFO    [0m API server is ready to serve on 127.0.0.1:1920
+INFO:     Started server process [392320]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:1920 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50478 - "GET /v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50486 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:40:21|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:43996 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44000 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:40:25|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:44024 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44016 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44038 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44052 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44042 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44058 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44066 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44078 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44084 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44112 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44100 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44120 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:40:26|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:44124 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44142 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44132 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44128 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44156 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44168 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44184 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44198 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44214 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44228 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44194 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44244 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:40:28|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:44256 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44278 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44264 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44284 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44296 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44320 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44306 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44348 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44346 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44356 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44330 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44366 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:40:29|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:44378 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44394 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44410 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44412 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44428 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44432 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44434 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44442 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44438 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44450 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44476 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44448 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44462 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44492 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44498 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44502 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:40:30|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:44512 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44540 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44536 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44526 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44552 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44564 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44574 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44578 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44620 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44584 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44600 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44640 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44608 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44628 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44642 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44652 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:40:32|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:44658 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44666 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44676 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44688 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44694 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44704 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44716 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44720 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44722 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44718 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44748 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44738 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44754 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44756 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44772 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44780 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:40:33|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [392320]
+/usr/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

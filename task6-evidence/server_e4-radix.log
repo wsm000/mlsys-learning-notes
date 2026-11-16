@@ -1,0 +1,165 @@
+[1m[2026-11-15|21:42:08][0m [32mINFO    [0m Parsed arguments:
+ServerArgs(model_path='/home/simin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca', tp_info=DistributedInfo(rank=0, size=1), dtype=torch.bfloat16, max_running_req=256, attention_backend='auto', moe_backend='auto', cuda_graph_bs=None, cuda_graph_max_bs=None, page_size=1, memory_ratio=0.9, distributed_timeout=60.0, use_dummy_weight=False, use_pynccl=True, max_seq_len_override=None, num_page_override=None, max_extend_tokens=8192, cache_type='radix', offline_mode=False, _unique_suffix='.pid=395092', server_host='127.0.0.1', server_port=1920, num_tokenizer=0, silent_output=False)
+[1m[2026-11-15|21:42:12|core|rank=0][0m [32mINFO    [0m Auto-selected attention backend: fi
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1m[2026-11-15|21:42:12|core|rank=0][0m [32mINFO    [0m Free memory before loading model: 22.76 GiB
+Loading weights:   0%|          | 0/1 [00:00<?, ?it/s][1m[2026-11-15|21:42:12|initializer][0m [32mINFO    [0m Tokenize server 0 is ready
+Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.56it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.56it/s]
+[1m[2026-11-15|21:42:13|core|rank=0][0m [32mINFO    [0m Allocating 180128 tokens for KV cache, K + V = 19.24 GiB
+[1m[2026-11-15|21:42:13|core|rank=0][0m [32mINFO    [0m Free memory after initialization: 2.11 GiB
+[1m[2026-11-15|21:42:13|core|rank=0][0m [32mINFO    [0m Start capturing CUDA graphs with sizes: [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160]
+[1m[2026-11-15|21:42:13|core|rank=0][0m [32mINFO    [0m Free GPU memory before capturing CUDA graphs: 2.08 GiB
+Preparing for capturing CUDA graphs...:   0%|          | 0/23 [00:00<?, ?batch/s]Capturing graphs: bs = 160 | avail_mem = 1.99 GiB:   0%|          | 0/23 [00:00<?, ?batch/s]Capturing graphs: bs = 160 | avail_mem = 1.99 GiB:   4%|▍         | 1/23 [00:00<00:06,  3.44batch/s]Capturing graphs: bs = 152 | avail_mem = 1.88 GiB:   4%|▍         | 1/23 [00:00<00:06,  3.44batch/s]Capturing graphs: bs = 144 | avail_mem = 1.88 GiB:   4%|▍         | 1/23 [00:00<00:06,  3.44batch/s]Capturing graphs: bs = 136 | avail_mem = 1.87 GiB:   4%|▍         | 1/23 [00:00<00:06,  3.44batch/s]Capturing graphs: bs = 128 | avail_mem = 1.87 GiB:   4%|▍         | 1/23 [00:00<00:06,  3.44batch/s]Capturing graphs: bs = 128 | avail_mem = 1.87 GiB:  22%|██▏       | 5/23 [00:00<00:01, 15.34batch/s]Capturing graphs: bs = 120 | avail_mem = 1.86 GiB:  22%|██▏       | 5/23 [00:00<00:01, 15.34batch/s]Capturing graphs: bs = 112 | avail_mem = 1.86 GiB:  22%|██▏       | 5/23 [00:00<00:01, 15.34batch/s]Capturing graphs: bs = 104 | avail_mem = 1.85 GiB:  22%|██▏       | 5/23 [00:00<00:01, 15.34batch/s]Capturing graphs: bs = 96  | avail_mem = 1.85 GiB:  22%|██▏       | 5/23 [00:00<00:01, 15.34batch/s]Capturing graphs: bs = 96  | avail_mem = 1.85 GiB:  39%|███▉      | 9/23 [00:00<00:00, 22.91batch/s]Capturing graphs: bs = 88  | avail_mem = 1.84 GiB:  39%|███▉      | 9/23 [00:00<00:00, 22.91batch/s]Capturing graphs: bs = 80  | avail_mem = 1.84 GiB:  39%|███▉      | 9/23 [00:00<00:00, 22.91batch/s]Capturing graphs: bs = 72  | avail_mem = 1.84 GiB:  39%|███▉      | 9/23 [00:00<00:00, 22.91batch/s]Capturing graphs: bs = 64  | avail_mem = 1.83 GiB:  39%|███▉      | 9/23 [00:00<00:00, 22.91batch/s]Capturing graphs: bs = 64  | avail_mem = 1.83 GiB:  57%|█████▋    | 13/23 [00:00<00:00, 28.15batch/s]Capturing graphs: bs = 56  | avail_mem = 1.83 GiB:  57%|█████▋    | 13/23 [00:00<00:00, 28.15batch/s]Capturing graphs: bs = 48  | avail_mem = 1.82 GiB:  57%|█████▋    | 13/23 [00:00<00:00, 28.15batch/s]Capturing graphs: bs = 40  | avail_mem = 1.80 GiB:  57%|█████▋    | 13/23 [00:00<00:00, 28.15batch/s]Capturing graphs: bs = 32  | avail_mem = 1.79 GiB:  57%|█████▋    | 13/23 [00:00<00:00, 28.15batch/s]Capturing graphs: bs = 32  | avail_mem = 1.79 GiB:  74%|███████▍  | 17/23 [00:00<00:00, 29.50batch/s]Capturing graphs: bs = 24  | avail_mem = 1.46 GiB:  74%|███████▍  | 17/23 [00:00<00:00, 29.50batch/s]Capturing graphs: bs = 16  | avail_mem = 1.40 GiB:  74%|███████▍  | 17/23 [00:00<00:00, 29.50batch/s]Capturing graphs: bs = 8   | avail_mem = 1.39 GiB:  74%|███████▍  | 17/23 [00:00<00:00, 29.50batch/s]Capturing graphs: bs = 4   | avail_mem = 1.39 GiB:  74%|███████▍  | 17/23 [00:00<00:00, 29.50batch/s]Capturing graphs: bs = 2   | avail_mem = 1.38 GiB:  74%|███████▍  | 17/23 [00:00<00:00, 29.50batch/s]Capturing graphs: bs = 2   | avail_mem = 1.38 GiB:  96%|█████████▌| 22/23 [00:00<00:00, 33.79batch/s]Capturing graphs: bs = 1   | avail_mem = 1.38 GiB:  96%|█████████▌| 22/23 [00:00<00:00, 33.79batch/s]Capturing graphs: bs = 1   | avail_mem = 1.38 GiB: 100%|██████████| 23/23 [00:00<00:00, 26.35batch/s]
+[1m[2026-11-15|21:42:14|core|rank=0][0m [32mINFO    [0m Free GPU memory after capturing CUDA graphs: 1.37 GiB
+[1m[2026-11-15|21:42:14|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+[1m[2026-11-15|21:42:14|initializer][0m [32mINFO    [0m Scheduler is ready
+[1m[2026-11-15|21:42:14|FrontendAPI][0m [32mINFO    [0m API server is ready to serve on 127.0.0.1:1920
+INFO:     Started server process [395092]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:1920 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33378 - "GET /v1 HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:15|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=0 input=1 max_output=4 pending=1
+[1m[2026-11-15|21:42:15|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=1 phase=prefill uids=0 kinds=Req cached=0 device=1 extend=1 remain=4 pending=0 running=-
+INFO:     127.0.0.1:33380 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:15|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=2 phase=decode uids=0 kinds=Req cached=1 device=2 extend=1 remain=3 pending=0 running=0
+[1m[2026-11-15|21:42:15|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=finish step=4 uids=0 running_after=- pending=0
+[1m[2026-11-15|21:42:15|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:33400 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=1 input=128 max_output=128 pending=1
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=5 phase=prefill uids=1 kinds=Req cached=0 device=128 extend=128 remain=128 pending=0 running=-
+INFO:     127.0.0.1:33416 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33382 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33396 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33426 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33436 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33452 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33464 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=2 input=128 max_output=128 pending=1
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=3 input=128 max_output=128 pending=2
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=4 input=128 max_output=128 pending=3
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=5 input=128 max_output=128 pending=4
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=6 input=128 max_output=128 pending=5
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=7 input=128 max_output=128 pending=6
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=8 input=128 max_output=128 pending=7
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=6 phase=prefill uids=2,3,4,5,6,7,8 kinds=Req,Req,Req,Req,Req,Req,Req cached=0,0,0,0,0,0,0 device=128,128,128,128,128,128,128 extend=128,128,128,128,128,128,128 remain=128,128,128,128,128,128,128 pending=0 running=1
+[1m[2026-11-15|21:42:18|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=7 phase=decode uids=1,2,3,4,5,6,7,8 kinds=Req,Req,Req,Req,Req,Req,Req,Req cached=128,128,128,128,128,128,128,128 device=129,129,129,129,129,129,129,129 extend=1,1,1,1,1,1,1,1 remain=127,127,127,127,127,127,127,127 pending=0 running=1,2,3,4,5,6,7,8
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=finish step=133 uids=1,2,3,4,5,6,7,8 running_after=- pending=0
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:33478 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33480 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=9 input=4096 max_output=128 pending=1
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=134 phase=prefill uids=9 kinds=Req cached=0 device=4096 extend=4096 remain=128 pending=0 running=-
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=135 phase=decode uids=9 kinds=Req cached=4096 device=4097 extend=1 remain=127 pending=0 running=9
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=10 input=4096 max_output=128 pending=1
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=136 phase=prefill uids=10 kinds=Req cached=0 device=4096 extend=4096 remain=128 pending=0 running=9
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=137 phase=decode uids=9,10 kinds=Req,Req cached=4097,4096 device=4098,4097 extend=1,1 remain=126,127 pending=0 running=9,10
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=263 phase=decode uids=10 kinds=Req cached=4222 device=4223 extend=1 remain=1 pending=0 running=10
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=finish step=262 uids=9 running_after=- pending=0
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=finish step=263 uids=10 running_after=- pending=0
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:33494 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=11 input=523 max_output=128 pending=1
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=264 phase=prefill uids=11 kinds=Req cached=0 device=523 extend=523 remain=128 pending=0 running=-
+[1m[2026-11-15|21:42:19|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=265 phase=decode uids=11 kinds=Req cached=523 device=524 extend=1 remain=127 pending=0 running=11
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=finish step=391 uids=11 running_after=- pending=0
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:33494 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=12 input=662 max_output=128 pending=1
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=392 phase=prefill uids=12 kinds=Req cached=523 device=662 extend=139 remain=128 pending=0 running=-
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=393 phase=decode uids=12 kinds=Req cached=662 device=663 extend=1 remain=127 pending=0 running=12
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=finish step=519 uids=12 running_after=- pending=0
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:33494 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=13 input=801 max_output=128 pending=1
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=520 phase=prefill uids=13 kinds=Req cached=661 device=801 extend=140 remain=128 pending=0 running=-
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=521 phase=decode uids=13 kinds=Req cached=801 device=802 extend=1 remain=127 pending=0 running=13
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=finish step=647 uids=13 running_after=- pending=0
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:33494 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=14 input=940 max_output=128 pending=1
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=648 phase=prefill uids=14 kinds=Req cached=801 device=940 extend=139 remain=128 pending=0 running=-
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=649 phase=decode uids=14 kinds=Req cached=940 device=941 extend=1 remain=127 pending=0 running=14
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=finish step=775 uids=14 running_after=- pending=0
+[1m[2026-11-15|21:42:20|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:33508 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33522 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33544 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=15 input=512 max_output=128 pending=1
+INFO:     127.0.0.1:33532 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=776 phase=prefill uids=15 kinds=Req cached=0 device=512 extend=512 remain=128 pending=0 running=-
+INFO:     127.0.0.1:33548 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33558 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33550 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33574 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33580 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33594 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33602 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=16 input=512 max_output=128 pending=1
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=17 input=512 max_output=128 pending=2
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=18 input=512 max_output=128 pending=3
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=777 phase=prefill uids=16,17,18 kinds=Req,Req,Req cached=0,0,0 device=512,512,512 extend=512,512,512 remain=128,128,128 pending=0 running=15
+INFO:     127.0.0.1:33608 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33618 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33622 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33630 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33634 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=19 input=512 max_output=128 pending=1
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=20 input=512 max_output=128 pending=2
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=21 input=512 max_output=128 pending=3
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=22 input=512 max_output=128 pending=4
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=778 phase=prefill uids=19,20,21,22 kinds=Req,Req,Req,Req cached=0,0,0,0 device=512,512,512,512 extend=512,512,512,512 remain=128,128,128,128 pending=0 running=15,16,17,18
+INFO:     127.0.0.1:33646 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33652 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33654 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33656 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33664 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33680 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33704 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=23 input=512 max_output=128 pending=1
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=24 input=512 max_output=128 pending=2
+INFO:     127.0.0.1:33690 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=25 input=512 max_output=128 pending=3
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=26 input=512 max_output=128 pending=4
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=779 phase=prefill uids=23,24,25,26 kinds=Req,Req,Req,Req cached=0,0,0,0 device=512,512,512,512 extend=512,512,512,512 remain=128,128,128,128 pending=0 running=15,16,17,18,19,20,21,22
+INFO:     127.0.0.1:33708 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33722 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33726 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33736 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33738 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33740 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33750 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33754 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=27 input=512 max_output=128 pending=1
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=28 input=512 max_output=128 pending=2
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=29 input=512 max_output=128 pending=3
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=30 input=512 max_output=128 pending=4
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=780 phase=prefill uids=27,28,29,30 kinds=Req,Req,Req,Req cached=0,0,0,0 device=512,512,512,512 extend=512,512,512,512 remain=128,128,128,128 pending=0 running=15,16,17,18,19,20,21,22,23,24,25,26
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=31 input=512 max_output=128 pending=1
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=32 input=512 max_output=128 pending=2
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=33 input=512 max_output=128 pending=3
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=34 input=512 max_output=128 pending=4
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=35 input=512 max_output=128 pending=5
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=36 input=512 max_output=128 pending=6
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=37 input=512 max_output=128 pending=7
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=781 phase=prefill uids=31,32,33,34,35,36,37 kinds=Req,Req,Req,Req,Req,Req,Req cached=0,0,0,0,0,0,0 device=512,512,512,512,512,512,512 extend=512,512,512,512,512,512,512 remain=128,128,128,128,128,128,128 pending=0 running=15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=38 input=512 max_output=128 pending=1
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=39 input=512 max_output=128 pending=2
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=40 input=512 max_output=128 pending=3
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=41 input=512 max_output=128 pending=4
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=42 input=512 max_output=128 pending=5
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=43 input=512 max_output=128 pending=6
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=782 phase=prefill uids=38,39,40,41,42,43 kinds=Req,Req,Req,Req,Req,Req cached=0,0,0,0,0,0 device=512,512,512,512,512,512 extend=512,512,512,512,512,512 remain=128,128,128,128,128,128 pending=0 running=15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=44 input=512 max_output=128 pending=1
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=45 input=512 max_output=128 pending=2
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=enqueue uid=46 input=512 max_output=128 pending=3
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=783 phase=prefill uids=44,45,46 kinds=Req,Req,Req cached=0,0,0 device=512,512,512 extend=512,512,512 remain=128,128,128 pending=0 running=15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=select step=784 phase=decode uids=15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46 kinds=Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req,Req cached=512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512 device=513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513,513 extend=1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 remain=127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127 pending=0 running=15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m SCHED_TRACE event=finish step=910 uids=15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46 running_after=- pending=0
+[1m[2026-11-15|21:42:21|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [395092]
+/usr/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

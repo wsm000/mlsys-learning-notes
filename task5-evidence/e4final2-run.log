@@ -1,0 +1,42 @@
+########## attn-fa-fi-g0 (port 2041) ##########
+1 MiB
+[2026-11-16|09:32:04|core|rank=0] INFO     Allocating 96748 tokens for KV cache, K + V = 10.33 GiB
+[2026-11-16|09:32:04|core|rank=0] INFO     Using hybrid attention backend: prefill=fa, decode=fi
+[2026-11-16|09:32:04|core|rank=0] INFO     CUDA graph is disabled.
+smoke=[data: 
+
+data: Hello
+data:  world
+data:  is
+data:  a
+data:  s]
+BENCH_BEGIN attn-fa-fi-g0
+usage: t5_bench.py [-h] [--mode {single,conc}] [--url URL] [--tag TAG]
+                   [--in-len IN_LEN] [--out-len OUT_LEN] [--reps REPS]
+                   [--levels LEVELS] [--out-json OUT_JSON]
+t5_bench.py: error: unrecognized arguments: --port 2041 --concs 1,8
+BENCH_END attn-fa-fi-g0 rc=0
+/home/simin/_run_e4final2.sh: line 15: 445073 Killed                  $PY -m minisgl --model "$MODEL" --port $PORT --attn "$ATTNS" --cuda-graph-max-bs $G --max-running-requests 256 --cache-type naive --memory-ratio 0.5 > $EV/server_$TAG.log 2>&1
+1 MiB
+########## attn-fa-fi-g32 (port 2042) ##########
+1 MiB
+[2026-11-16|09:32:24|core|rank=0] INFO     Start capturing CUDA graphs with sizes: [1, 2, 4, 8, 16, 24, 32]
+[2026-11-16|09:32:24|core|rank=0] INFO     Free GPU memory before capturing CUDA graphs: 11.41 GiB
+Preparing for capturing CUDA graphs...:   0%|          | 0/7 [00:00<?, ?batch/s]Capturing graphs: bs = 32  | avail_mem = 11.39 GiB:   0%|          | 0/7 [00:00<?, ?batch/s]Capturing graphs: bs = 32  | avail_mem = 11.39 GiB:  14%|█▍        | 1/7 [00:00<00:01,  3.48batch/s]Capturing graphs: bs = 24  | avail_mem = 11.33 GiB:  14%|█▍        | 1/7 [00:00<00:01,  3.48batch/s]Capturing graphs: bs = 16  | avail_mem = 11.33 GiB:  14%|█▍        | 1/7 [00:00<00:01,  3.48batch/s]Capturing graphs: bs = 8   | avail_mem = 11.32 GiB:  14%|█▍        | 1/7 [00:00<00:01,  3.48batch/s]Capturing graphs: bs = 4   | avail_mem = 11.32 GiB:  14%|█▍        | 1/7 [00:00<00:01,  3.48batch/s]Capturing graphs: bs = 2   | avail_mem = 11.31 GiB:  14%|█▍        | 1/7 [00:00<00:01,  3.48batch/s]Capturing graphs: bs = 2   | avail_mem = 11.31 GiB:  86%|████████▌ | 6/7 [00:00<00:00, 17.95batch/s]Capturing graphs: bs = 1   | avail_mem = 11.31 GiB:  86%|████████▌ | 6/7 [00:00<00:00, 17.95batch/s]Capturing graphs: bs = 1   | avail_mem = 11.31 GiB: 100%|██████████| 7/7 [00:00<00:00, 16.06batch/s]
+[2026-11-16|09:32:24|core|rank=0] INFO     Free GPU memory after capturing CUDA graphs: 11.30 GiB
+smoke=[data: 
+
+data: Hello
+data:  world
+data:  is
+data:  a
+data:  s]
+BENCH_BEGIN attn-fa-fi-g32
+usage: t5_bench.py [-h] [--mode {single,conc}] [--url URL] [--tag TAG]
+                   [--in-len IN_LEN] [--out-len OUT_LEN] [--reps REPS]
+                   [--levels LEVELS] [--out-json OUT_JSON]
+t5_bench.py: error: unrecognized arguments: --port 2042 --concs 1,8
+BENCH_END attn-fa-fi-g32 rc=0
+/home/simin/_run_e4final2.sh: line 15: 445404 Killed                  $PY -m minisgl --model "$MODEL" --port $PORT --attn "$ATTNS" --cuda-graph-max-bs $G --max-running-requests 256 --cache-type naive --memory-ratio 0.5 > $EV/server_$TAG.log 2>&1
+1 MiB
+E4FINAL2_DONE

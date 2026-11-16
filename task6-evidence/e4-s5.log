@@ -1,0 +1,5 @@
+=== HOST ===
+user1-virtual-machine
+2026-11-15T21:53:58+08:00
+NVIDIA GeForce RTX 4090 D, 21907 MiB, 2185 MiB
+TAG=e4-radix-s5 GRAPH=auto TRACE=1 EXTRA_SRV_ARGS=

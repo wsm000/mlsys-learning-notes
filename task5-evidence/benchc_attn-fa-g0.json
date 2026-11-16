@@ -1,0 +1,32 @@
+{
+ "mode": "conc",
+ "tag": "attn-fa-g0",
+ "in_len": 128,
+ "out_len": 64,
+ "levels": [
+  {
+   "level": 1,
+   "ok": 1,
+   "fail": 0,
+   "wall_s": 0.599,
+   "max_overlap": 1,
+   "ttft_ms_median": 25.9,
+   "ttft_ms_max": 25.9,
+   "tpot_ms_median": 9.091,
+   "tokens_per_s": 106.8,
+   "errors": []
+  },
+  {
+   "level": 8,
+   "ok": 8,
+   "fail": 0,
+   "wall_s": 0.667,
+   "max_overlap": 8,
+   "ttft_ms_median": 40.4,
+   "ttft_ms_max": 44.6,
+   "tpot_ms_median": 9.847,
+   "tokens_per_s": 768.1,
+   "errors": []
+  }
+ ]
+}

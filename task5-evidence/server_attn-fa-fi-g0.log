@@ -1,0 +1,37 @@
+[1m[2026-11-16|09:35:39][0m [32mINFO    [0m Parsed arguments:
+ServerArgs(model_path='/home/simin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca', tp_info=DistributedInfo(rank=0, size=1), dtype=torch.bfloat16, max_running_req=256, attention_backend='fa,fi', moe_backend='auto', cuda_graph_bs=None, cuda_graph_max_bs=0, page_size=1, memory_ratio=0.5, distributed_timeout=60.0, use_dummy_weight=False, use_pynccl=True, max_seq_len_override=None, num_page_override=None, max_extend_tokens=8192, cache_type='naive', offline_mode=False, _unique_suffix='.pid=446745', server_host='127.0.0.1', server_port=2053, num_tokenizer=0, silent_output=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1m[2026-11-16|09:35:42|core|rank=0][0m [32mINFO    [0m Free memory before loading model: 23.16 GiB
+Loading weights:   0%|          | 0/1 [00:00<?, ?it/s][1m[2026-11-16|09:35:42|initializer][0m [32mINFO    [0m Tokenize server 0 is ready
+Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.69it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.69it/s]
+[1m[2026-11-16|09:35:43|core|rank=0][0m [32mINFO    [0m Allocating 96748 tokens for KV cache, K + V = 10.33 GiB
+[1m[2026-11-16|09:35:43|core|rank=0][0m [32mINFO    [0m Using hybrid attention backend: prefill=fa, decode=fi
+[1m[2026-11-16|09:35:43|core|rank=0][0m [32mINFO    [0m Free memory after initialization: 11.41 GiB
+[1m[2026-11-16|09:35:43|core|rank=0][0m [32mINFO    [0m CUDA graph is disabled.
+[1m[2026-11-16|09:35:43|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+[1m[2026-11-16|09:35:43|initializer][0m [32mINFO    [0m Scheduler is ready
+[1m[2026-11-16|09:35:43|FrontendAPI][0m [32mINFO    [0m API server is ready to serve on 127.0.0.1:2053
+INFO:     Started server process [446745]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:2053 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33718 - "GET /v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33722 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-16|09:35:50|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:33728 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-16|09:35:50|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:33732 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-16|09:35:51|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:39446 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-16|09:35:56|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:39486 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39472 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39498 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39520 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39526 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39528 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39512 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39456 - "POST /generate HTTP/1.1" 200 OK
+[1m[2026-11-16|09:35:57|core|rank=0][0m [32mINFO    [0m Scheduler is idle, waiting for new reqs...
+/usr/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

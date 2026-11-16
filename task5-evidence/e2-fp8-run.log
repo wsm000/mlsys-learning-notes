@@ -1,0 +1,38 @@
+### start_server log=/home/simin/minisgl-task5-evidence/e2-fp8-server.log flags=--dtype bfloat16 --cache-type naive --memory-ratio 0.5 --cuda-graph-max-bs 0
+### env CUDA_HOME=/home/simin/cuda-home/usr/local/cuda-12.8 MINISGL_KV_FP8=1 MINISGL_KV_FP8_NATIVE= MINISGL_KV_FP8_STAGING_TOKENS=204800
+### SERVER_READY pid=398274 after 10 s
+[1m[2026-11-15|21:45:53|core|rank=0][0m [32mINFO    [0m Auto-selected attention backend: fi
+[1m[2026-11-15|21:45:53|core|rank=0][0m [32mINFO    [0m Free memory before loading model: 22.76 GiB
+[1m[2026-11-15|21:45:54|core|rank=0][0m [32mINFO    [0m Allocating 184021 tokens for KV cache, K + V = 10.13 GiB
+[1m[2026-11-15|21:45:54|core|rank=0][0m [32mINFO    [0m FP8 KV cache enabled: native=False staging_slots=204800 kv_pages=184022
+[1m[2026-11-15|21:45:54|core|rank=0][0m [32mINFO    [0m FP8 KV staging pool: 800.0 MiB bf16 (one layer, reused by all layers)
+[1m[2026-11-15|21:45:54|core|rank=0][0m [32mINFO    [0m Free memory after initialization: 10.39 GiB
+### GPU_SNAPSHOT when=after_load
+13495 MiB, 24564 MiB, 0 %
+3480905, 402 MiB
+398317, 13078 MiB
+T5SINGLE tag=fp8_nograph rep=0 in_len=4096 out_len=128 ok=True chunks=128 ttft_ms=429.6 tpot_ms=25.53 latency_ms=3671.7 err=-
+T5SINGLE tag=fp8_nograph rep=1 in_len=4096 out_len=128 ok=True chunks=128 ttft_ms=97.6 tpot_ms=25.85 latency_ms=3380.1 err=-
+T5SINGLE tag=fp8_nograph rep=2 in_len=4096 out_len=128 ok=True chunks=128 ttft_ms=97.5 tpot_ms=25.86 latency_ms=3381.3 err=-
+T5SINGLE tag=fp8_nograph rep=3 in_len=4096 out_len=128 ok=True chunks=128 ttft_ms=96.8 tpot_ms=25.86 latency_ms=3380.7 err=-
+T5SINGLE tag=fp8_nograph rep=4 in_len=4096 out_len=128 ok=True chunks=128 ttft_ms=95.8 tpot_ms=25.82 latency_ms=3374.4 err=-
+T5SUMMARY {"mode": "single", "tag": "fp8_nograph", "in_len": 4096, "out_len": 128, "reps": 5, "ok": 5, "ttft_ms_median": 97.53, "ttft_ms_min": 95.84, "ttft_ms_max": 429.63, "tpot_ms_median": 25.8467, "latency_ms_median": 3380.71, "errors": []}
+T5CONC {"level": 1, "ok": 1, "fail": 0, "wall_s": 0.468, "max_overlap": 1, "ttft_ms_median": 97.9, "ttft_ms_max": 97.9, "tpot_ms_median": 24.66, "tokens_per_s": 34.2, "errors": []}
+T5CONC {"level": 2, "ok": 2, "fail": 0, "wall_s": 0.57, "max_overlap": 2, "ttft_ms_median": 149.3, "ttft_ms_max": 188.7, "tpot_ms_median": 27.999, "tokens_per_s": 56.1, "errors": []}
+T5CONC {"level": 4, "ok": 4, "fail": 0, "wall_s": 0.655, "max_overlap": 4, "ttft_ms_median": 226.6, "ttft_ms_max": 269.2, "tpot_ms_median": 28.377, "tokens_per_s": 97.8, "errors": []}
+T5CONC {"level": 8, "ok": 8, "fail": 0, "wall_s": 1.369, "max_overlap": 8, "ttft_ms_median": 348.4, "ttft_ms_max": 500.3, "tpot_ms_median": 67.574, "tokens_per_s": 93.5, "errors": []}
+T5CONC {"level": 16, "ok": 16, "fail": 0, "wall_s": 2.663, "max_overlap": 16, "ttft_ms_median": 573.0, "ttft_ms_max": 964.3, "tpot_ms_median": 138.467, "tokens_per_s": 96.1, "errors": []}
+T5CONC {"level": 24, "ok": 24, "fail": 0, "wall_s": 3.944, "max_overlap": 24, "ttft_ms_median": 803.6, "ttft_ms_max": 1442.4, "tpot_ms_median": 208.315, "tokens_per_s": 97.4, "errors": []}
+T5CONC {"level": 32, "ok": 32, "fail": 0, "wall_s": 5.227, "max_overlap": 32, "ttft_ms_median": 1030.4, "ttft_ms_max": 1896.9, "tpot_ms_median": 278.704, "tokens_per_s": 97.9, "errors": []}
+T5CONC {"level": 40, "ok": 40, "fail": 0, "wall_s": 6.521, "max_overlap": 40, "ttft_ms_median": 1246.3, "ttft_ms_max": 2390.7, "tpot_ms_median": 349.107, "tokens_per_s": 98.1, "errors": []}
+T5CONC {"level": 48, "ok": 48, "fail": 0, "wall_s": 7.771, "max_overlap": 44, "ttft_ms_median": 1479.4, "ttft_ms_max": 7378.6, "tpot_ms_median": 377.054, "tokens_per_s": 98.8, "errors": []}
+T5CONC {"level": 56, "ok": 56, "fail": 0, "wall_s": 9.134, "max_overlap": 44, "ttft_ms_median": 1699.5, "ttft_ms_max": 7804.5, "tpot_ms_median": 362.084, "tokens_per_s": 98.1, "errors": []}
+T5CONC {"level": 64, "ok": 64, "fail": 0, "wall_s": 10.426, "max_overlap": 44, "ttft_ms_median": 1926.7, "ttft_ms_max": 8319.4, "tpot_ms_median": 347.232, "tokens_per_s": 98.2, "errors": []}
+T5SUMMARY {"mode": "conc", "tag": "fp8_nograph", "in_len": 4096, "out_len": 16, "levels": [{"level": 1, "ok": 1, "fail": 0, "wall_s": 0.468, "max_overlap": 1, "ttft_ms_median": 97.9, "ttft_ms_max": 97.9, "tpot_ms_median": 24.66, "tokens_per_s": 34.2, "errors": []}, {"level": 2, "ok": 2, "fail": 0, "wall_s": 0.57, "max_overlap": 2, "ttft_ms_median": 149.3, "ttft_ms_max": 188.7, "tpot_ms_median": 27.999, "tokens_per_s": 56.1, "errors": []}, {"level": 4, "ok": 4, "fail": 0, "wall_s": 0.655, "max_overlap": 4, "ttft_ms_median": 226.6, "ttft_ms_max": 269.2, "tpot_ms_median": 28.377, "tokens_per_s": 97.8, "errors": []}, {"level": 8, "ok": 8, "fail": 0, "wall_s": 1.369, "max_overlap": 8, "ttft_ms_median": 348.4, "ttft_ms_max": 500.3, "tpot_ms_median": 67.574, "tokens_per_s": 93.5, "errors": []}, {"level": 16, "ok": 16, "fail": 0, "wall_s": 2.663, "max_overlap": 16, "ttft_ms_median": 573.0, "ttft_ms_max": 964.3, "tpot_ms_median": 138.467, "tokens_per_s": 96.1, "errors": []}, {"level": 24, "ok": 24, "fail": 0, "wall_s": 3.944, "max_overlap": 24, "ttft_ms_median": 803.6, "ttft_ms_max": 1442.4, "tpot_ms_median": 208.315, "tokens_per_s": 97.4, "errors": []}, {"level": 32, "ok": 32, "fail": 0, "wall_s": 5.227, "max_overlap": 32, "ttft_ms_median": 1030.4, "ttft_ms_max": 1896.9, "tpot_ms_median": 278.704, "tokens_per_s": 97.9, "errors": []}, {"level": 40, "ok": 40, "fail": 0, "wall_s": 6.521, "max_overlap": 40, "ttft_ms_median": 1246.3, "ttft_ms_max": 2390.7, "tpot_ms_median": 349.107, "tokens_per_s": 98.1, "errors": []}, {"level": 48, "ok": 48, "fail": 0, "wall_s": 7.771, "max_overlap": 44, "ttft_ms_median": 1479.4, "ttft_ms_max": 7378.6, "tpot_ms_median": 377.054, "tokens_per_s": 98.8, "errors": []}, {"level": 56, "ok": 56, "fail": 0, "wall_s": 9.134, "max_overlap": 44, "ttft_ms_median": 1699.5, "ttft_ms_max": 7804.5, "tpot_ms_median": 362.084, "tokens_per_s": 98.1, "errors": []}, {"level": 64, "ok": 64, "fail": 0, "wall_s": 10.426, "max_overlap": 44, "ttft_ms_median": 1926.7, "ttft_ms_max": 8319.4, "tpot_ms_median": 347.232, "tokens_per_s": 98.2, "errors": []}]}
+### GPU_SNAPSHOT when=after_bench
+21907 MiB, 24564 MiB, 0 %
+3480905, 402 MiB
+398317, 21490 MiB
+### stop_server
+### leftover_on_port=0 leftovers=0
+0

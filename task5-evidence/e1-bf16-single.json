@@ -1,0 +1,14 @@
+{
+ "mode": "single",
+ "tag": "bf16_nograph",
+ "in_len": 4096,
+ "out_len": 128,
+ "reps": 5,
+ "ok": 5,
+ "ttft_ms_median": 74.06,
+ "ttft_ms_min": 71.88,
+ "ttft_ms_max": 7831.03,
+ "tpot_ms_median": 8.7947,
+ "latency_ms_median": 1190.49,
+ "errors": []
+}
