@@ -1,0 +1,6 @@
+T5DQ start layers=28 kv_heads=8 head_dim=128
+T5DQ slots=1024 per_layer_ms=0.2837 full_step_ms=7.943 effective_gbps=22.4 read_MB=2.2 write_MB=4.2
+T5DQ slots=4096 per_layer_ms=0.3058 full_step_ms=8.563 effective_gbps=83.1 read_MB=8.7 write_MB=16.8
+T5DQ slots=16384 per_layer_ms=0.6679 full_step_ms=18.700 effective_gbps=152.3 read_MB=34.6 write_MB=67.1
+T5DQ slots=65536 per_layer_ms=3.6931 full_step_ms=103.407 effective_gbps=110.2 read_MB=138.4 write_MB=268.4
+T5DQ_SUMMARY [{"slots": 1024, "per_layer_ms": 0.2837, "full_step_ms": 7.943, "effective_gbps": 22.4, "read_bytes": 2162688, "write_bytes": 4194304}, {"slots": 4096, "per_layer_ms": 0.3058, "full_step_ms": 8.563, "effective_gbps": 83.1, "read_bytes": 8650752, "write_bytes": 16777216}, {"slots": 16384, "per_layer_ms": 0.6679, "full_step_ms": 18.7, "effective_gbps": 152.3, "read_bytes": 34603008, "write_bytes": 67108864}, {"slots": 65536, "per_layer_ms": 3.6931, "full_step_ms": 103.407, "effective_gbps": 110.2, "read_bytes": 138412032, "write_bytes": 268435456}]

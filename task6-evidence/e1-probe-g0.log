@@ -1,0 +1,24 @@
+[1m[2026-11-15|21:53:55|core|rank=0][0m [32mINFO    [0m Auto-selected attention backend: fi
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1m[2026-11-15|21:53:56|core|rank=0][0m [32mINFO    [0m Free memory before loading model: 1.77 GiB
+Loading weights:   0%|          | 0/1 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.63it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.63it/s]
+[1m[2026-11-15|21:53:56|core|rank=0][0m [32mINFO    [0m Allocating 3234 tokens for KV cache, K + V = 0.35 GiB
+[1m[2026-11-15|21:53:56|core|rank=0][0m [32mINFO    [0m Free memory after initialization: 0.05 GiB
+[1m[2026-11-15|21:53:56|core|rank=0][0m [32mINFO    [0m CUDA graph is disabled.
+PROBE graph_max_bs=0 graph_bs_list=[]
+PROBE n_prompts=4 out_len=8
+PROBE req=0 out_ids_len=8
+PROBE req=1 out_ids_len=8
+PROBE req=2 out_ids_len=8
+PROBE req=3 out_ids_len=8
+PROBE total_forwards=8
+PROBE fwd=00 {"bs": 4, "extend_list": [1, 1, 1, 1], "extend_sum": 4, "graph_used": false, "padded": 4, "phase": "prefill", "tokens_out": 4}
+PROBE fwd=01 {"bs": 4, "extend_list": [1, 1, 1, 1], "extend_sum": 4, "graph_used": false, "padded": 4, "phase": "decode", "tokens_out": 4}
+PROBE fwd=02 {"bs": 4, "extend_list": [1, 1, 1, 1], "extend_sum": 4, "graph_used": false, "padded": 4, "phase": "decode", "tokens_out": 4}
+PROBE fwd=03 {"bs": 4, "extend_list": [1, 1, 1, 1], "extend_sum": 4, "graph_used": false, "padded": 4, "phase": "decode", "tokens_out": 4}
+PROBE fwd=04 {"bs": 4, "extend_list": [1, 1, 1, 1], "extend_sum": 4, "graph_used": false, "padded": 4, "phase": "decode", "tokens_out": 4}
+PROBE fwd=05 {"bs": 4, "extend_list": [1, 1, 1, 1], "extend_sum": 4, "graph_used": false, "padded": 4, "phase": "decode", "tokens_out": 4}
+PROBE fwd=06 {"bs": 4, "extend_list": [1, 1, 1, 1], "extend_sum": 4, "graph_used": false, "padded": 4, "phase": "decode", "tokens_out": 4}
+PROBE fwd=07 {"bs": 4, "extend_list": [1, 1, 1, 1], "extend_sum": 4, "graph_used": false, "padded": 4, "phase": "decode", "tokens_out": 4}
+PROBE summary tape=ONE-TOKEN-PER-FORWARD prefill_forwards=1 decode_forwards=7 forwards_returning_bs_tokens=8 forwards_with_tokens_out_ne_bs=0 decode_forwards_with_extend_sum_ne_bs=0 tokens_per_req=[8, 8, 8, 8]
+PROBE assertion: each decode forward emits exactly 1 token per running req, decode_forwards == out_len (8) == 0, no draft/verify phase in tape

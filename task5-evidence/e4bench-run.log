@@ -1,0 +1,45 @@
+########## attn-fa-g0 (port 2051) ##########
+[2026-11-16|09:34:47|core|rank=0] INFO     Allocating 96748 tokens for KV cache, K + V = 10.33 GiB
+T5SINGLE tag=attn-fa-g0 rep=0 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=342.3 tpot_ms=9.03 latency_ms=911.0 err=-
+T5SINGLE tag=attn-fa-g0 rep=1 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=23.4 tpot_ms=8.93 latency_ms=585.7 err=-
+T5SINGLE tag=attn-fa-g0 rep=2 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=22.9 tpot_ms=8.91 latency_ms=584.4 err=-
+T5SUMMARY {"mode": "single", "tag": "attn-fa-g0", "in_len": 128, "out_len": 64, "reps": 3, "ok": 3, "ttft_ms_median": 23.41, "ttft_ms_min": 22.93, "ttft_ms_max": 342.33, "tpot_ms_median": 8.9258, "latency_ms_median": 585.73, "errors": []}
+T5CONC {"level": 1, "ok": 1, "fail": 0, "wall_s": 0.599, "max_overlap": 1, "ttft_ms_median": 25.9, "ttft_ms_max": 25.9, "tpot_ms_median": 9.091, "tokens_per_s": 106.8, "errors": []}
+T5CONC {"level": 8, "ok": 8, "fail": 0, "wall_s": 0.667, "max_overlap": 8, "ttft_ms_median": 40.4, "ttft_ms_max": 44.6, "tpot_ms_median": 9.847, "tokens_per_s": 768.1, "errors": []}
+T5SUMMARY {"mode": "conc", "tag": "attn-fa-g0", "in_len": 128, "out_len": 64, "levels": [{"level": 1, "ok": 1, "fail": 0, "wall_s": 0.599, "max_overlap": 1, "ttft_ms_median": 25.9, "ttft_ms_max": 25.9, "tpot_ms_median": 9.091, "tokens_per_s": 106.8, "errors": []}, {"level": 8, "ok": 8, "fail": 0, "wall_s": 0.667, "max_overlap": 8, "ttft_ms_median": 40.4, "ttft_ms_max": 44.6, "tpot_ms_median": 9.847, "tokens_per_s": 768.1, "errors": []}]}
+/home/simin/_run_e4bench.sh: line 15: 445988 Killed                  $PY -m minisgl --model "$MODEL" --port $PORT --attn "$ATTNS" --cuda-graph-max-bs $G --max-running-requests 256 --cache-type naive --memory-ratio 0.5 > $EV/server_$TAG.log 2>&1
+########## attn-fa-g32 (port 2052) ##########
+[2026-11-16|09:35:16|core|rank=0] INFO     Allocating 96748 tokens for KV cache, K + V = 10.33 GiB
+[2026-11-16|09:35:16|core|rank=0] INFO     Start capturing CUDA graphs with sizes: [1, 2, 4, 8, 16, 24, 32]
+T5SINGLE tag=attn-fa-g32 rep=0 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=42.0 tpot_ms=2.19 latency_ms=179.8 err=-
+T5SINGLE tag=attn-fa-g32 rep=1 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=15.4 tpot_ms=2.13 latency_ms=149.8 err=-
+T5SINGLE tag=attn-fa-g32 rep=2 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=14.9 tpot_ms=2.12 latency_ms=148.6 err=-
+T5SUMMARY {"mode": "single", "tag": "attn-fa-g32", "in_len": 128, "out_len": 64, "reps": 3, "ok": 3, "ttft_ms_median": 15.38, "ttft_ms_min": 14.89, "ttft_ms_max": 41.96, "tpot_ms_median": 2.1331, "latency_ms_median": 149.77, "errors": []}
+T5CONC {"level": 1, "ok": 1, "fail": 0, "wall_s": 0.156, "max_overlap": 1, "ttft_ms_median": 17.8, "ttft_ms_max": 17.8, "tpot_ms_median": 2.188, "tokens_per_s": 410.3, "errors": []}
+T5CONC {"level": 8, "ok": 8, "fail": 0, "wall_s": 0.201, "max_overlap": 8, "ttft_ms_median": 33.4, "ttft_ms_max": 36.1, "tpot_ms_median": 2.597, "tokens_per_s": 2544.5, "errors": []}
+T5SUMMARY {"mode": "conc", "tag": "attn-fa-g32", "in_len": 128, "out_len": 64, "levels": [{"level": 1, "ok": 1, "fail": 0, "wall_s": 0.156, "max_overlap": 1, "ttft_ms_median": 17.8, "ttft_ms_max": 17.8, "tpot_ms_median": 2.188, "tokens_per_s": 410.3, "errors": []}, {"level": 8, "ok": 8, "fail": 0, "wall_s": 0.201, "max_overlap": 8, "ttft_ms_median": 33.4, "ttft_ms_max": 36.1, "tpot_ms_median": 2.597, "tokens_per_s": 2544.5, "errors": []}]}
+/home/simin/_run_e4bench.sh: line 15: 446390 Killed                  $PY -m minisgl --model "$MODEL" --port $PORT --attn "$ATTNS" --cuda-graph-max-bs $G --max-running-requests 256 --cache-type naive --memory-ratio 0.5 > $EV/server_$TAG.log 2>&1
+########## attn-fa-fi-g0 (port 2053) ##########
+[2026-11-16|09:35:43|core|rank=0] INFO     Allocating 96748 tokens for KV cache, K + V = 10.33 GiB
+[2026-11-16|09:35:43|core|rank=0] INFO     Using hybrid attention backend: prefill=fa, decode=fi
+T5SINGLE tag=attn-fa-fi-g0 rep=0 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=348.4 tpot_ms=8.67 latency_ms=894.5 err=-
+T5SINGLE tag=attn-fa-fi-g0 rep=1 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=23.1 tpot_ms=8.61 latency_ms=565.3 err=-
+T5SINGLE tag=attn-fa-fi-g0 rep=2 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=22.6 tpot_ms=8.61 latency_ms=565.3 err=-
+T5SUMMARY {"mode": "single", "tag": "attn-fa-fi-g0", "in_len": 128, "out_len": 64, "reps": 3, "ok": 3, "ttft_ms_median": 23.14, "ttft_ms_min": 22.59, "ttft_ms_max": 348.4, "tpot_ms_median": 8.6142, "latency_ms_median": 565.33, "errors": []}
+T5CONC {"level": 1, "ok": 1, "fail": 0, "wall_s": 0.575, "max_overlap": 1, "ttft_ms_median": 25.7, "ttft_ms_max": 25.7, "tpot_ms_median": 8.718, "tokens_per_s": 111.3, "errors": []}
+T5CONC {"level": 8, "ok": 8, "fail": 0, "wall_s": 0.642, "max_overlap": 8, "ttft_ms_median": 41.3, "ttft_ms_max": 45.2, "tpot_ms_median": 9.455, "tokens_per_s": 797.0, "errors": []}
+T5SUMMARY {"mode": "conc", "tag": "attn-fa-fi-g0", "in_len": 128, "out_len": 64, "levels": [{"level": 1, "ok": 1, "fail": 0, "wall_s": 0.575, "max_overlap": 1, "ttft_ms_median": 25.7, "ttft_ms_max": 25.7, "tpot_ms_median": 8.718, "tokens_per_s": 111.3, "errors": []}, {"level": 8, "ok": 8, "fail": 0, "wall_s": 0.642, "max_overlap": 8, "ttft_ms_median": 41.3, "ttft_ms_max": 45.2, "tpot_ms_median": 9.455, "tokens_per_s": 797.0, "errors": []}]}
+/home/simin/_run_e4bench.sh: line 15: 446745 Killed                  $PY -m minisgl --model "$MODEL" --port $PORT --attn "$ATTNS" --cuda-graph-max-bs $G --max-running-requests 256 --cache-type naive --memory-ratio 0.5 > $EV/server_$TAG.log 2>&1
+########## attn-fa-fi-g32 (port 2054) ##########
+[2026-11-16|09:36:12|core|rank=0] INFO     Allocating 96748 tokens for KV cache, K + V = 10.33 GiB
+[2026-11-16|09:36:12|core|rank=0] INFO     Using hybrid attention backend: prefill=fa, decode=fi
+[2026-11-16|09:36:12|core|rank=0] INFO     Start capturing CUDA graphs with sizes: [1, 2, 4, 8, 16, 24, 32]
+T5SINGLE tag=attn-fa-fi-g32 rep=0 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=71.3 tpot_ms=1.96 latency_ms=195.0 err=-
+T5SINGLE tag=attn-fa-fi-g32 rep=1 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=15.5 tpot_ms=1.93 latency_ms=137.0 err=-
+T5SINGLE tag=attn-fa-fi-g32 rep=2 in_len=128 out_len=64 ok=True chunks=64 ttft_ms=14.9 tpot_ms=1.92 latency_ms=135.8 err=-
+T5SUMMARY {"mode": "single", "tag": "attn-fa-fi-g32", "in_len": 128, "out_len": 64, "reps": 3, "ok": 3, "ttft_ms_median": 15.5, "ttft_ms_min": 14.93, "ttft_ms_max": 71.3, "tpot_ms_median": 1.9285, "latency_ms_median": 136.99, "errors": []}
+T5CONC {"level": 1, "ok": 1, "fail": 0, "wall_s": 0.142, "max_overlap": 1, "ttft_ms_median": 17.8, "ttft_ms_max": 17.8, "tpot_ms_median": 1.971, "tokens_per_s": 449.9, "errors": []}
+T5CONC {"level": 8, "ok": 8, "fail": 0, "wall_s": 0.18, "max_overlap": 8, "ttft_ms_median": 32.2, "ttft_ms_max": 36.6, "tpot_ms_median": 2.254, "tokens_per_s": 2843.0, "errors": []}
+T5SUMMARY {"mode": "conc", "tag": "attn-fa-fi-g32", "in_len": 128, "out_len": 64, "levels": [{"level": 1, "ok": 1, "fail": 0, "wall_s": 0.142, "max_overlap": 1, "ttft_ms_median": 17.8, "ttft_ms_max": 17.8, "tpot_ms_median": 1.971, "tokens_per_s": 449.9, "errors": []}, {"level": 8, "ok": 8, "fail": 0, "wall_s": 0.18, "max_overlap": 8, "ttft_ms_median": 32.2, "ttft_ms_max": 36.6, "tpot_ms_median": 2.254, "tokens_per_s": 2843.0, "errors": []}]}
+/home/simin/_run_e4bench.sh: line 15: 447095 Killed                  $PY -m minisgl --model "$MODEL" --port $PORT --attn "$ATTNS" --cuda-graph-max-bs $G --max-running-requests 256 --cache-type naive --memory-ratio 0.5 > $EV/server_$TAG.log 2>&1
+E4BENCH_DONE

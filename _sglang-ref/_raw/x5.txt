@@ -1,0 +1,383 @@
+########## RANGES python/sglang/srt/managers/schedule_batch.py (total 3653)
+--- python/sglang/srt/managers/schedule_batch.py:260-300
+  260|    # Match observations and scheduling state stay on the Req itself.
+  261|    req_pool_idx: Optional[int] = None  # req_to_token row, the register for the slots
+  262|
+  263|    # The request's own KV is [cache_protected_len, kv_allocated_len). Only the
+  264|    # methods below write the lengths.
+  265|    cache_protected_len: int = 0  # Tree cache owns [0, here) (matched or inserted)
+  266|    # This request already inserted [0, here) into the tree; later inserts count
+  267|    # a hit only on the nodes past it, so a request counts each node once.
+  268|    cache_inserted_len: int = 0
+  269|    kv_committed_len: int = 0  # KV content committed up to here, <= kv_allocated_len
+  270|    kv_allocated_len: int = 0
+  271|
+  272|    # Each window's slots in [window_dead_lo(page_size), get_evicted_seqlen(its
+  273|    # sub-pool)) are freed; every window keeps its own cursor, by sub-pool name.
+  274|    window_evict_floor: int = 0  # [0, here) never window-evicted (prefill-aware SWA)
+  275|    window_evicted_seqlens: dict[str, int] = dataclasses.field(default_factory=dict)
+  276|
+  277|    # Host-side KV backup the request holds across a retraction (unified cache).
+  278|    retraction_backup: Optional[RetractionBackup] = None
+  279|    # Finish event of a restore whose host-to-device copy may still be writing
+  280|    # this row's pages (unified cache); a host-received request joins a decode
+  281|    # batch once it has completed on every rank that shares the request (under PP,
+  282|    # admission waits for it), and freeing the row waits for it.
+  283|    restore_done_event: Optional[Any] = None
+  284|
+  285|    # Mamba state: an independent resource; whether it is held is `holds_mamba`.
+  286|    mamba_pool_idx: Optional[torch.Tensor] = None  # shape (1)
+  287|    mamba_ping_pong_track_buffer: Optional[torch.Tensor] = None  # shape (2)
+  288|    # Per entry of the ping-pong buffer: True where it holds no slot (-1).
+  289|    mamba_ping_pong_empty: Optional[list[bool]] = None
+  290|    mamba_next_track_idx: Optional[int] = None  # 0 or 1
+  291|    mamba_last_track_idx: Optional[int] = None  # 0 or 1
+  292|    # Seq len of the last cached mamba state
+  293|    mamba_last_track_seqlen: Optional[int] = None
+  294|    # Seq len of the other ping-pong slot's state. None means what is in
+  295|    # that slot cannot be named (never written, donated, freed).
+  296|    mamba_prev_track_seqlen: Optional[int] = None
+  297|    # Deferred COW: source mamba pool index from radix cache node (copy on forward stream)
+  298|    mamba_cow_src_index: Optional[torch.Tensor] = None
+  299|    # Deferred clear: newly allocated mamba slot needs zeroing on forward stream
+  300|    mamba_needs_clear: bool = False
+--- python/sglang/srt/managers/schedule_batch.py:340-395
+  340|    def mark_kv_released(self) -> None:
+  341|        self.kv_allocated_len = 0
+  342|        self.window_evicted_seqlens.clear()
+  343|
+  344|    def set_row_len(self, end: int) -> None:
+  345|        """The row holds exactly [0, end), all of it committed."""
+  346|        self.kv_allocated_len = end
+  347|        self.kv_committed_len = end
+  348|
+  349|    def allocate_decode(self, num_tokens: int) -> None:
+  350|        """A decode step holds num_tokens more slots and commits them at
+  351|        allocation, before the step runs."""
+  352|        self.kv_allocated_len += num_tokens
+  353|        self.kv_committed_len += num_tokens
+  354|
+  355|    def allocate_spec_decode(self, end: int) -> None:
+  356|        """A speculative step holds at least [0, end) and commits nothing; a
+  357|        reservation an earlier step left past end stays."""
+  358|        self.kv_allocated_len = max(self.kv_allocated_len, end)
+  359|
+  360|    def allocate_prealloc(self, fill_len: int) -> None:
+  361|        """PD decode: the preallocated row holds [0, fill_len)."""
+  362|        self.kv_allocated_len = fill_len
+  363|
+  364|    def commit_prealloc(self, fill_len: int) -> None:
+  365|        """PD decode: [0, fill_len) counts as committed, since the prefill
+  366|        node computes it and the transfer writes its KV."""
+  367|        self.kv_committed_len = fill_len
+  368|
+  369|    def commit_decode(self, num_tokens: int) -> None:
+  370|        """num_tokens more decode tokens (a verify's accepted run) are committed."""
+  371|        self.kv_committed_len += num_tokens
+  372|
+  373|    def commit_finished(self, end: int) -> None:
+  374|        """A finished turn kept by a streaming session commits up to end,
+  375|        capped at what the row holds."""
+  376|        self.kv_committed_len = min(end, self.kv_allocated_len)
+  377|
+  378|    def truncate_committed(self, end: int) -> None:
+  379|        """Committed drops to end if it is past it; nothing else changes."""
+  380|        self.kv_committed_len = min(self.kv_committed_len, end)
+  381|
+  382|    def truncate(self, end: int) -> None:
+  383|        """The row keeps at most [0, end): every length past end drops to it."""
+  384|        self.kv_allocated_len = min(self.kv_allocated_len, end)
+  385|        self.kv_committed_len = min(self.kv_committed_len, end)
+  386|        self.clamp_evicted_seqlens(end)
+  387|
+  388|    def protect_prefix(self, length: int) -> None:
+  389|        """The tree owns [0, length) of the row; the request frees only past it."""
+  390|        self.cache_protected_len = length
+  391|
+  392|    def record_insert(self, length: int) -> None:
+  393|        """The request inserted [0, length) into the tree; a shorter insert
+  394|        than an earlier one leaves the record as it is."""
+  395|        self.cache_inserted_len = max(self.cache_inserted_len, length)
+--- python/sglang/srt/managers/schedule_batch.py:755-780
+  755|        self.cached_tokens_storage = 0  # Tokens from L3 storage backend
+  756|        self._cache_breakdown_computed = (
+  757|            False  # Track if breakdown was already computed
+  758|        )
+  759|
+  760|        # Per-request count of verification forward passes.
+  761|        self.spec_verify_ct = 0
+  762|
+  763|        # Per-request count of accepted draft tokens (excludes the bonus token).
+  764|        self.spec_num_correct_drafts = 0
+  765|
+  766|        self.spec_num_block_accept_tokens = 0
+  767|
+  768|        self.spec_num_cap_tokens = 0
+  769|
+  770|        # Acceptance histogram for speculative decoding.
+  771|        # List index = number of accepted tokens in a step, List value = count of steps with that many accepted tokens.
+  772|        # Example: histogram[0] = 5 means 5 steps with 0 accepted tokens, histogram[3] = 10 means 10 steps with 3 accepted tokens.
+  773|        self.spec_correct_drafts_histogram: List[int] = []
+  774|
+  775|        self.spec_cap_lens_histogram: List[int] = []
+  776|
+  777|        # The number of times this request has been retracted / preempted.
+  778|        self.retraction_count = 0
+  779|        self.retraction_mb_id = None
+  780|
+########## RANGES python/sglang/srt/speculative/spec_utils.py (total 1450)
+--- python/sglang/srt/speculative/spec_utils.py:1010-1064
+ 1010|def move_accept_tokens_to_target_kvcache(
+ 1011|    batch: ScheduleBatch,
+ 1012|    accept_index: torch.Tensor,
+ 1013|    num_correct_drafts: torch.Tensor,
+ 1014|    token_to_kv_pool_allocator: BaseTokenToKVPoolAllocator,
+ 1015|):
+ 1016|    """
+ 1017|    Move accepted tokens (drafts + bonus) to the target KV cache.
+ 1018|
+ 1019|    Args:
+ 1020|        batch: The batch to run.
+ 1021|        accept_index: The index of the accepted tokens (incl. bonus).
+ 1022|        num_correct_drafts: Per-req count of correct drafts (excludes bonus);
+ 1023|            seq_lens is advanced by ``num_correct_drafts + 1`` to cover the bonus slot.
+ 1024|    """
+ 1025|    bs = len(batch.seq_lens)
+ 1026|    device = batch.seq_lens.device
+ 1027|    # accept_index element count, NOT bs * num_draft_tokens: for topk > 1 the
+ 1028|    # tree exceeds the accepted chain, over-reading accept_index (illegal memory).
+ 1029|    size = bs * accept_index.shape[1]
+ 1030|
+ 1031|    # fill_accept_out_cache_loc reads out_cache_loc[accept_index]; -1 sentinel ok.
+ 1032|    maybe_detect_oob(
+ 1033|        accept_index,
+ 1034|        -1,
+ 1035|        batch.out_cache_loc.size(0),
+ 1036|        "spec v2 move_accept_tokens accept_index",
+ 1037|    )
+ 1038|
+ 1039|    tgt_cache_loc = torch.zeros(
+ 1040|        size,
+ 1041|        dtype=torch.int64,
+ 1042|        device=device,
+ 1043|    )
+ 1044|    accept_out_cache_loc = torch.zeros(size, dtype=torch.int64, device=device)
+ 1045|    # The targets lead each request's verify window. Read them from that window,
+ 1046|    # not req_to_token: after verify's read-done the scheduler may hand a finished
+ 1047|    # request's row to a new request.
+ 1048|    fill_front_out_cache_loc_func(
+ 1049|        num_correct_drafts + 1,
+ 1050|        batch.out_cache_loc,
+ 1051|        tgt_cache_loc,
+ 1052|    )
+ 1053|    fill_accept_out_cache_loc_func(
+ 1054|        accept_index,
+ 1055|        batch.out_cache_loc,
+ 1056|        accept_out_cache_loc,
+ 1057|        size,
+ 1058|    )
+ 1059|    token_to_kv_pool_allocator.get_kvcache().move_kv_cache(
+ 1060|        tgt_cache_loc, accept_out_cache_loc
+ 1061|    )
+ 1062|
+ 1063|
+ 1064|class VerifyTrackIndices:
+--- python/sglang/srt/speculative/spec_utils.py:1417-1441
+ 1417|def spec_prepare_for_decode(batch: ScheduleBatch) -> None:
+ 1418|    """eagle/ngram share a stateless free function; dflash keeps stateful
+ 1419|    prep on its draft input -- the dispatcher routes.
+ 1420|    """
+ 1421|    if get_exec().mamba.enable_mamba_extra_buffer_lazy:
+ 1422|        # Scheduler phase (outside forward isolation).
+ 1423|        batch.mamba_lazy_spec_prepare(
+ 1424|            mamba_track_grid(batch.tree_cache.page_size),
+ 1425|            max_speculative_num_draft_tokens(),
+ 1426|        )
+ 1427|    if batch.spec_algorithm.is_dflash_family():
+ 1428|        batch.spec_info.prepare_for_decode(batch)
+ 1429|    elif batch.spec_algorithm.is_uno():
+ 1430|        from sglang.srt.speculative.uno_info import UnoDraftInput
+ 1431|
+ 1432|        if not isinstance(batch.spec_info, UnoDraftInput):
+ 1433|            raise RuntimeError("UNO decode preparation requires UnoDraftInput")
+ 1434|        batch.spec_info.prepare_for_decode(batch)
+ 1435|    else:
+ 1436|        from sglang.srt.speculative.eagle_utils import eagle_prepare_for_decode
+ 1437|
+ 1438|        eagle_prepare_for_decode(batch)
+ 1439|
+ 1440|
+ 1441|def get_plan_stream(
+--- python/sglang/srt/speculative/spec_utils.py:722-800
+  722|def traverse_tree(
+  723|    retrieve_next_token: torch.Tensor,
+  724|    retrieve_next_sibling: torch.Tensor,
+  725|    draft_tokens: torch.Tensor,
+  726|    grammar: BaseGrammarObject,
+  727|    allocate_token_bitmask: torch.Tensor,
+  728|    vocab_size: Optional[int] = None,
+  729|):
+  730|    """
+  731|    Traverse the tree constructed by the draft model to generate the logits mask.
+  732|    """
+  733|    assert (
+  734|        retrieve_next_token.shape == retrieve_next_sibling.shape == draft_tokens.shape
+  735|    )
+  736|
+  737|    def dfs(
+  738|        curr: int,
+  739|        retrieve_next_token: torch.Tensor,
+  740|        retrieve_next_sibling: torch.Tensor,
+  741|        parent_pos: int,
+  742|    ):
+  743|        if curr == 0:
+  744|            # the first token generated by the target model, and thus it is always
+  745|            # accepted from the previous iteration
+  746|            is_accepted = True
+  747|        else:
+  748|            parent_bitmask = allocate_token_bitmask[parent_pos]
+  749|            current_token = draft_tokens[curr]
+  750|            if vocab_size and current_token >= vocab_size:
+  751|                is_accepted = False
+  752|            else:
+  753|                # 32 boolean bitmask values are packed into 32-bit integers
+  754|                is_accepted = (
+  755|                    parent_bitmask[current_token // 32] & (1 << (current_token % 32))
+  756|                ) != 0
+  757|
+  758|        if is_accepted:
+  759|            if curr != 0:
+  760|                # Accept the current token
+  761|                try:
+  762|                    grammar.accept_token(int(draft_tokens[curr]))
+  763|                except ValueError:
+  764|                    # The matcher can reject a draft token that passed the parent
+  765|                    # mask row (mask/matcher desync, e.g. a disagg retracted-request
+  766|                    # double-accept). Clear it in the parent row so verify won't
+  767|                    # accept it, and prune this branch rather than raising to -- and
+  768|                    # killing -- the scheduler. The accept failed, so the grammar is
+  769|                    # still at the parent state; no rollback is owed for this node.
+  770|                    parent_bitmask[int(current_token) // 32] &= ~(
+  771|                        1 << (int(current_token) % 32)
+  772|                    )
+  773|                    is_accepted = False
+  774|            if is_accepted:
+  775|                if not grammar.is_terminated():
+  776|                    # Generate the bitmask for the current token
+  777|                    grammar.fill_vocab_mask(allocate_token_bitmask, curr)
+  778|                    if retrieve_next_token[curr] != -1:
+  779|                        # Visit the child node
+  780|                        dfs(
+  781|                            int(retrieve_next_token[curr]),
+  782|                            retrieve_next_token,
+  783|                            retrieve_next_sibling,
+  784|                            curr,
+  785|                        )
+  786|
+  787|                if curr != 0:
+  788|                    # Rollback the current token
+  789|                    grammar.rollback(1)
+  790|
+  791|        if retrieve_next_sibling[curr] != -1:
+  792|            # Visit the sibling node
+  793|            dfs(
+  794|                int(retrieve_next_sibling[curr]),
+  795|                retrieve_next_token,
+  796|                retrieve_next_sibling,
+  797|                parent_pos,
+  798|            )
+  799|
+  800|    dfs(0, retrieve_next_token, retrieve_next_sibling, -1)
+########## RANGES python/sglang/srt/speculative/ngram_worker.py (total 605)
+--- python/sglang/srt/speculative/ngram_worker.py:54-82
+   54|def _derive_tree_links(
+   55|    mask: np.ndarray, bs: int, draft_token_num: int
+   56|) -> tuple[torch.Tensor, torch.Tensor]:
+   57|    """Host-side (retrive_next_token, retrive_next_sibling), matching what
+   58|    reconstruct_indices_from_tree_mask produces on device.
+   59|
+   60|    ``mask[b, i, j]`` marks node j as an ancestor of node i, so i's immediate parent
+   61|    is the largest such j < i, and both links follow from the parents alone.
+   62|    """
+   63|    tree = mask.reshape(bs, draft_token_num, draft_token_num)
+   64|    node_order = np.arange(draft_token_num)
+   65|    ancestors = tree & (node_order < node_order[:, None])
+   66|    parents = np.where(ancestors.any(-1), (ancestors * node_order).argmax(-1), -1)
+   67|
+   68|    next_token = np.full((bs, draft_token_num), -1, dtype=np.int64)
+   69|    next_sibling = np.full((bs, draft_token_num), -1, dtype=np.int64)
+   70|    for b in range(bs):
+   71|        # Descending scan, so every k > i is already recorded when i is reached.
+   72|        earliest_child_of = {}
+   73|        for i in reversed(range(draft_token_num)):
+   74|            next_token[b, i] = earliest_child_of.get(i, -1)
+   75|            parent = int(parents[b, i])
+   76|            if parent >= 0:
+   77|                next_sibling[b, i] = earliest_child_of.get(parent, -1)
+   78|                earliest_child_of[parent] = i
+   79|    return torch.from_numpy(next_token), torch.from_numpy(next_sibling)
+   80|
+   81|
+   82|class NGRAMWorker(BaseSpecWorker):
+########## RANGES python/sglang/srt/speculative/eagle_worker_common.py (total 1109)
+--- python/sglang/srt/speculative/eagle_worker_common.py:701-760
+  701|def _finalize_accept_tree_path(
+  702|    batch: ScheduleBatch,
+  703|    accept_index: torch.Tensor,
+  704|    accept_lens: torch.Tensor,
+  705|    predict: torch.Tensor,
+  706|    logits_output: Any,
+  707|    bs: int,
+  708|    *,
+  709|    token_to_kv_pool_allocator: Any,
+  710|    num_draft_tokens: int,
+  711|) -> torch.Tensor:
+  712|    """Tree drafting (topk > 1): move the accepted path -- KV slots, predict,
+  713|    hidden_states -- to the contiguous front of each per-req block, which the
+  714|    downstream chain-layout code (draft-extend select_index, committed-KV reads)
+  715|    assumes. Returns compacted predict; mutates logits_output.hidden_states
+  716|    (moved only when present)."""
+  717|    move_accept_tokens_to_target_kvcache(
+  718|        batch, accept_index, accept_lens - 1, token_to_kv_pool_allocator
+  719|    )
+  720|    predict = _compact_accept_to_front(
+  721|        predict, accept_index, bs, num_draft_tokens=num_draft_tokens
+  722|    )
+  723|    if logits_output.hidden_states is not None:
+  724|        logits_output.hidden_states = _compact_accept_to_front(
+  725|            logits_output.hidden_states,
+  726|            accept_index,
+  727|            bs,
+  728|            num_draft_tokens=num_draft_tokens,
+  729|        )
+  730|    return predict
+  731|
+  732|
+  733|def _compact_accept_to_front(
+  734|    x: torch.Tensor,
+  735|    accept_index: torch.Tensor,
+  736|    bs: int,
+  737|    *,
+  738|    num_draft_tokens: int,
+  739|) -> torch.Tensor:
+  740|    """Gather the accepted tree path to the front of each per-req block.
+  741|
+  742|    ``x`` is node-indexed over the whole tree (``[bs * num_draft_tokens, ...]``),
+  743|    ``accept_index`` is ``[bs, spec_steps + 1]`` global node indices (-1 padded).
+  744|    Padded entries clamp to node 0 but land past accept_lens (never read);
+  745|    trailing unaccepted slots stay and are freed as overshoot.
+  746|    """
+  747|    nd = num_draft_tokens
+  748|    s1 = accept_index.shape[1]  # spec_steps + 1
+  749|    safe = accept_index.to(torch.int64).clamp(min=0).reshape(-1)
+  750|    gathered = x[safe]
+  751|    out = x.clone()
+  752|    out.view(bs, nd, *x.shape[1:])[:, :s1] = gathered.view(bs, s1, *x.shape[1:])
+  753|    return out
+  754|
+  755|
+  756|def run_eagle_verify(
+  757|    batch: ScheduleBatch,
+  758|    *,
+  759|    speculative_runtime_hooks: Any,
+  760|    target_worker: TpModelWorker,

@@ -1,0 +1,537 @@
+########## GREP python/sglang/srt/arg_groups/fields/memory.py /cuda_graph|piecewise|graph_max|max_bs|bs\b/ hits=1 (total 348)
+   41|                "https://www.alphaxiv.org/abs/2611.flashstate, code "
+...
+########## RANGES python/sglang/srt/model_executor/cuda_graph_config.py (total 284)
+--- python/sglang/srt/model_executor/cuda_graph_config.py:25-120
+   25|import json
+   26|from dataclasses import dataclass, field, replace
+   27|from typing import Any, Dict, List, Optional
+   28|
+   29|from sglang.srt.runtime_context import get_exec
+   30|
+   31|
+   32|class Phase:
+   33|    """The two phases of model forward."""
+   34|
+   35|    DECODE = "decode"
+   36|    PREFILL = "prefill"
+   37|    ALL = (DECODE, PREFILL)
+   38|
+   39|
+   40|class Backend:
+   41|    """CUDA graph capture backends a phase can use."""
+   42|
+   43|    # Temporary internal name while unreachable legacy branches are removed.
+   44|    TC_PIECEWISE = "tc_piecewise"
+   45|    FULL = "full"
+   46|    BREAKABLE = "breakable"
+   47|    DISABLED = "disabled"
+   48|    ALL = (FULL, BREAKABLE, DISABLED)
+   49|
+   50|
+   51|ALLOWED_BACKENDS_PER_PHASE = {
+   52|    Phase.DECODE: (
+   53|        Backend.FULL,
+   54|        Backend.BREAKABLE,
+   55|        Backend.DISABLED,
+   56|    ),
+   57|    # full for prefill captures one whole-forward graph per num_tokens
+   58|    # bucket with a fixed request-slot count; replay pads num_tokens up to
+   59|    # the nearest captured bucket. Opt-in: the padding waste is the
+   60|    # operator's call.
+   61|    Phase.PREFILL: (
+   62|        Backend.FULL,
+   63|        Backend.BREAKABLE,
+   64|        Backend.DISABLED,
+   65|    ),
+   66|}
+   67|
+   68|# Per-phase settings schema. Keys other than backend are runner-level
+   69|# (read by any backend in that phase).
+   70|# For prefill, bs carries aggregate-token capture buckets for every backend;
+   71|# full_prefill_max_req separately controls Full's fixed request-slot count.
+   72|# full_prefill_max_req and full_prefill_prefix_chunk_tokens are prefill-only and
+   73|# only meaningful when backend == full. max_context_size is shared by the
+   74|# breakable and full prefill body-capture backends.
+   75|ALLOWED_KEYS_PER_PHASE = {
+   76|    Phase.DECODE: ("backend", "max_bs", "bs"),
+   77|    Phase.PREFILL: (
+   78|        "backend",
+   79|        "max_bs",
+   80|        "bs",
+   81|        "max_context_size",
+   82|        "full_prefill_max_req",
+   83|        "full_prefill_prefix_chunk_tokens",
+   84|        "max_seq_len",
+   85|    ),
+   86|}
+   87|
+   88|
+   89|@dataclass
+   90|class PhaseConfig:
+   91|    """Per-phase CUDA graph settings."""
+   92|
+   93|    backend: str = Backend.DISABLED
+   94|    max_bs: Optional[int] = None
+   95|    bs: Optional[List[int]] = None
+   96|    # Internal compatibility only; rejected by both configuration parsers.
+   97|    tc_compiler: str = "eager"
+   98|    # Effective for both full and breakable backends and currently only DSV4:
+   99|    # fixed maximum context length used by context-shaped prefill graph metadata.
+  100|    # Every token bucket shares this size; larger live contexts run eagerly.
+  101|    max_context_size: Optional[int] = None
+  102|    # Only meaningful for the prefill phase with backend == full: max number of
+  103|    # request slots baked into each captured graph. Real bs <= full_prefill_max_req
+  104|    # reuses the graph (unused slots become zero-length sentinels); larger
+  105|    # batches fall back to eager. Ignored by BCG. None
+  106|    # auto-derives chunked_prefill_size // 512.
+  107|    full_prefill_max_req: Optional[int] = None
+  108|    # Only meaningful for Full prefill CUDA graphs that capture a distinct
+  109|    # cached-prefix topology: aggregate cached-prefix tokens represented by one
+  110|    # fixed-capacity chunk across all request slots. FullCG captures 1/2/4/8/16
+  111|    # chunk variants and chooses the smallest one covering a batch. None uses
+  112|    # the scheduler's aggregate chunked_prefill_size token budget.
+  113|    full_prefill_prefix_chunk_tokens: Optional[int] = None
+  114|    # Prefill only: a batch whose longest sequence exceeds this replays eagerly, and
+  115|    # backends that capture context-wide work size it. None defers to token buckets.
+  116|    max_seq_len: Optional[int] = None
+  117|
+  118|
+  119|def default_prefill_backend() -> str:
+  120|    """Enable BCG by default on CUDA; other platforms remain opt-in."""
+--- python/sglang/srt/model_executor/cuda_graph_config.py:140-200
+  140|            for name in Phase.ALL
+  141|        }
+  142|    )
+  143|
+  144|
+  145|@dataclass
+  146|class CudaGraphConfig:
+  147|    """Top-level CUDA graph config: one PhaseConfig per phase."""
+  148|
+  149|    decode: PhaseConfig = field(
+  150|        default_factory=lambda: PhaseConfig(backend=Backend.FULL)
+  151|    )
+  152|    prefill: PhaseConfig = field(
+  153|        default_factory=lambda: PhaseConfig(backend=default_prefill_backend())
+  154|    )
+  155|
+  156|    def __getitem__(self, phase: str) -> PhaseConfig:
+  157|        """Phase-string lookup; kept for migration ergonomics."""
+  158|        if phase not in Phase.ALL:
+  159|            raise KeyError(phase)
+  160|        return getattr(self, phase)
+  161|
+  162|    def to_dict(self) -> Dict[str, Dict[str, Any]]:
+  163|        # Diff-only, not asdict: the parser locks every (phase, key) it sees,
+  164|        # so emitting defaults would lock fields the caller never set.
+  165|        baseline = default_cuda_graph_config()
+  166|        return {
+  167|            Phase.DECODE: _diff_phase(self.decode, baseline.decode),
+  168|            Phase.PREFILL: _diff_phase(self.prefill, baseline.prefill),
+  169|        }
+  170|
+  171|    @classmethod
+  172|    def from_dict(cls, raw: Optional[Dict[str, Dict[str, Any]]]) -> "CudaGraphConfig":
+  173|        """Build from a (partial) dict of overrides, defaults fill the rest.
+  174|        Unknown phases / keys are silently dropped — the JSON-input
+  175|        validator (parse_cuda_graph_config_arg) rejects them upstream."""
+  176|        cfg = cls()
+  177|        if not raw:
+  178|            return cfg
+  179|        for phase, phase_settings in raw.items():
+  180|            if phase not in Phase.ALL or not isinstance(phase_settings, dict):
+  181|                continue
+  182|            phase_cfg = getattr(cfg, phase)
+  183|            if phase_settings.get("backend") == "tc_piecewise":
+  184|                raise ValueError(
+  185|                    "tc_piecewise was removed; select breakable, full, or disabled"
+  186|                )
+  187|            if "tc_compiler" in phase_settings:
+  188|                raise ValueError("tc_compiler was removed with tc_piecewise")
+  189|            allowed = ALLOWED_KEYS_PER_PHASE[phase]
+  190|            for key, value in phase_settings.items():
+  191|                if key in allowed:
+  192|                    setattr(phase_cfg, key, value)
+  193|        return cfg
+  194|
+  195|
+  196|def default_cuda_graph_config() -> CudaGraphConfig:
+  197|    """Fresh CudaGraphConfig populated with canonical defaults."""
+  198|    return CudaGraphConfig()
+  199|
+  200|
+--- python/sglang/srt/model_executor/cuda_graph_config.py:196-284
+  196|def default_cuda_graph_config() -> CudaGraphConfig:
+  197|    """Fresh CudaGraphConfig populated with canonical defaults."""
+  198|    return CudaGraphConfig()
+  199|
+  200|
+  201|def _diff_phase(actual: PhaseConfig, baseline: PhaseConfig) -> Dict[str, Any]:
+  202|    """Return only fields whose value differs from the per-phase default."""
+  203|    return {
+  204|        f.name: getattr(actual, f.name)
+  205|        for f in dataclasses.fields(actual)
+  206|        if getattr(actual, f.name) != getattr(baseline, f.name)
+  207|    }
+  208|
+  209|
+  210|def check_cuda_graph_backend(phase: str, backend: str) -> bool:
+  211|    """True if cuda_graph_config[phase].backend == backend on the
+  212|    published config. Returns False if the config has not been published
+  213|    yet (e.g. unit tests, early startup)."""
+  214|
+  215|    try:
+  216|        cfg = get_exec().graph.cuda_graph_config
+  217|    except ValueError:
+  218|        return False
+  219|    if cfg is None or phase not in Phase.ALL:
+  220|        return False
+  221|    return getattr(cfg, phase).backend == backend
+  222|
+  223|
+  224|def cuda_graph_fully_disabled() -> bool:
+  225|    """True iff cuda_graph_config has Backend.DISABLED on every phase.
+  226|
+  227|    Use at sites that ask the legacy server_args.disable_cuda_graph
+  228|    question ("no CG anywhere globally") — e.g., preallocating buffers
+  229|    that any captured graph would otherwise reuse, or one-shot init
+  230|    that's a no-op when CG is completely off.
+  231|    """
+  232|    return check_cuda_graph_backend(
+  233|        Phase.DECODE, Backend.DISABLED
+  234|    ) and check_cuda_graph_backend(Phase.PREFILL, Backend.DISABLED)
+  235|
+  236|
+  237|def parse_cuda_graph_backend_arg(raw: str) -> str:
+  238|    """Reject the retired backend before argparse checks supported choices."""
+  239|    if raw == "tc_piecewise":
+  240|        raise argparse.ArgumentTypeError(
+  241|            "tc_piecewise was removed; select breakable, full, or disabled"
+  242|        )
+  243|    return raw
+  244|
+  245|
+  246|def parse_cuda_graph_config_arg(raw: str) -> Dict[str, Dict[str, Any]]:
+  247|    """argparse type for --cuda-graph-config: parse JSON dict of
+  248|    phase → settings dict. Each phase's settings dict is itself validated
+  249|    against ALLOWED_KEYS_PER_PHASE. Returns a plain dict — the
+  250|    precedence pipeline in ServerArgs converts to CudaGraphConfig
+  251|    after merging."""
+  252|    try:
+  253|        parsed = json.loads(raw)
+  254|    except json.JSONDecodeError as e:
+  255|        raise argparse.ArgumentTypeError(f"--cuda-graph-config must be JSON: {e}")
+  256|    if not isinstance(parsed, dict):
+  257|        raise argparse.ArgumentTypeError(
+  258|            f"--cuda-graph-config must be a JSON object, got {type(parsed).__name__}"
+  259|        )
+  260|
+  261|    result: Dict[str, Dict[str, Any]] = {}
+  262|    for phase, phase_settings in parsed.items():
+  263|        phase = str(phase)
+  264|        if phase not in Phase.ALL:
+  265|            raise argparse.ArgumentTypeError(
+  266|                f"--cuda-graph-config: unknown phase '{phase}', expected one of {Phase.ALL}"
+  267|            )
+  268|        if not isinstance(phase_settings, dict):
+  269|            raise argparse.ArgumentTypeError(
+  270|                f"--cuda-graph-config['{phase}'] must be a JSON object, got "
+  271|                f"{type(phase_settings).__name__}"
+  272|            )
+  273|        if "backend" in phase_settings:
+  274|            parse_cuda_graph_backend_arg(phase_settings["backend"])
+  275|        allowed = ALLOWED_KEYS_PER_PHASE[phase]
+  276|        result[phase] = {}
+  277|        for key, value in phase_settings.items():
+  278|            if key not in allowed:
+  279|                raise argparse.ArgumentTypeError(
+  280|                    f"--cuda-graph-config['{phase}']: unknown key '{key}', expected one of {allowed}"
+  281|                )
+  282|            result[phase][key] = value
+  283|    return result
+  284|
+########## RANGES python/sglang/srt/model_executor/runner/base_cuda_graph_runner.py (total 208)
+--- python/sglang/srt/model_executor/runner/base_cuda_graph_runner.py:60-135
+   60|        gc.disable()
+   61|    try:
+   62|        yield
+   63|    finally:
+   64|        if should_freeze:
+   65|            if gc_was_enabled:
+   66|                gc.enable()
+   67|            gc.unfreeze()
+   68|            gc.collect()
+   69|
+   70|
+   71|def get_batch_sizes_to_capture(
+   72|    model_runner: ModelRunner,
+   73|    captured_req_width: int = 1,
+   74|    *,
+   75|    gathered_buffer_required: Optional[bool] = None,
+   76|) -> Tuple[List[int], List[int]]:
+   77|    """Build the (capture_bs, compile_bs) lists for the decode runner.
+   78|
+   79|    Filters cuda_graph_config[decode].bs by attention-tp/cp alignment
+   80|    constraints and clamps to req_to_token_pool.size.
+   81|    """
+   82|
+   83|    capture_bs = list(get_exec().graph.cuda_graph_config.decode.bs)
+   84|    num_max_requests = model_runner.req_to_token_pool.size
+   85|    dllm_config = DllmConfig.from_server_args(model_runner.server_args)
+   86|    if dllm_config is not None and dllm_config.requires_separate_context_encoding:
+   87|        num_max_requests = min(num_max_requests, dllm_config.max_running_requests)
+   88|
+   89|    # These are decode/verify/draft buckets, not CP-prefill buckets. On the
+   90|    # full-TP DSA dispatch path their rows are replicated across CP ranks, so
+   91|    # padding to CP width only creates dummy requests (e.g. bs=4 for one
+   92|    # six-token verify at CP8). Keep the original constraint elsewhere.
+   93|    decode_uses_tp_rows = False
+   94|    if can_defer_cp_decode_attn_tp():
+   95|        hf_config = model_runner.model_config.hf_config
+   96|        decode_uses_tp_rows = (
+   97|            is_deepseek_dsa(hf_config)
+   98|            and getattr(hf_config, "q_lora_rank", None) is not None
+   99|        )
+  100|    mul_base = get_cuda_graph_batch_size_alignment(
+  101|        gathered_buffer_required=gathered_buffer_required,
+  102|        include_cp_alignment=not decode_uses_tp_rows,
+  103|    )
+  104|    # TBO splits each request's rows across two micro-batches, so the
+  105|    # alignment constraint applies per request rather than per token row.
+  106|    alignment_width = captured_req_width
+  107|    if get_exec().overlap.enable_two_batch_overlap:
+  108|        alignment_width = 1
+  109|
+  110|    # pad `num_max_requests` to avoid being filtered out
+  111|    num_max_requests = ceil_align(num_max_requests, mul_base)
+  112|    if max(capture_bs) > num_max_requests:
+  113|        # In some cases (e.g., with a small GPU or --max-running-requests), the #max-running-requests
+  114|        # is very small. We add more values here to make sure we capture the maximum bs.
+  115|        capture_bs += [num_max_requests]
+  116|
+  117|    # Model input token count = bs * alignment_width; must be a multiple of attn_tp_size.
+  118|    capture_bs = [bs for bs in capture_bs if bs * alignment_width % mul_base == 0]
+  119|    capture_bs = [bs for bs in capture_bs if bs <= num_max_requests]
+  120|    capture_bs = list(sorted(set(capture_bs)))
+  121|
+  122|    assert len(capture_bs) > 0 and capture_bs[0] > 0, f"{capture_bs=}"
+  123|    compile_bs = (
+  124|        [bs for bs in capture_bs if bs <= get_exec().graph.torch_compile_max_bs]
+  125|        if get_flags().capture.enable_torch_compile
+  126|        else []
+  127|    )
+  128|    return capture_bs, compile_bs
+  129|
+  130|
+  131|class BaseCudaGraphRunner(BaseRunner):
+  132|    """Abstract base for phase-specific cuda-graph runners.
+  133|
+  134|    A subclass (DecodeCudaGraphRunner / PrefillCudaGraphRunner) owns one
+  135|    phase and plugs in a BaseGraphBackend that handles the
+########## RANGES python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py (total 2267)
+--- python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py:265-330
+  265|class DecodeCudaGraphRunner(BaseCudaGraphRunner):
+  266|    """Decode-phase CUDA graph runner.
+  267|
+  268|    Owns: static input buffers (DecodeInputBuffers), capture-bs list,
+  269|    attention backend, two-batch-overlap plugin, DeepEP adapter, and the
+  270|    pluggable self.backend that handles the actual capture/replay.
+  271|    """
+  272|
+  273|    _restage_skip = False
+  274|    _staged_inputs = None
+  275|    # Unlimited-OCR v2 decode input/output relay; None for every other model.
+  276|    uocr_graph_io: Optional[UOCRDecodeGraphIO] = None
+  277|
+  278|    _draft_glue_logged = 0
+  279|
+  280|    dllm_input_preparation = None
+  281|    dllm_attention = None
+  282|    # The attention variants, captured at attention_variant_sizes (None: every batch
+  283|    # size); class defaults, since runners built without __init__ set neither
+  284|    attention_graph_variants: Optional[AttentionGraphVariants] = None
+  285|    attention_variant_sizes: Optional[frozenset[int]] = None
+  286|    # The target-verify logits formats, (None,) unless the target shards its verify
+  287|    logits_graph_variants: tuple = (None,)
+  288|    _verify_logits_processor: Optional[LogitsProcessor] = None
+  289|    # Set in __init__: which DSpark runner's prep the glue graph serves past the guard.
+  290|    _draft_metadata_glue = False
+  291|    _target_metadata_glue = False
+  292|    _padded_glue = False
+  293|    _metadata_prep_fork: Optional[tuple] = None
+  294|    # Set in __init__: a speculative verify's checkpoint ids for its replay prep.
+  295|    _verify_checkpoint_ids: Optional[torch.Tensor] = None
+  296|    _metadata_prep_fork_resolved = False
+  297|    _early_verify_metadata = None
+  298|    _skips_prefilled_inputs = False
+  299|    _prefilled_inputs: Optional[tuple] = None
+  300|    num_prefilled_input_skips = 0
+  301|    # SGLANG_OPT_SKIP_GLUED_REPLAY_VIEW, read in __init__.
+  302|    _skip_glued_replay_view = False
+  303|
+  304|    def __init__(
+  305|        self,
+  306|        model_runner: ModelRunner,
+  307|        *,
+  308|        attn_backend=None,
+  309|        speculative_num_steps: Optional[int] = None,
+  310|        speculative_num_draft_tokens: Optional[int] = None,
+  311|        record_nolora_graph: bool = False,
+  312|    ):
+  313|        super().__init__(model_runner)
+  314|        # The env only opts in to the automatic LoRA variant pair; explicit
+  315|        # requests (the UNO runner) are honoured regardless.
+  316|        self.record_nolora_graph = _should_record_nolora_graph(
+  317|            model_runner, record_nolora_graph
+  318|        )
+  319|
+  320|        # In-graph metadata prep: shared buffers -> in-graph private data
+  321|        self.in_graph_metadata_prep_done: Optional[torch.cuda.Event] = None
+  322|        # SGLANG_OPT_DSV41_DSPARK_SKIP_PREFILLED_INPUTS: the (input_ids, positions)
+  323|        # tensors the plan-time load already copied into this runner's buffers.
+  324|        self._prefilled_inputs: Optional[tuple] = None
+  325|        self.num_prefilled_input_skips = 0
+  326|        # SGLANG_OPT_DSV41_DSPARK_DRAFT_PREP_FORK: (stream, event) the draft graph's
+  327|        # in-graph metadata prep is forked onto; resolved at the first capture.
+  328|        self._metadata_prep_fork: Optional[tuple] = None
+  329|        self._metadata_prep_fork_resolved = False
+  330|
+--- python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py:967-1010
+  967|    def can_run_graph(self, forward_batch: ForwardBatch):
+  968|        # Disable for token embedding overrides (dynamic per-request)
+  969|        if forward_batch.replace_embeds is not None:
+  970|            return False
+  971|
+  972|        ragged_layout = (
+  973|            forward_batch.ragged_verify_layout if self.ragged_verify_mode else None
+  974|        )
+  975|        if ragged_layout is not None:
+  976|            return self._can_run_ragged_verify_graph(forward_batch, ragged_layout)
+  977|        if self.ragged_verify_mode and forward_batch.forward_mode.is_target_verify():
+  978|            return False
+  979|
+  980|        # Uniform-width replay invariant: the batch's actual per-request width
+  981|        # must match this runner's capture width; anything else falls back to
+  982|        # eager. (Unset widths pass: not every path fills the field yet.)
+  983|        spec_info = forward_batch.spec_info
+  984|        if (
+  985|            spec_info is not None
+  986|            and spec_info.num_tokens_per_req > 0
+  987|            and spec_info.num_tokens_per_req != self.captured_req_width
+  988|        ):
+  989|            return False
+  990|
+  991|        if self.require_mlp_tp_gather:
+  992|            cuda_graph_bs = self._max_dp_batch_size(forward_batch)
+  993|        else:
+  994|            cuda_graph_bs = forward_batch.batch_size
+  995|
+  996|        graph_key = self._with_logits_variant(
+  997|            self._make_graph_key(
+  998|                cuda_graph_bs,
+  999|                variant_label=self._resolve_lora_variant(forward_batch),
+ 1000|                attention_variant=(
+ 1001|                    self._resolve_attention_variant(forward_batch, cuda_graph_bs)
+ 1002|                    if self.disable_padding
+ 1003|                    else None
+ 1004|                ),
+ 1005|            ),
+ 1006|            self._resolve_logits_variant(forward_batch),
+ 1007|        )
+ 1008|
+ 1009|        is_bs_supported = (
+ 1010|            self.backend.can_run(forward_batch, graph_key)
+########## GREP python/sglang/srt/model_executor/runner_backend/tc_piecewise_cuda_graph_backend.py /^class |^    def |^\"\"\"|piecewise|prefill/ hits=26 (total 275)
+   13|# ==============================================================================
+   14|"""TcPiecewiseCudaGraphBackend — torch.compile-driven piecewise CUDA graph.
+   15|
+...
+   17|callables internally capture sub-graphs via
+   18|compilation/cuda_piecewise_backend. torch.compile owns the per-shape
+   19|cache so this backend has no _graphs table — only a single
+...
+   20|_compiled_fn reused for every shape.
+   21|"""
+   22|
+...
+   45|)
+   46|from sglang.srt.model_executor.runner_backend_utils.tc_piecewise_cuda_graph import (
+   47|    enable_tc_piecewise_cuda_graph,
+...
+   48|)
+...
+   88|
+   89|class TcPiecewiseCudaGraphBackend(BaseGraphBackend):
+   90|    """torch.compile-driven piecewise capture; attention metadata
+...
+   91|    recomputed at replay outside the compiled callable's sub-graphs.
+...
+   93|
+   94|    def __init__(self, cuda_graph_runner: BaseCudaGraphRunner) -> None:
+   95|        model_runner = cuda_graph_runner.model_runner
+...
+  112|    @staticmethod
+  113|    def build_compilation_config(server_args: ServerArgs) -> CompilationConfig:
+  114|        """Construct a CompilationConfig from ServerArgs and
+...
+  115|        register the MoE A2A split-op when DeepEP / Mooncake is in use."""
+  116|        prefill = get_exec().graph.cuda_graph_config.prefill
+  117|        num_tokens = prefill.bs
+...
+  118|        compiler = prefill.tc_compiler
+...
+  119|        assert num_tokens is not None, "cuda_graph_config[prefill].bs is not set"
+...
+  120|        assert compiler in _VALID_COMPILERS, (
+...
+  121|            f"By now, only {_VALID_COMPILERS} are supported for the "
+  122|            "tc_piecewise prefill compiler."
+  123|        )
+...
+  131|        if get_moe_a2a_backend().is_deepep() or get_moe_a2a_backend().is_mooncake():
+  132|            config.add_split_op("sglang.moe_forward_piecewise_cuda_graph_impl")
+  133|
+...
+  136|    @staticmethod
+  137|    def install_compile(
+  138|        language_model: Any,
+...
+  153|
+  154|    def _run_compile_pass(self, cuda_graph_runner: BaseCudaGraphRunner) -> None:
+  155|        """JIT-activate kernels at the smallest shape, install
+...
+  165|        compiler = self._compile_config.compiler
+  166|        with enable_tc_piecewise_cuda_graph():
+  167|            try:
+...
+  221|    @contextmanager
+  222|    def capture_session(self, stream: torch.cuda.Stream):
+  223|        self._capture_stream = stream
+...
+  230|
+  231|    def capture_one(
+  232|        self,
+...
+  238|        # Call 1 warms FX state; call 2 captures the cuda graph inside capture_session.
+  239|        # See cuda_piecewise_backend.py for the FX backend that drives the capture.
+  240|        for _ in range(2):
+...
+  246|
+  247|    def can_run(self, forward_batch: ForwardBatch, shape_key: ShapeKey) -> bool:
+  248|        # torch.compile manages its per-shape cache internally.
+...
+  252|    @contextmanager
+  253|    def replay_session(self):
+  254|        with enable_tc_piecewise_cuda_graph():
+...
+  255|            yield
+...
+  256|
+  257|    def replay(
+  258|        self,
+...
+  269|
+  270|    def cleanup(self) -> None:
+  271|        self._compiled_fn = None
+...

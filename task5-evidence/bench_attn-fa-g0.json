@@ -1,0 +1,14 @@
+{
+ "mode": "single",
+ "tag": "attn-fa-g0",
+ "in_len": 128,
+ "out_len": 64,
+ "reps": 3,
+ "ok": 3,
+ "ttft_ms_median": 23.41,
+ "ttft_ms_min": 22.93,
+ "ttft_ms_max": 342.33,
+ "tpot_ms_median": 8.9258,
+ "latency_ms_median": 585.73,
+ "errors": []
+}

@@ -1,0 +1,14 @@
+{
+ "mode": "single",
+ "tag": "fp8_nograph",
+ "in_len": 4096,
+ "out_len": 128,
+ "reps": 5,
+ "ok": 5,
+ "ttft_ms_median": 97.53,
+ "ttft_ms_min": 95.84,
+ "ttft_ms_max": 429.63,
+ "tpot_ms_median": 25.8467,
+ "latency_ms_median": 3380.71,
+ "errors": []
+}

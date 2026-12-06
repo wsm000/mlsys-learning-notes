@@ -1,0 +1,101 @@
+# provenance · Mini-SGLang 第二期 Task 6（issue #23）证据指纹
+
+生成时间：2026-11-15（Lead 归档时计算，Windows PowerShell Get-FileHash -Algorithm MD5）
+
+## 1. mini-sglang 源码（vm-60 `~/mini-sglang`，与本地只读副本 `mini-sglang/` 逐文件一致）
+
+本任务**未修改任何 mini-sglang 源码**：探针全部是客户端 monkey-patch 或 mini 自带的 `MINISGL_*` 环境变量（`env.py` 的 `EnvVar` 机制）。
+
+| md5 | 文件（相对 `mini-sglang/python/`） | 本任务中的作用 |
+|---|---|---|
+| d7761d96d4d88cbf86231ba1427c2090 | minisgl/engine/graph.py | `GraphRunner` / `can_use_cuda_graph` / `graph_map[padded_size]` / `_determine_cuda_graph_bs` |
+| ff98e0a0aa4171a053a78a0ba06247ee | minisgl/engine/engine.py | 后端 auto 分派（sm89→fi）、KV 池页数计算 |
+| ab004115600fcf50d9b4a4cb208de0fd | minisgl/attention/fi.py | FlashInfer 后端 + 每 bs 一个 `CUDAGraphBatchDecodeWithPagedKVCacheWrapper` |
+| 9ec5eae03eac4245d2e4584f7b003882 | minisgl/attention/fa.py | FlashAttention 后端（sgl_kernel flash_attn_with_kvcache） |
+| cf6613d1ee441e6d7c01d77de72967cf | minisgl/attention/base.py | `BaseAttnBackend` / `HybridBackend` 六个钩子 |
+| 2c1076f43283d6a60256ca1d03fe0882 | minisgl/attention/__init__.py | `SUPPORTED_ATTENTION_BACKENDS` 注册表 + `fa,fi` 混合解析 |
+| 87ed299d0cbdab41352df384d5acec6f | minisgl/scheduler/scheduler.py | overlap scheduling 深度 1、`SCHED_TRACE` 埋点 |
+| 0a10fba565f94fb904f557b316c57dfd | minisgl/scheduler/decode.py | `DecodeManager`（每步只排 1 token） |
+| c21aebdddfa3086ab9016b0b35941535 | minisgl/scheduler/cache.py | `match_req` 排除最后一个 token、`cache_req` 插入时机 |
+| b4d748c626fe407ead4308dac3e27b60 | minisgl/kvcache/mha_pool.py | `MHAKVCache` 单一 dense buffer（无量化元数据） |
+| c05f8fde462c2ed577b000bd446b765a | minisgl/kvcache/base.py | KV Pool / PrefixCache 接口（无 rollback） |
+| 8098fd6c4ad18da00fb7224774ece18f | minisgl/server/args.py | CLI 参数（无 `--cuda-graph-bs`、无 `--kv-cache-dtype`） |
+| 09fa31d71230fcbefc3ff9d3c3bdc614 | minisgl/engine/config.py | `EngineConfig`（`cuda_graph_bs` 字段存在但 CLI 从不写） |
+| ab484ddd34be466da8a29d8cabfddb1f | minisgl/env.py | `MINISGL_*` 环境变量机制（`SCHEDULER_TRACE` 等） |
+
+> 上游对照：sgl-project/mini-sglang main = `9a91cfafe754aa85daee49998176275667eb58f2`（2026-05-17），与本快照 121 个文件里 118 个字节级相同，差异分析见 `_sglang-ref/mini-upstream-delta.md`。
+
+## 2. 运行环境（vm-60）
+
+| 项 | 值 |
+|---|---|
+| GPU | NVIDIA GeForce RTX 4090 D 24564 MiB（sm_89），驱动 570.211.01 / CUDA 12.8 |
+| Python | 3.10.12（`~/mini-sglang/.venv`） |
+| torch | 2.9.1+cu128 |
+| flashinfer | 0.5.3（decode 走 `CUDAGraphBatchDecodeWithPagedKVCacheWrapper`） |
+| sgl_kernel | 可用（fa 后端依赖） |
+| JIT | CUDA_HOME=`~/cuda-home/usr/local/cuda-12.8`、CXX=g++-11、`TVM_FFI_CACHE_DIR=~/.cache/tvm-ffi` |
+| 模型 | `Qwen/Qwen3-0.6B` 本地 snapshot `c1899de289a04d12100db370d81485cdf75e47ca`（`HF_HUB_OFFLINE=1`） |
+
+## 3. 本目录文件指纹
+
+### 3.1 日志（真实运行产物，未加工）
+
+| md5 | 文件 | 内容 |
+|---|---|---|
+| 4c887e47108ee82a1b67b125e2af58a2 | e3-g0.round.log | `--cuda-graph-max-bs 0` 三并发 SUMMARY |
+| e45d9dd7f7a9700b539be184c0dda2b7 | e3-g32.round.log | `--cuda-graph-max-bs 32` 五并发 SUMMARY |
+| 36dc3fc56f936504a0f349096dca642c | e3-g128.round.log | `--cuda-graph-max-bs 128` 五并发 SUMMARY |
+| d0534fa94885f70d9a8d9084d9b624c9 | e3b-batch.log | bs=48 悬崖 + graph 64 对照 |
+| 6761ae2969134ad56ba973f57208c41e | e1-e4-batch.log | 默认档 auto=160 + E4 四场景 + naive 对照 |
+| d61d00bb6aceafc8387ab704f6dc6a19 | e1-probe-run.log | forward-tape 探针（graph 32 / 0 两次） |
+| 055bbcdc49c97e541dede7fb1ad45c56 / bce223c3de04fff8066f3f6c22f1fa69 | e1-probe-g0.log / e1-probe-g32.log | 探针首次运行（因 GPU 被占而失败，保留作卡点证据） |
+| fbd873664e2d2430f10bdcdba3034edb | server_e3-g0.log | graph 关闭时的 server 日志（`CUDA graph is disabled.`） |
+| d2dfd67bac9c7486383b4cf324c10924 | server_e3-g32.log | 捕获列表 `[1,2,4,8,16,24,32]` + free mem 2.11→2.00 GiB |
+| 08fdf7bdeeaf41c2d53f06c57e1dd3c0 | server_e3-g128.log | 19 个 graph + free mem 2.09→1.83 GiB |
+| e8cb2116cfa23b38cb26006ce9436b1e | server_e3-g64-b48.log | 抬到 64 后 bs=48 重新进图 |
+| 5c55e0ef07a44f037f179e5fc34cf96b | server_e3-gauto.log | 默认 max-bs（160，23 个 graph） |
+| 7d7295abe29ba003102342ead4d67434 | server_e3-g0-pad.log | eager 下 bs=12/16 对照 |
+| 436125d37610159912a853579a4ae774 / 4532c91fc18ba5d66c2c2c99a3cd2409 | server_e3-g32-b48.log / server_e3-g32-noovl.log | 悬崖 / overlap 交叉 |
+| b126e4fec29e8a2478bc9fd439495e14 | server_e4-radix.log | 四场景 + `MINISGL_SCHEDULER_TRACE=1` 命中率原文 |
+| 17ad0612790750bd222481b33ee0a35f | server_e4-naive.log | naive 对照（命中率必须为 0） |
+| e55fc19681a860bdcb1ef068d7d44990 / 2d0c3f1c88a9fac224019367463e2d4f | server_e4-radix-s5.log / e4-s5.log | **s5 失败现场**（GPU 被占，KV 只分到 0.35 GiB 后崩溃） |
+
+### 3.2 脚本（可复现）
+
+| md5 | 文件 | 作用 |
+|---|---|---|
+| 886e834ce31964992c805f001811f432 | scripts/task6_bench.py | E3 压测客户端（/generate SSE，requests+threads） |
+| 8601a7db381c4befac48b4938e499c98 | scripts/task6_e4.py | E4 四场景压测 |
+| 92aaabd6abf620cca8b9f3faa34d7761 | scripts/e1_probe_forward.py | forward-tape 探针（monkey-patch `Engine.forward_batch`） |
+| 5434bb24604f67cf902cffe72587540f | scripts/run_srv.sh | server 启停 + 端口清理 + 就绪/smoke 校验 |
+| 20c66ba394b3e775acfdcf69966314d7 | scripts/run_probe.sh | E1 探针批处理 |
+| 85e679ec49f46df73f8a4205fc6fe4ec / 674e1058ae7473d81e7d8c27a2ddfdf7 | scripts/run_e3.sh / scripts/run_batch_e3b.sh | E3 单组 / 批处理 |
+| 1761a333e8f1d5ab72d12e5207941bf3 | scripts/run_batch_e14.sh | E1+默认档 batch |
+| 09e887681e847a582ea32073466d65e8 | scripts/setup.sh | 环境准备 |
+| 506aaaffb8bddfb3a76ead702faa13cf | task6_e4_hitrate.py | **Lead 独立复核**：从 SCHED_TRACE 重算 hit rate |
+
+### 3.3 图（6 张，Pillow 渲染，源数据全部来自 3.1 的日志）
+
+| md5 | 文件 |
+|---|---|
+| 51e2ca286424e945c0095ce43a236ae8 | figures/runshot_task6_01_cudagraph_sweep.png |
+| 38b29595497c87fa5c742097343016df | figures/runshot_task6_02_capture_cost.png |
+| c0eebe944afc5026449a8a35d57ea153 | figures/runshot_task6_03_padding_cliff.png |
+| 0d93c75d9eed66d670766db1ce1f2850 | figures/runshot_task6_04_e4_scenarios.png |
+| 5d588788cdbacdaa4ca1107d6b3ce2b4 | figures/runshot_task6_05_cache_hit.png |
+| 02ec98297931a3dc698b61050cb5ad83 | figures/runshot_task6_06_scenario_metrics.png |
+| 092f3521316ea39a0bc1e249c70b4b9b / 0ec23ecdc66c45b8afc280fd1fee199d | render_figs.py / render_fig6.py（渲染脚本本身） |
+
+## 4. 一句话复现
+
+```bash
+export CUDA_HOME=$HOME/cuda-home/usr/local/cuda-12.8 CXX=/usr/bin/g++-11
+export PATH=$HOME/mini-sglang/.venv/bin:$CUDA_HOME/bin:$PATH   # .venv/bin 里有 ninja
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TVM_FFI_CACHE_DIR=$HOME/.cache/tvm-ffi
+flock -w 3600 ~/tt56_gpu.lock -c 'bash ~/minisgl-task6-work/run_srv.sh e3-g32 32 -- \
+  ~/mini-sglang/.venv/bin/python ~/minisgl-task6-work/task6_bench.py --port 1920 \
+  --model <local-snapshot> --in-len 128 --out-len 128 --concs 1,8,32 --reps 3 --tag e3-g32'
+```
+
+vm-60 原始产物目录：`~/minisgl-task6-work/`（脚本）与 `~/minisgl-task6-evidence/`（日志）。

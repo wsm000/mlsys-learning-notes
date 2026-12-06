@@ -1,0 +1,28 @@
+T5ACC tag=bf16 cases=20 lens=[128, 128, 128, 128, 128, 128, 128, 128, 1024, 1024, 1024, 1024, 1024, 1024, 3072, 3072, 3072, 3072, 3072, 3072]
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1m[2026-11-16|09:17:04|core|rank=0][0m [32mINFO    [0m Free memory before loading model: 22.76 GiB
+Loading weights:   0%|          | 0/1 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.66it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.66it/s]
+[1m[2026-11-16|09:17:04|core|rank=0][0m [32mINFO    [0m Allocating 94886 tokens for KV cache, K + V = 10.13 GiB
+[1m[2026-11-16|09:17:04|core|rank=0][0m [32mINFO    [0m Free memory after initialization: 11.21 GiB
+[1m[2026-11-16|09:17:04|core|rank=0][0m [32mINFO    [0m CUDA graph is disabled.
+T5ACC_CASE tag=bf16 case=0 in_len=128 n_out=32 head=[78, 271, 1986, 374, 264, 1293, 914, 315] text='o\n\nThis is a long string of text that seems to be a mix of c'
+T5ACC_CASE tag=bf16 case=1 in_len=128 n_out=32 head=[220, 16, 15, 15, 15, 15, 15, 15] text=' 1000000000000000000000000000000'
+T5ACC_CASE tag=bf16 case=2 in_len=128 n_out=32 head=[198, 198, 28, 198, 198, 198, 198, 198] text='\n\n=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+T5ACC_CASE tag=bf16 case=3 in_len=128 n_out=32 head=[271, 1986, 374, 264, 1140, 315, 5257, 2038] text='\n\nThis is a list of various code snippets and expressions th'
+T5ACC_CASE tag=bf16 case=4 in_len=128 n_out=32 head=[319, 2529, 2529, 2529, 2529, 2529, 2529, 2529] text='\r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n '
+T5ACC_CASE tag=bf16 case=5 in_len=128 n_out=32 head=[62, 15, 15, 15, 15, 15, 15, 15] text='_0000000000000000000000000000000'
+T5ACC_CASE tag=bf16 case=6 in_len=128 n_out=32 head=[11, 323, 773, 389, 13, 2055, 11, 279] text=', and so on. So, the code is as follows: \n\n```csharp\nusing S'
+T5ACC_CASE tag=bf16 case=7 in_len=128 n_out=32 head=[69, 884, 198, 2, 997, 366, 10345, 860] text='fry\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.'
+T5ACC_CASE tag=bf16 case=8 in_len=1024 n_out=32 head=[8, 715, 197, 197, 90, 715, 298, 197] text=') \n\t\t{ \n\t\t\t"\t\t"\t\t"\t\t"\t\t"\t\t"\t\t"\t\t"\t\t'
+T5ACC_CASE tag=bf16 case=9 in_len=1024 n_out=32 head=[16069, 198, 13, 715, 13, 715, 13, 715] text='people\n. \n. \n. \n. \n. \n. \n. \n. \n. \n. \n. \n. \n. \n. \n. \n'
+T5ACC_CASE tag=bf16 case=10 in_len=1024 n_out=32 head=[1569, 198, 198, 1986, 374, 264, 1602, 1293] text="ected\n\nThis is a very long string, and it's hard to parse it"
+T5ACC_CASE tag=bf16 case=11 in_len=1024 n_out=32 head=[198, 198, 198, 198, 198, 198, 198, 198] text='\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+T5ACC_CASE tag=bf16 case=12 in_len=1024 n_out=32 head=[361, 271, 220, 659, 220, 659, 220, 659] text='ue\n\n  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .'
+T5ACC_CASE tag=bf16 case=13 in_len=1024 n_out=32 head=[9789, 198, 522, 2282, 397, 522, 2599, 397] text='ded\n</script>\n</body>\n</html>\n</html>\n</body>\n</html>\n</html'
+T5ACC_CASE tag=bf16 case=14 in_len=3072 n_out=32 head=[1402, 60661, 198, 198, 198, 198, 198, 198] text='AMMAR\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+T5ACC_CASE tag=bf16 case=15 in_len=3072 n_out=32 head=[473, 198, 198, 198, 198, 198, 198, 198] text='ack\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+T5ACC_CASE tag=bf16 case=16 in_len=3072 n_out=32 head=[198, 198, 198, 198, 198, 198, 198, 198] text='\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+T5ACC_CASE tag=bf16 case=17 in_len=3072 n_out=32 head=[198, 198, 198, 198, 198, 198, 198, 198] text='\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+T5ACC_CASE tag=bf16 case=18 in_len=3072 n_out=32 head=[67, 13, 715, 220, 197, 322, 197, 197] text='d. \n \t//\t\t//\t\t//\t\t//\t\t//\t\t//\t\t//\t\t//\t\t//\t\t'
+T5ACC_CASE tag=bf16 case=19 in_len=3072 n_out=32 head=[198, 198, 198, 198, 198, 198, 198, 198] text='\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+T5ACC_DONE tag=bf16 wrote=/home/simin/minisgl-task5-evidence/e3-acc-bf16.json

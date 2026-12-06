@@ -1,0 +1,30 @@
+T5ACC tag=fp8 cases=20 lens=[128, 128, 128, 128, 128, 128, 128, 128, 1024, 1024, 1024, 1024, 1024, 1024, 3072, 3072, 3072, 3072, 3072, 3072]
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1m[2026-11-16|09:17:11|core|rank=0][0m [32mINFO    [0m Free memory before loading model: 22.76 GiB
+Loading weights:   0%|          | 0/1 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]
+[1m[2026-11-16|09:17:12|core|rank=0][0m [32mINFO    [0m Allocating 184021 tokens for KV cache, K + V = 10.13 GiB
+[1m[2026-11-16|09:17:12|core|rank=0][0m [32mINFO    [0m FP8 KV cache enabled: native=False staging_slots=204800 kv_pages=184022
+[1m[2026-11-16|09:17:12|core|rank=0][0m [32mINFO    [0m FP8 KV staging pool: 800.0 MiB bf16 (one layer, reused by all layers)
+[1m[2026-11-16|09:17:12|core|rank=0][0m [32mINFO    [0m Free memory after initialization: 10.39 GiB
+[1m[2026-11-16|09:17:12|core|rank=0][0m [32mINFO    [0m CUDA graph is disabled.
+T5ACC_CASE tag=fp8 case=0 in_len=128 n_out=32 head=[13487, 5937, 626, 522, 611, 29, 366, 611] text='omatic otherwise);\n\n</div> <div> \n\n</div> <div> \n\n</div> \n\n<'
+T5ACC_CASE tag=fp8 case=1 in_len=128 n_out=32 head=[220, 15, 13, 20, 198, 220, 220, 15] text=' 0.5\n  0.5\n  0> 0.5\n</script> \n\n</body>\n\n</div> \n\n</'
+T5ACC_CASE tag=fp8 case=2 in_len=128 n_out=32 head=[198, 198, 28, 198, 220, 17, 15, 16] text='\n\n=\n 2019.01.05.00:00:00.000>\n\n= 2'
+T5ACC_CASE tag=fp8 case=3 in_len=128 n_out=32 head=[271, 2132, 4977, 1075, 419, 374, 264, 6514] text='\n\nIt seems like this is a mix of multiple languages and tech'
+T5ACC_CASE tag=fp8 case=4 in_len=128 n_out=32 head=[319, 9752, 198, 271, 319, 322, 1096, 374] text='\r\nglobal\n\n\n\r\n// This is a test code\n\n\n\n\nI need to make this '
+T5ACC_CASE tag=fp8 case=5 in_len=128 n_out=32 head=[62, 363, 303, 352, 271, 9, 220, 16] text='_ownday\n\n* 1000000\n* 1000000\n* 1\n</code>\n'
+T5ACC_CASE tag=fp8 case=6 in_len=128 n_out=32 head=[11, 12314, 220, 17, 15, 16, 23, 11] text=',*, 2018, 2019, 2019, 2020, 2018,'
+T5ACC_CASE tag=fp8 case=7 in_len=128 n_out=32 head=[198, 630, 2, 220, 16, 13, 16, 13] text='\n}\n\n# 1.1.10.10.00010.00010.000\n#1'
+T5ACC_CASE tag=fp8 case=8 in_len=1024 n_out=32 head=[8, 488, 220, 16, 15, 15, 15, 15] text=') + 10000000000000000000000000000'
+T5ACC_CASE tag=fp8 case=9 in_len=1024 n_out=32 head=[16069, 5544, 83, 198, 13, 715, 13, 715] text='people cvt\n. \n. \n 1. 2.0.0.0.0.0.0.0.0\n.0'
+T5ACC_CASE tag=fp8 case=10 in_len=1024 n_out=32 head=[1569, 2433, 198, 198, 13874, 3989, 13874, 3989] text='ectedories\n\n```\n```\n. \n\n```\n```\n. \n\n```\n```\n. \n\n. \n\n```\n```\n'
+T5ACC_CASE tag=fp8 case=11 in_len=1024 n_out=32 head=[198, 3302, 322, 220, 16, 13, 15, 13] text='\n";\n\n// 1.0.10.0.0\n// 1.0\n// \n\n// 1.0\n// 1'
+T5ACC_CASE tag=fp8 case=12 in_len=1024 n_out=32 head=[361, 271, 220, 17, 15, 16, 24, 12] text='ue\n\n 2019-07-01 10:00:00\n 2019.07.'
+T5ACC_CASE tag=fp8 case=13 in_len=1024 n_out=32 head=[9789, 271, 522, 2282, 29, 715, 522, 2282] text='ded\n\n</script> \n</script\n</script>\n</script\n</script> \n</div'
+T5ACC_CASE tag=fp8 case=14 in_len=3072 n_out=32 head=[1402, 60661, 198, 198, 198, 198, 198, 198] text='AMMAR\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+T5ACC_CASE tag=fp8 case=15 in_len=3072 n_out=32 head=[473, 198, 13, 4710, 322, 220, 16, 13] text='ack\n. \n\n// 1.0.0\n// 1.0.0\n\n// 1.0.0\n// 1'
+T5ACC_CASE tag=fp8 case=16 in_len=3072 n_out=32 head=[278, 198, 522, 79, 397, 522, 611, 397] text='al\n</p>\n</div>\n// 2023.03.01\n</script>\n</body>\n</script\n</ht'
+T5ACC_CASE tag=fp8 case=17 in_len=3072 n_out=32 head=[198, 271, 715, 220, 16, 13, 15, 13] text='\n\n\n \n 1.0.1.0.0.0.0.0.0.0.0.0.>\n \n 1'
+T5ACC_CASE tag=fp8 case=18 in_len=3072 n_out=32 head=[67, 13, 715, 220, 16, 13, 15, 13] text='d. \n 1.0.0\n 1.0.0\n 1.0.0\n 1.0.0\n '
+T5ACC_CASE tag=fp8 case=19 in_len=3072 n_out=32 head=[198, 198, 198, 198, 198, 198, 198, 198] text='\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+T5ACC_DONE tag=fp8 wrote=/home/simin/minisgl-task5-evidence/e3-acc-fp8.json

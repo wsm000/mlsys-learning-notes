@@ -1,0 +1,37 @@
+[1m[2026-11-15|21:53:50|core|rank=0][0m [32mINFO    [0m Auto-selected attention backend: fi
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1m[2026-11-15|21:53:50|core|rank=0][0m [32mINFO    [0m Free memory before loading model: 1.77 GiB
+Loading weights:   0%|          | 0/1 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.42it/s]Loading weights: 100%|██████████| 1/1 [00:00<00:00,  1.42it/s]
+[1m[2026-11-15|21:53:51|core|rank=0][0m [32mINFO    [0m Allocating 3234 tokens for KV cache, K + V = 0.35 GiB
+[1m[2026-11-15|21:53:51|core|rank=0][0m [32mINFO    [0m Free memory after initialization: 0.05 GiB
+[1m[2026-11-15|21:53:51|core|rank=0][0m [32mINFO    [0m Start capturing CUDA graphs with sizes: [1, 2, 4, 8, 16, 24, 32]
+[1m[2026-11-15|21:53:51|core|rank=0][0m [32mINFO    [0m Free GPU memory before capturing CUDA graphs: 0.05 GiB
+Preparing for capturing CUDA graphs...:   0%|          | 0/7 [00:00<?, ?batch/s]Capturing graphs: bs = 32  | avail_mem = 0.03 GiB:   0%|          | 0/7 [00:00<?, ?batch/s]Capturing graphs: bs = 32  | avail_mem = 0.03 GiB:   0%|          | 0/7 [00:00<?, ?batch/s]
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/simin/minisgl-task6-work/e1_probe_forward.py", line 59, in <module>
+[rank0]:     llm = LLM(
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/llm/llm.py", line 37, in __init__
+[rank0]:     super().__init__(config)
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/scheduler/scheduler.py", line 54, in __init__
+[rank0]:     self.engine = Engine(config)
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/engine/engine.py", line 99, in __init__
+[rank0]:     self.graph_runner = GraphRunner(
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/engine/graph.py", line 103, in __init__
+[rank0]:     self._capture_graphs(max_seq_len, vocab_size, model)
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/engine/graph.py", line 139, in _capture_graphs
+[rank0]:     self.buffer.logits[:bs] = model.forward()
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/models/qwen3.py", line 78, in forward
+[rank0]:     output = self.model.forward(get_global_ctx().batch.input_ids)
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/models/qwen3.py", line 62, in forward
+[rank0]:     x, residual = layer.forward(x, residual)
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/utils/torch_utils.py", line 33, in wrapper
+[rank0]:     return fn(self, *args, **kwargs)
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/models/qwen3.py", line 38, in forward
+[rank0]:     x = self.self_attn.forward(x)
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/utils/torch_utils.py", line 33, in wrapper
+[rank0]:     return fn(self, *args, **kwargs)
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/models/utils.py", line 120, in forward
+[rank0]:     qkv = self.qkv_proj.forward(x)
+[rank0]:   File "/home/simin/mini-sglang/python/minisgl/layers/linear.py", line 32, in forward
+[rank0]:     return F.linear(x, self.weight, self.bias)
+[rank0]: RuntimeError: CUDA error: CUBLAS_STATUS_NOT_SUPPORTED when calling `cublasGemmEx( handle, opa, opb, m, n, k, &falpha, a, CUDA_R_16BF, lda, b, CUDA_R_16BF, ldb, &fbeta, c, std::is_same_v<C_Dtype, float> ? CUDA_R_32F : CUDA_R_16BF, ldc, compute_type, CUBLAS_GEMM_DEFAULT_TENSOR_OP)`

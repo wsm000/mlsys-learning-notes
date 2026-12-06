@@ -1,0 +1,23 @@
+########## attn-fa-g0 ##########
+[2026-11-16|09:19:56|core|rank=0] INFO     Allocating 94886 tokens for KV cache, K + V = 10.13 GiB
+[2026-11-16|09:19:56|core|rank=0] INFO     CUDA graph is disabled.
+smoke=[data: 
+
+data: Hello
+data:  world
+data:  is
+data:  a
+data:  simple
+data:  program
+data:  that
+data: [DONE]]
+########## attn-fa-g32 ##########
+smoke=[]
+SMOKE_FAILED attn-fa-g32
+########## attn-fa-fi-g0 ##########
+smoke=[]
+SMOKE_FAILED attn-fa-fi-g0
+########## attn-fa-fi-g32 ##########
+smoke=[]
+SMOKE_FAILED attn-fa-fi-g32
+E4LITE_DONE

@@ -1,0 +1,116 @@
+# provenance · Mini-SGLang 第二期 Task 5（issue #22）证据指纹
+
+生成时间：2026-11-16（Lead 归档时计算，Windows PowerShell Get-FileHash -Algorithm MD5）
+
+## 1. mini-sglang 源码（vm-60 `~/mini-sglang`，与本地只读副本 `mini-sglang/` 逐文件一致）
+
+**本任务的 E1/E2/E2b/E3 全程未修改 `~/mini-sglang` 源码**；FP8 路径跑在源码副本 `~/minisgl-task5-work/python`（`PYTHONPATH` 覆盖）+ 补丁 `kv_fp8.patch` 上。
+
+| md5 | 文件（相对 `mini-sglang/python/`） | 本任务中的作用 |
+|---|---|---|
+| d7761d96d4d88cbf86231ba1427c2090 | minisgl/engine/graph.py | `GraphRunner` / `can_use_cuda_graph` / 捕获 bs 列表 |
+| ff98e0a0aa4171a053a78a0ba06247ee | minisgl/engine/engine.py | 后端 auto 分派、KV 池页数计算、权重 `.to(dtype)` |
+| 09fa31d71230fcbefc3ff9d3c3bdc614 | minisgl/engine/config.py | `EngineConfig`（无 kv-cache-dtype 字段） |
+| ab004115600fcf50d9b4a4cb208de0fd | minisgl/attention/fi.py | FlashInfer 后端 + CUDA Graph wrapper |
+| 9ec5eae03eac4245d2e4584f7b003882 | minisgl/attention/fa.py | FlashAttention 后端（`FACaptureData`） |
+| cf6613d1ee441e6d7c01d77de72967cf | minisgl/attention/base.py | `BaseAttnBackend` / `HybridBackend`（graph 钩子只给 decode） |
+| 2c1076f43283d6a60256ca1d03fe0882 | minisgl/attention/__init__.py | 后端注册表 + `fa,fi` 混合解析 |
+| b4d748c626fe407ead4308dac3e27b60 | minisgl/kvcache/mha_pool.py | `MHAKVCache` 单一 dense buffer（补丁新增 `FP8MHAKVCache`） |
+| c05f8fde462c2ed577b000bd446b765a | minisgl/kvcache/base.py | KV Pool / PrefixCache 接口 |
+| f10f79f18aa6887169f6aa025776d234 | minisgl/kvcache/__init__.py | `create_kvcache_pool` 分派（补丁在此插入 FP8 分支） |
+| 2e0b18a8fecf620321cffc5609f8a214 | minisgl/layers/linear.py | GEMM 路径 `F.linear`（4.5 设计的接入点） |
+| d132d898bb10ae7d0675be509aeaa9a2 | minisgl/models/weight.py | 权重加载（无量化分支，4.5 设计的落点） |
+| 8098fd6c4ad18da00fb7224774ece18f | minisgl/server/args.py | CLI（无 `--kv-cache-dtype`） |
+| ab484ddd34be466da8a29d8cabfddb1f | minisgl/env.py | `MINISGL_*` 环境变量（补丁新增 `KV_FP8*`） |
+
+> 上游对照：mini-sglang main = `9a91cfafe754aa85daee49998176275667eb58f2`（2026-05-17），与本快照 118/121 文件字节级相同，见 `_sglang-ref/mini-upstream-delta.md`。
+
+## 2. 运行环境（vm-60）
+
+| 项 | 值 |
+|---|---|
+| GPU | NVIDIA GeForce RTX 4090 D 24564 MiB（sm_89），驱动 570.211.01 / CUDA 12.8 |
+| Python | 3.10.12（`~/mini-sglang/.venv`） |
+| torch / flashinfer / sgl_kernel | 2.9.1+cu128 / 0.5.3 / 可用 |
+| JIT | `CUDA_HOME=~/cuda-home/usr/local/cuda-12.8`、`CXX=g++-11`、`TVM_FFI_CACHE_DIR=~/.cache/tvm-ffi` |
+| 模型 | `Qwen/Qwen3-0.6B` 本地 snapshot `c1899de289a04d12100db370d81485cdf75e47ca`（`HF_HUB_OFFLINE=1`） |
+| 两组共同 flags | `--dtype bfloat16 --cache-type naive --memory-ratio 0.5 --cuda-graph-max-bs 0` |
+| FP8 组额外 | `MINISGL_KV_FP8=1 MINISGL_KV_FP8_STAGING_TOKENS=204800`，`PYTHONPATH=~/minisgl-task5-work/python` |
+
+## 3. 本目录文件指纹
+
+### 3.1 日志与结果（真实运行产物）
+
+| md5 | 文件 | 内容 |
+|---|---|---|
+| 537d3b781403c8fbddd438cf2700cdbe | e1-bf16-server.log | BF16：`Allocating 94886 tokens … 10.13 GiB` |
+| a38226750313e6eca17b859f4120704e | e1-bf16-run.log | BF16：T5SINGLE/T5CONC 原文 |
+| 1fa6431f9bcd3da640c7ddb6a33527c3 | e1-bf16-single.json | BF16 单请求结构化结果 |
+| dfc77471c2188aac4ed481a42a78f2b1 | e1-bf16-conc.json | BF16 并发扫描（max_overlap 饱和于 23） |
+| 624294656a88c58c0a1f366e8b63ac78 | e2-fp8-server.log | FP8：`Allocating 184021 tokens … 10.13 GiB` + staging 800 MiB |
+| b5f4642531eccdb627c954e30123b45b | e2-fp8-run.log | FP8：T5SINGLE/T5CONC 原文 |
+| d2f22081ed34b4a9fc3f08a2812c160e | e2-fp8-single.json | FP8 单请求结构化结果 |
+| a44124fe2bbed3febfe28aa0bb44b2f0 | e2-fp8-conc.json | FP8 并发扫描（max_overlap 饱和于 44） |
+| cba1d05e1463190979947265a7e48d76 | e2b-dequant-bench.log | 反量化微基准（4 个上下文长度 × 带宽） |
+| 6ace095a97c513c3dcc550515b925bea | e3-acc-bf16.log | 精度基线（20 例 greedy 输出） |
+| 00ba6b03b5db248c4f3e3a343d79cb69 | e3-acc-fp8.log | FP8 同 prompt 输出 |
+| 4746fff00d9b64c925bf99c3193cd4ee | e3-acc-cmp.log | 逐 token 对比 + SUMMARY（123/640） |
+| 1d3ef1e7f594714dd80b8f4ba356e487 | e4bench-run.log | **后端 × CUDA Graph 矩阵 4 格**（fa/fa,fi × graph 0/32） |
+| f8bbfad2c06483083bfef778a3f0378d / 567ff05c3185851f2d7889e2ea1f78cb | bench_attn-fa-g0.json / bench_attn-fa-g32.json | fa 单后端结构化结果 |
+| d5cf8716711ff968fc08284bbaffb84e / 8d09bb442393c4d4f44004f6f13d3ae4 | bench_attn-fa-fi-g0.json / bench_attn-fa-fi-g32.json | hybrid 结构化结果 |
+| 2efaa033af4f9c17122a02c21bd0e2bc / d5af2ff4fb40729b944e2d5d6149dfe1 | benchc_attn-fa-g0.json / benchc_attn-fa-g32.json | fa 并发结构化结果 |
+| 201f8da10350b9d2accbad11d3832463 / ae53880d30c9f225f8548a4d160d08c6 | benchc_attn-fa-fi-g0.json / benchc_attn-fa-fi-g32.json | hybrid 并发结构化结果 |
+| ff50c5ed69bccdfce924a59cc35b1215 | server_attn-fa-g32.log | fa + graph32：7 张图捕获 + 冒烟通过 |
+| 86e9019111db35921b52abe58e94dd06 | server_attn-fa-fi-g0.log | hybrid eager |
+| a4bfcd366c66f41cc3386174d65acc0a | server_attn-fa-fi-g32.log | hybrid + graph32：7 张图 + `Using hybrid attention backend` |
+| e26f8f676fd650a3e80873e760b5df0d / d9bc922d3e9e6e50f59662b21cf24e25 / 5132f2c0c72f4078a9c1ebfea6ed347c / 552c43cc0665cb032ecdb619f6f9eb6e | e4lite-run.log / e4lite2-run.log / e4final-run.log / e4final2-run.log | **前几版失败现场**（端口 EADDRINUSE、孤儿进程占端口、CLI 参数写错），留作卡点证据 |
+
+### 3.2 补丁与脚本（可复现）
+
+| md5 | 文件 | 作用 |
+|---|---|---|
+| 572040ed56b6d0b95eafb5eead002c22 | kv_fp8.patch | FP8 补丁 diff（env / kvcache / mha_pool / engine / attention 新模块） |
+| 778fe3575a87239e901c092d1718a636 | scripts/fp8kv.py | `FP8KVBackend` + `StagingKVCachePool`（未融合读路径，graph 钩子显式 raise） |
+| e152a1343e43bdda404b936c705c08e5 | scripts/t5_bench.py | 压测客户端（/generate SSE + requests 线程池） |
+| 1a62f91e393ae2179bcf7e260c7e3dc3 | scripts/t5_dequant_bench.py | 反量化微基准 |
+| ba2dafc43f481181cd8c54cb8d42e550 | scripts/t5_acc.py | 精度探针（离线 LLM API） |
+| 0068745a8e4e7af6cf5579dac0142491 | scripts/t5_acc_cmp.py | 精度对比 |
+| f6f5921372e49a0e60bb43396d21a4a9 | scripts/t5_lib.sh | 共享 env（CUDA_HOME/CXX/CPATH/离线） |
+| d2796bd661009236e815733c5a5ebad2 | scripts/e1_bf16.sh | E1 基线批处理 |
+| 28a94db9d3822a0ef17935f561757318 | scripts/e2_fp8.sh | E2 FP8 批处理 |
+| 346affc31b9f62394f0b627cad7ea051 | scripts/e2_fp8_graph.sh | E2 FP8 + graph（预期失败，留证） |
+| 5d28e13f97e0edfc6112e199326d5c41 | scripts/e4_attn.sh | 后端矩阵（初版，端口冲突版） |
+| 6ad58e71d0b0a47e000d77ab99bf004f | scripts/e3_acc.sh | 精度批处理 |
+| 164fc2df21723a8581d0ed8fa4d55ed0 | scripts/t5_launch.sh | 启动辅助 |
+| d4b21518bf56fa91d1daeae927a596d3 | scripts/_run_e4bench.sh | 后端矩阵最终版（按端口持有者 kill） |
+| 6bf8508f60cf23ecdd8c1d47c9ccea40 | scripts/_run_acc2.sh | 精度批处理（最终版） |
+| f16bcfe0f83aa1fb511480a0c941046d / b9594b28d05100914000cb87a29d141b | scripts/_run_e4lite.sh / _run_e4lite2.sh | 后端矩阵前两版（含端口坑） |
+| 5558656898dd01fe2bc0db462eed48b9 / e7d9e9d9bb94907ff46b8a28c5b5243f | scripts/_run_e4final.sh / _run_e4final2.sh | 后端矩阵第三版（进程组清理） |
+
+### 3.3 图（6 张，Pillow 渲染，源数据全部来自 3.1 的日志）
+
+| md5 | 文件 |
+|---|---|
+| 43768b579e0463687f79e3d4ea8f6b44 | figures/runshot_task5_01_capacity_memory.png |
+| 23848f977a86daf6c7b24e1099b2c264 | figures/runshot_task5_02_latency_throughput.png |
+| 8fb7d7dca93f8e861444128dc1ee4e7d | figures/runshot_task5_03_dequant_bench.png |
+| baa301ff474b18c9e890daac5aa60697 | figures/runshot_task5_04_accuracy.png |
+| e9680686d603b1164b58115414febdfb | figures/runshot_task5_05_backend_graph_matrix.png |
+| f6df8dafb5b9d735d7e07874f612bbcc | figures/runshot_task5_06_checkin_overview.png |
+| a05d1739126c85976faf19b9a740c057 / 075def42c0279d63b436141e18b2cb21 | render_figs.py / render_fig56.py（渲染脚本本身） |
+
+## 4. 一句话复现
+
+```bash
+export CUDA_HOME=$HOME/cuda-home/usr/local/cuda-12.8 CXX=/usr/bin/g++-11
+export PATH=$HOME/mini-sglang/.venv/bin:$CUDA_HOME/bin:$PATH
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TVM_FFI_CACHE_DIR=$HOME/.cache/tvm-ffi
+export PYTHONPATH=$HOME/minisgl-task5-work/python      # FP8 补丁副本
+flock -w 3600 ~/tt56_gpu.lock bash ~/minisgl-task5-work/e1_bf16.sh
+flock -w 3600 ~/tt56_gpu.lock bash ~/minisgl-task5-work/e2_fp8.sh
+flock -w 600  ~/tt56_gpu.lock bash ~/_run_dq.sh        # 反量化微基准
+flock -w 2400 ~/tt56_gpu.lock bash ~/_run_acc2.sh     # 精度
+flock -w 3000 ~/tt56_gpu.lock bash ~/_run_e4final.sh  # 后端 x 图矩阵
+```
+
+vm-60 原始产物目录：`~/minisgl-task5-work/`（脚本 + 补丁副本）与 `~/minisgl-task5-evidence/`（日志）。
