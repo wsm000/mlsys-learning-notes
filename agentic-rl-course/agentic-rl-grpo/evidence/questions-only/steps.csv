@@ -1,0 +1,2 @@
+step,reward,degenerate_percent,datums,train_tokens,avg_gen_len,loss_mean,loss,correct_rollouts,degenerate_groups,effective_groups,updated
+0,0.250,50,4,1768,437.0,0.0525,importance_sampling,2,1,1,1

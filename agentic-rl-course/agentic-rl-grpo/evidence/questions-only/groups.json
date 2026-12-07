@@ -1,0 +1,48 @@
+{
+  "source": "GROUP_METRICS from vm-60 cloud-training pilot",
+  "zero_indexed": true,
+  "groups": [
+    {
+      "row": 1802,
+      "rewards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "advantages": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "completion_tokens": [
+        350,
+        473,
+        512,
+        393
+      ]
+    },
+    {
+      "row": 5765,
+      "rewards": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "advantages": [
+        -0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "completion_tokens": [
+        512,
+        366,
+        512,
+        378
+      ]
+    }
+  ]
+}

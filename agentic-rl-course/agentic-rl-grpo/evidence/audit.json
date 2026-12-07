@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "shared_config": {
+    "all_data": false,
+    "base_model": "Qwen/Qwen3.5-4B",
+    "batch_size": 4,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "cispo_clip_high_threshold": 4,
+    "cispo_clip_low_threshold": 0,
+    "dataset_size": 7473,
+    "effective_steps": 10,
+    "group_size": 8,
+    "learning_rate": 0.00004,
+    "lora_rank": 32,
+    "max_tokens": 512,
+    "seed": 42,
+    "steps": 10,
+    "swanlab_mode": "online",
+    "temperature": 1,
+    "top_p": 1
+  },
+  "results": {
+    "importance_sampling": {
+      "matched_steps": 10,
+      "swanlab_run_id": "nqc1qkkk"
+    },
+    "ppo": {
+      "matched_steps": 10,
+      "swanlab_run_id": "8d0urinp"
+    },
+    "cispo": {
+      "matched_steps": 10,
+      "swanlab_run_id": "nhlgmr10",
+      "clipped_tokens": 0,
+      "clipping_denominator_tokens": 35259,
+      "step_ratio_mean_min": 0.9997143149375916,
+      "step_ratio_mean_max": 1.0007086992263794
+    }
+  }
+}

@@ -1,0 +1,16 @@
+GRPO_RUN_START ppo 2026-12-06T16:32:02+08:00
+https://swanlab.cn/@blackswan0931/agentic-rl-lab-grpo/runs/8d0urinp
+Step  0 | reward: 1.000 | degenerate: 100% | datums: 0 | train_tokens: 0 | avg_gen_len: 210.3 | loss_mean: n/a | loss_fn: ppo
+Step  1 | reward: 0.938 | degenerate: 75% | datums: 8 | train_tokens: 2051 | avg_gen_len: 219.7 | loss_mean: -0.0265 | loss_fn: ppo
+Step  2 | reward: 0.844 | degenerate: 25% | datums: 24 | train_tokens: 8889 | avg_gen_len: 369.6 | loss_mean: 0.0256 | loss_fn: ppo
+Step  3 | reward: 0.750 | degenerate: 100% | datums: 0 | train_tokens: 0 | avg_gen_len: 284.3 | loss_mean: n/a | loss_fn: ppo
+Step  4 | reward: 0.781 | degenerate: 50% | datums: 16 | train_tokens: 5255 | avg_gen_len: 311.1 | loss_mean: 0.0035 | loss_fn: ppo
+Step  5 | reward: 0.875 | degenerate: 50% | datums: 16 | train_tokens: 5479 | avg_gen_len: 284.9 | loss_mean: 0.0479 | loss_fn: ppo
+Step  6 | reward: 0.969 | degenerate: 75% | datums: 8 | train_tokens: 1363 | avg_gen_len: 274.8 | loss_mean: -0.0208 | loss_fn: ppo
+Step  7 | reward: 0.938 | degenerate: 75% | datums: 8 | train_tokens: 3241 | avg_gen_len: 284.6 | loss_mean: 0.0450 | loss_fn: ppo
+Step  8 | reward: 0.938 | degenerate: 75% | datums: 8 | train_tokens: 2731 | avg_gen_len: 237.8 | loss_mean: 0.0720 | loss_fn: ppo
+Step  9 | reward: 0.969 | degenerate: 75% | datums: 8 | train_tokens: 2684 | avg_gen_len: 277.7 | loss_mean: -0.0108 | loss_fn: ppo
+Saved weights name: grpo-sync-qwen35-4b-gsm8k-ppo-steps10, path: trio://run_57nd9baoni3x/sampler_weights/grpo-sync-qwen35-4b-gsm8k-ppo-steps10
+https://swanlab.cn/@blackswan0931/agentic-rl-lab-grpo/runs/8d0urinp
+swanlab: Upload complete: 611 records
+GRPO_RUN_DONE ppo 2026-12-06T16:39:01+08:00 exit=0

@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "scope": "offline CPU, synthetic inputs; no API or training calls",
+  "reward_probe": {
+    "grade_answer": [
+      {
+        "text": "first \\boxed{120}, then \\boxed{12}",
+        "reward": 1
+      },
+      {
+        "text": "final \\boxed{120}",
+        "reward": 0
+      },
+      {
+        "text": "final \\boxed{12.}",
+        "reward": 1
+      },
+      {
+        "text": "final \\boxed{12.0}",
+        "reward": 0
+      },
+      {
+        "text": "final 12",
+        "reward": 0
+      }
+    ],
+    "mixed_reward": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "mixed_advantage": [
+      0.5,
+      -0.5,
+      0.5,
+      -0.5
+    ],
+    "all_correct_advantage": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "prompt_and_completion_token_advantage": [
+      0,
+      0.5,
+      0.5
+    ]
+  },
+  "loss_probe": {
+    "ratio": [
+      1.4,
+      1.4,
+      0.6,
+      0.6,
+      1,
+      6,
+      1
+    ],
+    "advantage": [
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      0
+    ],
+    "d_loss_d_current_logprob": {
+      "is": [
+        -1.4,
+        1.4,
+        -0.6,
+        0.6,
+        -1,
+        -6,
+        0
+      ],
+      "ppo_0.8_1.2": [
+        0,
+        1.4,
+        -0.6,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "cispo_0.8_1.2": [
+        -1.2,
+        1.2,
+        -0.8,
+        0.8,
+        -1,
+        -1.2,
+        0
+      ],
+      "cispo_0_4_default": [
+        -1.4,
+        1.4,
+        -0.6,
+        0.6,
+        -1,
+        -4,
+        0
+      ]
+    },
+    "cispo_metrics": {
+      "cispo_0.8_1.2": {
+        "loss_mean": 0.942857,
+        "cispo/train_tokens": 6,
+        "cispo/clip_low_threshold": 0.8,
+        "cispo/clip_high_threshold": 1.2,
+        "cispo/ratio_mean": 1.833333,
+        "cispo/clipped_ratio_mean": 1.033333,
+        "cispo/clip_fraction": 0.833333
+      },
+      "cispo_0_4_default": {
+        "loss_mean": 2.142857,
+        "cispo/train_tokens": 6,
+        "cispo/clip_low_threshold": 0,
+        "cispo/clip_high_threshold": 4,
+        "cispo/ratio_mean": 1.833333,
+        "cispo/clipped_ratio_mean": 1.5,
+        "cispo/clip_fraction": 0.166667
+      }
+    }
+  }
+}

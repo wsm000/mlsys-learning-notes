@@ -1,0 +1,21 @@
+{
+  "loss": "cispo",
+  "steps": 10,
+  "batch_size": 4,
+  "group_size": 8,
+  "max_tokens": 512,
+  "groups": 40,
+  "rollouts": 320,
+  "updated_steps": 8,
+  "degenerate_groups": 26,
+  "effective_groups": 14,
+  "training_datums": 112,
+  "training_tokens": 35259,
+  "correct_training_rollouts": 284,
+  "avg_generation_length_approx": 275.33,
+  "swanlab_run": "https://swanlab.cn/@blackswan0931/agentic-rl-lab-grpo/runs/nhlgmr10",
+  "sampler_weights": "trio://run_mkqe9ypxzpww/sampler_weights/grpo-sync-qwen35-4b-gsm8k-cispo-steps10",
+  "clean_exit_receipt": true,
+  "wall_time_seconds": 462,
+  "training_rollout_reward": 0.8875
+}

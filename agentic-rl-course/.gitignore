@@ -1,0 +1,3 @@
+# Keep raw logs and duplicate course bundles locally.
+/agentic-rl-grpo-evidence/*.log
+/agentic-rl-grpo/GRPO-实验材料*.zip

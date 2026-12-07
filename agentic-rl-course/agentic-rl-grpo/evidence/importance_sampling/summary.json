@@ -1,0 +1,21 @@
+{
+  "loss": "importance_sampling",
+  "steps": 10,
+  "batch_size": 4,
+  "group_size": 8,
+  "max_tokens": 512,
+  "groups": 40,
+  "rollouts": 320,
+  "updated_steps": 7,
+  "degenerate_groups": 31,
+  "effective_groups": 9,
+  "training_datums": 72,
+  "training_tokens": 23007,
+  "correct_training_rollouts": 297,
+  "avg_generation_length_approx": 269.04,
+  "swanlab_run": "https://swanlab.cn/@blackswan0931/agentic-rl-lab-grpo/runs/nqc1qkkk",
+  "sampler_weights": "trio://run_c73qbj52tzwf/sampler_weights/grpo-sync-qwen35-4b-gsm8k-importance-sampling-steps10",
+  "clean_exit_receipt": false,
+  "wall_time_seconds": null,
+  "training_rollout_reward": 0.928125
+}

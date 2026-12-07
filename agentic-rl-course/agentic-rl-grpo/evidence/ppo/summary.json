@@ -1,0 +1,21 @@
+{
+  "loss": "ppo",
+  "steps": 10,
+  "batch_size": 4,
+  "group_size": 8,
+  "max_tokens": 512,
+  "groups": 40,
+  "rollouts": 320,
+  "updated_steps": 8,
+  "degenerate_groups": 28,
+  "effective_groups": 12,
+  "training_datums": 96,
+  "training_tokens": 31693,
+  "correct_training_rollouts": 288,
+  "avg_generation_length_approx": 275.48,
+  "swanlab_run": "https://swanlab.cn/@blackswan0931/agentic-rl-lab-grpo/runs/8d0urinp",
+  "sampler_weights": "trio://run_57nd9baoni3x/sampler_weights/grpo-sync-qwen35-4b-gsm8k-ppo-steps10",
+  "clean_exit_receipt": true,
+  "wall_time_seconds": 419,
+  "training_rollout_reward": 0.9
+}

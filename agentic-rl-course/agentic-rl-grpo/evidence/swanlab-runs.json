@@ -1,0 +1,390 @@
+[
+  {
+    "run_id": "nqc1qkkk",
+    "start_utc": "2026-12-06T08:01:51.321627Z",
+    "finish_utc": "2026-12-06T08:10:09.976828Z",
+    "state": "RUN_STATE_FINISHED",
+    "config": {
+      "all_data": false,
+      "base_model": "Qwen/Qwen3.5-4B",
+      "batch_size": 4,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "cispo_clip_high_threshold": 4,
+      "cispo_clip_low_threshold": 0,
+      "dataset_size": 7473,
+      "effective_steps": 10,
+      "group_size": 8,
+      "learning_rate": 0.00004,
+      "lora_rank": 32,
+      "loss_fn": "importance_sampling",
+      "max_tokens": 512,
+      "run_name": "grpo-sync-qwen35-4b-gsm8k-importance-sampling-steps10",
+      "seed": 42,
+      "steps": 10,
+      "swanlab_mode": "online",
+      "temperature": 1,
+      "top_p": 1,
+      "weights_name": "grpo-sync-qwen35-4b-gsm8k-importance-sampling-steps10"
+    },
+    "steps": [
+      {
+        "step": 0,
+        "reward": 1,
+        "frac_degenerate": 1,
+        "rollout/avg_gen_len": 200.03125,
+        "datums": 0,
+        "train_tokens": 0
+      },
+      {
+        "step": 1,
+        "reward": 0.9375,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 234.65625,
+        "datums": 8,
+        "train_tokens": 2560,
+        "loss_mean": 0.0999025026957194
+      },
+      {
+        "step": 2,
+        "reward": 0.9375,
+        "frac_degenerate": 0.5,
+        "rollout/avg_gen_len": 371.75,
+        "datums": 16,
+        "train_tokens": 6100,
+        "loss_mean": 0.027926591570299197
+      },
+      {
+        "step": 3,
+        "reward": 0.75,
+        "frac_degenerate": 1,
+        "rollout/avg_gen_len": 294,
+        "datums": 0,
+        "train_tokens": 0
+      },
+      {
+        "step": 4,
+        "reward": 0.875,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 310.40625,
+        "datums": 8,
+        "train_tokens": 1817,
+        "loss_mean": -0.04486974042838927
+      },
+      {
+        "step": 5,
+        "reward": 0.90625,
+        "frac_degenerate": 0.5,
+        "rollout/avg_gen_len": 252.40625,
+        "datums": 16,
+        "train_tokens": 4185,
+        "loss_mean": -0.002453464515804841
+      },
+      {
+        "step": 6,
+        "reward": 0.96875,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 252.21875,
+        "datums": 8,
+        "train_tokens": 2192,
+        "loss_mean": -0.002148826676185685
+      },
+      {
+        "step": 7,
+        "reward": 0.9375,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 270.84375,
+        "datums": 8,
+        "train_tokens": 3495,
+        "loss_mean": 0.029976459470413296
+      },
+      {
+        "step": 8,
+        "reward": 0.96875,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 242.78125,
+        "datums": 8,
+        "train_tokens": 2658,
+        "loss_mean": 0.03864954794606855
+      },
+      {
+        "step": 9,
+        "reward": 1,
+        "frac_degenerate": 1,
+        "rollout/avg_gen_len": 261.28125,
+        "datums": 0,
+        "train_tokens": 0
+      }
+    ]
+  },
+  {
+    "run_id": "8d0urinp",
+    "start_utc": "2026-12-06T08:32:17.313351Z",
+    "finish_utc": "2026-12-06T08:39:00.184989Z",
+    "state": "RUN_STATE_FINISHED",
+    "config": {
+      "all_data": false,
+      "base_model": "Qwen/Qwen3.5-4B",
+      "batch_size": 4,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "cispo_clip_high_threshold": 4,
+      "cispo_clip_low_threshold": 0,
+      "dataset_size": 7473,
+      "effective_steps": 10,
+      "group_size": 8,
+      "learning_rate": 0.00004,
+      "lora_rank": 32,
+      "loss_fn": "ppo",
+      "max_tokens": 512,
+      "run_name": "grpo-sync-qwen35-4b-gsm8k-ppo-steps10",
+      "seed": 42,
+      "steps": 10,
+      "swanlab_mode": "online",
+      "temperature": 1,
+      "top_p": 1,
+      "weights_name": "grpo-sync-qwen35-4b-gsm8k-ppo-steps10"
+    },
+    "steps": [
+      {
+        "step": 0,
+        "reward": 1,
+        "frac_degenerate": 1,
+        "rollout/avg_gen_len": 210.3125,
+        "datums": 0,
+        "train_tokens": 0
+      },
+      {
+        "step": 1,
+        "reward": 0.9375,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 219.6875,
+        "datums": 8,
+        "train_tokens": 2051,
+        "loss_mean": -0.026542419644312542
+      },
+      {
+        "step": 2,
+        "reward": 0.84375,
+        "frac_degenerate": 0.25,
+        "rollout/avg_gen_len": 369.59375,
+        "datums": 24,
+        "train_tokens": 8889,
+        "loss_mean": 0.025558936535671466
+      },
+      {
+        "step": 3,
+        "reward": 0.75,
+        "frac_degenerate": 1,
+        "rollout/avg_gen_len": 284.3125,
+        "datums": 0,
+        "train_tokens": 0
+      },
+      {
+        "step": 4,
+        "reward": 0.78125,
+        "frac_degenerate": 0.5,
+        "rollout/avg_gen_len": 311.0625,
+        "datums": 16,
+        "train_tokens": 5255,
+        "loss_mean": 0.0035318161216338056
+      },
+      {
+        "step": 5,
+        "reward": 0.875,
+        "frac_degenerate": 0.5,
+        "rollout/avg_gen_len": 284.9375,
+        "datums": 16,
+        "train_tokens": 5479,
+        "loss_mean": 0.04786190071989757
+      },
+      {
+        "step": 6,
+        "reward": 0.96875,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 274.8125,
+        "datums": 8,
+        "train_tokens": 1363,
+        "loss_mean": -0.0208453142213775
+      },
+      {
+        "step": 7,
+        "reward": 0.9375,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 284.625,
+        "datums": 8,
+        "train_tokens": 3241,
+        "loss_mean": 0.04499917057421793
+      },
+      {
+        "step": 8,
+        "reward": 0.9375,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 237.84375,
+        "datums": 8,
+        "train_tokens": 2731,
+        "loss_mean": 0.0719503789995021
+      },
+      {
+        "step": 9,
+        "reward": 0.96875,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 277.71875,
+        "datums": 8,
+        "train_tokens": 2684,
+        "loss_mean": -0.010841768801049605
+      }
+    ]
+  },
+  {
+    "run_id": "nhlgmr10",
+    "start_utc": "2026-12-06T08:39:08.858239Z",
+    "finish_utc": "2026-12-06T08:46:41.228465Z",
+    "state": "RUN_STATE_FINISHED",
+    "config": {
+      "all_data": false,
+      "base_model": "Qwen/Qwen3.5-4B",
+      "batch_size": 4,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "cispo_clip_high_threshold": 4,
+      "cispo_clip_low_threshold": 0,
+      "dataset_size": 7473,
+      "effective_steps": 10,
+      "group_size": 8,
+      "learning_rate": 0.00004,
+      "lora_rank": 32,
+      "loss_fn": "cispo",
+      "max_tokens": 512,
+      "run_name": "grpo-sync-qwen35-4b-gsm8k-cispo-steps10",
+      "seed": 42,
+      "steps": 10,
+      "swanlab_mode": "online",
+      "temperature": 1,
+      "top_p": 1,
+      "weights_name": "grpo-sync-qwen35-4b-gsm8k-cispo-steps10"
+    },
+    "steps": [
+      {
+        "step": 0,
+        "reward": 1,
+        "frac_degenerate": 1,
+        "rollout/avg_gen_len": 195.875,
+        "datums": 0,
+        "train_tokens": 0
+      },
+      {
+        "step": 1,
+        "reward": 0.96875,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 235.71875,
+        "datums": 8,
+        "train_tokens": 2239,
+        "cispo/train_tokens": 2239,
+        "cispo/ratio_mean": 0.9997143149375916,
+        "cispo/clipped_ratio_mean": 0.9997143149375916,
+        "cispo/clip_fraction": 0,
+        "loss_mean": -0.05096682271824604
+      },
+      {
+        "step": 2,
+        "reward": 0.84375,
+        "frac_degenerate": 0.25,
+        "rollout/avg_gen_len": 370.25,
+        "datums": 24,
+        "train_tokens": 9026,
+        "cispo/train_tokens": 9026,
+        "cispo/ratio_mean": 0.9997755885124207,
+        "cispo/clipped_ratio_mean": 0.9997755885124207,
+        "cispo/clip_fraction": 0,
+        "loss_mean": -0.033756748201076325
+      },
+      {
+        "step": 3,
+        "reward": 0.71875,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 290.96875,
+        "datums": 8,
+        "train_tokens": 1856,
+        "cispo/train_tokens": 1856,
+        "cispo/ratio_mean": 1.0007086992263794,
+        "cispo/clipped_ratio_mean": 1.0007086992263794,
+        "cispo/clip_fraction": 0,
+        "loss_mean": -0.06417064842540547
+      },
+      {
+        "step": 4,
+        "reward": 0.875,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 308.75,
+        "datums": 8,
+        "train_tokens": 2230,
+        "cispo/train_tokens": 2230,
+        "cispo/ratio_mean": 1.0002405643463135,
+        "cispo/clipped_ratio_mean": 1.0002405643463135,
+        "cispo/clip_fraction": 0,
+        "loss_mean": -0.011898066885788984
+      },
+      {
+        "step": 5,
+        "reward": 0.84375,
+        "frac_degenerate": 0.5,
+        "rollout/avg_gen_len": 268.1875,
+        "datums": 16,
+        "train_tokens": 4273,
+        "cispo/train_tokens": 4273,
+        "cispo/ratio_mean": 0.9997934103012085,
+        "cispo/clipped_ratio_mean": 0.9997934103012085,
+        "cispo/clip_fraction": 0,
+        "loss_mean": -0.04041458234916993
+      },
+      {
+        "step": 6,
+        "reward": 1,
+        "frac_degenerate": 1,
+        "rollout/avg_gen_len": 264.9375,
+        "datums": 0,
+        "train_tokens": 0
+      },
+      {
+        "step": 7,
+        "reward": 0.875,
+        "frac_degenerate": 0.75,
+        "rollout/avg_gen_len": 289.21875,
+        "datums": 8,
+        "train_tokens": 3766,
+        "cispo/train_tokens": 3766,
+        "cispo/ratio_mean": 0.9998822212219238,
+        "cispo/clipped_ratio_mean": 0.9998822212219238,
+        "cispo/clip_fraction": 0,
+        "loss_mean": -0.011369095195554882
+      },
+      {
+        "step": 8,
+        "reward": 0.875,
+        "frac_degenerate": 0.5,
+        "rollout/avg_gen_len": 254.34375,
+        "datums": 16,
+        "train_tokens": 4932,
+        "cispo/train_tokens": 4932,
+        "cispo/ratio_mean": 1.000274658203125,
+        "cispo/clipped_ratio_mean": 1.000274658203125,
+        "cispo/clip_fraction": 0,
+        "loss_mean": -0.020600101372676375
+      },
+      {
+        "step": 9,
+        "reward": 0.875,
+        "frac_degenerate": 0.25,
+        "rollout/avg_gen_len": 275.125,
+        "datums": 24,
+        "train_tokens": 6937,
+        "cispo/train_tokens": 6937,
+        "cispo/ratio_mean": 0.9997304677963257,
+        "cispo/clipped_ratio_mean": 0.9997304677963257,
+        "cispo/clip_fraction": 0,
+        "loss_mean": -0.025342585230600876
+      }
+    ]
+  }
+]

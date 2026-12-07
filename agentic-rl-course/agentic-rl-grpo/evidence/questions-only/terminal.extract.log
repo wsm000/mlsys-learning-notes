@@ -1,0 +1,5 @@
+https://swanlab.cn/@blackswan0931/agentic-rl-lab-grpo/runs/7obmeqy0
+Step  0 | reward: 0.250 | degenerate: 50% | datums: 4 | train_tokens: 1768 | avg_gen_len: 437.0 | loss_mean: 0.0525 | loss_fn: importance_sampling
+Saved weights name: grpo-sync-qwen35-4b-gsm8k-importance-sampling-steps1, path: trio://run_h397xje4km2l/sampler_weights/grpo-sync-qwen35-4b-gsm8k-importance-sampling-steps1
+https://swanlab.cn/@blackswan0931/agentic-rl-lab-grpo/runs/7obmeqy0
+swanlab: Upload complete: 85 records

@@ -1,0 +1,14 @@
+https://swanlab.cn/@blackswan0931/agentic-rl-lab-grpo/runs/nqc1qkkk
+Step  0 | reward: 1.000 | degenerate: 100% | datums: 0 | train_tokens: 0 | avg_gen_len: 200.0 | loss_mean: n/a | loss_fn: importance_sampling
+Step  1 | reward: 0.938 | degenerate: 75% | datums: 8 | train_tokens: 2560 | avg_gen_len: 234.7 | loss_mean: 0.0999 | loss_fn: importance_sampling
+Step  2 | reward: 0.938 | degenerate: 50% | datums: 16 | train_tokens: 6100 | avg_gen_len: 371.8 | loss_mean: 0.0279 | loss_fn: importance_sampling
+Step  3 | reward: 0.750 | degenerate: 100% | datums: 0 | train_tokens: 0 | avg_gen_len: 294.0 | loss_mean: n/a | loss_fn: importance_sampling
+Step  4 | reward: 0.875 | degenerate: 75% | datums: 8 | train_tokens: 1817 | avg_gen_len: 310.4 | loss_mean: -0.0449 | loss_fn: importance_sampling
+Step  5 | reward: 0.906 | degenerate: 50% | datums: 16 | train_tokens: 4185 | avg_gen_len: 252.4 | loss_mean: -0.0025 | loss_fn: importance_sampling
+Step  6 | reward: 0.969 | degenerate: 75% | datums: 8 | train_tokens: 2192 | avg_gen_len: 252.2 | loss_mean: -0.0021 | loss_fn: importance_sampling
+Step  7 | reward: 0.938 | degenerate: 75% | datums: 8 | train_tokens: 3495 | avg_gen_len: 270.8 | loss_mean: 0.0300 | loss_fn: importance_sampling
+Step  8 | reward: 0.969 | degenerate: 75% | datums: 8 | train_tokens: 2658 | avg_gen_len: 242.8 | loss_mean: 0.0386 | loss_fn: importance_sampling
+Step  9 | reward: 1.000 | degenerate: 100% | datums: 0 | train_tokens: 0 | avg_gen_len: 261.3 | loss_mean: n/a | loss_fn: importance_sampling
+Saved weights name: grpo-sync-qwen35-4b-gsm8k-importance-sampling-steps10, path: trio://run_c73qbj52tzwf/sampler_weights/grpo-sync-qwen35-4b-gsm8k-importance-sampling-steps10
+https://swanlab.cn/@blackswan0931/agentic-rl-lab-grpo/runs/nqc1qkkk
+swanlab: Upload complete: 716 records
