@@ -165,6 +165,8 @@ SwanLab：https://swanlab.cn/@blackswan0931/agentic-rl-lab-search-r1/runs/witwlu
 
 ## 17. 实验归档与提交状态
 
+2026-12-07，按学习者“全部删除，实验就此收尾”的明确要求，通过已登录的 PyTRIO 官方 RestClient 删除了已核对的 7 个 run 下全部 19 个 checkpoint（含最终 sampler weights 和训练 state）。删除接口逐项成功，随后重新查询返回 total_count=0，清理对象合计 10,755,768,529 字节。本文和历史 manifest 中的 trio:// URI 仅用于追溯，已不能用于加载模型或续训；笔记、评测消息和指标保持归档。删除回执保存在课程证据目录的 checkpoint-cleanup-20261207.jsonl。
+
 实验和学习总结已完成，SwanLab 完整训练记录见第 12 节。归档整理包包含完整 Base/单步/final 评测消息、manifest、配对分析、训练完成核验和逐步指标；复现脚本说明见配套实验 README。本地独立复核已重算最终配对评测，并核对训练 manifest、20 行指标与既有最终验证报告一致；本地未包含 1,280 条训练原始 rollout，因此逐条 reward/advantage 核验依据既有远端验证报告，未在本地重跑。权重仅保存 URI，本次未验证远端权重内容或可访问性。
 
 尚未执行：固定证据 B 对照、多 seed、搜索预算 8 次消融。后续优先用人工确认充分的固定证据比较作答，再用新留出题集和多 seed 复核稳定性。
