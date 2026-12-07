@@ -1,0 +1,51 @@
+{
+  "source_commit": "4f801ceba56a3e82b22384a949b4d2f7ae302f36",
+  "dataset_revision": "aa2da0496c1b1a50a66af7acabdf09c07a0cb79e",
+  "splits": {
+    "train": {
+      "count": 169615,
+      "sha256": "a1656efb0c07311522bf3a4dd7f4ef940247a5e699e691d8d959d8038ccbd292",
+      "sources": {
+        "nq": 79168,
+        "hotpotqa": 90447
+      }
+    },
+    "dev": {
+      "count": 70,
+      "sha256": "f12ea967c177b59153c4f66b70822baee0be9953c35050149a60b6871871b236",
+      "sources": {
+        "2wikimultihopqa": 10,
+        "bamboogle": 10,
+        "hotpotqa": 10,
+        "musique": 10,
+        "nq": 10,
+        "popqa": 10,
+        "triviaqa": 10
+      }
+    },
+    "test": {
+      "count": 51713,
+      "sha256": "51570dad74f1ad1b305eff25ec99501de0b63c384f498426d177832f4f34f75c",
+      "sources": {
+        "nq": 3610,
+        "triviaqa": 11313,
+        "popqa": 14267,
+        "hotpotqa": 7405,
+        "2wikimultihopqa": 12576,
+        "musique": 2417,
+        "bamboogle": 125
+      }
+    }
+  },
+  "exact_normalized_question_overlap": {
+    "train_dev": 0,
+    "train_test": 10
+  },
+  "overlap_limit": "Exact lowercased whitespace-normalized string overlap only; not a semantic contamination audit.",
+  "package_versions": {
+    "pytrio": "0.2.10",
+    "swanlab": "0.10.4",
+    "transformers": "5.13.0",
+    "datasets": "5.0.0"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "base": {
+    "counts": {
+      "correct": 15,
+      "valid_format": 32,
+      "invalid_format": 38,
+      "invalid_at_search_cap": 37,
+      "correct_with_no_search": 1,
+      "final_tool_call": 37,
+      "tool_observations": 210,
+      "empty_tool_observations": 12,
+      "error_tool_observations": 0
+    },
+    "by_source": {
+      "2wikimultihopqa": {
+        "total": 10,
+        "correct": 0,
+        "format_valid": 0
+      },
+      "bamboogle": {
+        "total": 10,
+        "correct": 3,
+        "format_valid": 4
+      },
+      "hotpotqa": {
+        "total": 10,
+        "correct": 4,
+        "format_valid": 5
+      },
+      "musique": {
+        "total": 10,
+        "correct": 0,
+        "format_valid": 4
+      },
+      "nq": {
+        "total": 10,
+        "correct": 2,
+        "format_valid": 6
+      },
+      "popqa": {
+        "total": 10,
+        "correct": 2,
+        "format_valid": 6
+      },
+      "triviaqa": {
+        "total": 10,
+        "correct": 4,
+        "format_valid": 7
+      }
+    },
+    "metrics": {
+      "em/2wikimultihopqa": 0.0,
+      "em/bamboogle": 0.3,
+      "em/hotpotqa": 0.4,
+      "em/musique": 0.0,
+      "em/nq": 0.2,
+      "em/popqa": 0.2,
+      "em/triviaqa": 0.4,
+      "em/macro": 0.21428571428571427,
+      "format/rate": 0.45714285714285713,
+      "rollout/search_calls": 3.0,
+      "rollout/no_search_rate": 0.05714285714285714,
+      "rollout/turns": 4.0,
+      "search/success_rate": 1.0,
+      "search/timeout_rate": 0.0,
+      "search/429_rate": 0.0,
+      "search/error_rate": 0.0,
+      "search/latency": 0.7726000841884386,
+      "search/results": 2.7285714285714286
+    }
+  },
+  "checkpoint": {
+    "counts": {
+      "correct": 26,
+      "valid_format": 52,
+      "invalid_format": 18,
+      "invalid_at_search_cap": 18,
+      "correct_with_no_search": 0,
+      "final_tool_call": 18,
+      "tool_observations": 184,
+      "empty_tool_observations": 11,
+      "error_tool_observations": 0
+    },
+    "by_source": {
+      "2wikimultihopqa": {
+        "total": 10,
+        "correct": 4,
+        "format_valid": 7
+      },
+      "bamboogle": {
+        "total": 10,
+        "correct": 6,
+        "format_valid": 8
+      },
+      "hotpotqa": {
+        "total": 10,
+        "correct": 4,
+        "format_valid": 9
+      },
+      "musique": {
+        "total": 10,
+        "correct": 1,
+        "format_valid": 4
+      },
+      "nq": {
+        "total": 10,
+        "correct": 2,
+        "format_valid": 7
+      },
+      "popqa": {
+        "total": 10,
+        "correct": 3,
+        "format_valid": 8
+      },
+      "triviaqa": {
+        "total": 10,
+        "correct": 6,
+        "format_valid": 9
+      }
+    },
+    "metrics": {
+      "em/2wikimultihopqa": 0.4,
+      "em/bamboogle": 0.6,
+      "em/hotpotqa": 0.4,
+      "em/musique": 0.1,
+      "em/nq": 0.2,
+      "em/popqa": 0.3,
+      "em/triviaqa": 0.6,
+      "em/macro": 0.37142857142857144,
+      "format/rate": 0.7428571428571429,
+      "rollout/search_calls": 2.6285714285714286,
+      "rollout/no_search_rate": 0.0,
+      "rollout/turns": 3.6285714285714286,
+      "search/success_rate": 1.0,
+      "search/timeout_rate": 0.0,
+      "search/429_rate": 0.0,
+      "search/error_rate": 0.0,
+      "search/latency": 0.7121616312424126,
+      "search/results": 2.766304347826087
+    }
+  },
+  "paired_comparison": {
+    "improved_ids": [
+      "dev_6133",
+      "dev_4869",
+      "dev_5358",
+      "dev_7773",
+      "test_29",
+      "test_30",
+      "test_8",
+      "test_99",
+      "dev_692",
+      "test_7310",
+      "test_22",
+      "test_5800",
+      "test_6087"
+    ],
+    "regressed_ids": [
+      "test_97",
+      "test_12121"
+    ],
+    "net_correct_change": 11,
+    "mcnemar_exact_two_sided_p": 0.00738525390625,
+    "limitation": "Single run, 70 dev questions and changing online evidence; no stable generalization conclusion."
+  }
+}

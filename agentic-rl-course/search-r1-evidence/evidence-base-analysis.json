@@ -1,0 +1,253 @@
+{
+  "input": "search-r1-study/eval-base-wikipedia-70.jsonl",
+  "total_questions": 70,
+  "counts": {
+    "answer_mentioned_incorrect": 19,
+    "answer_mentioned_but_invalid_format": 11,
+    "trajectories_with_exact_repeated_query": 9,
+    "answer_mentioned_before_cap_but_invalid_format": 8,
+    "answer_not_mentioned_incorrect": 36,
+    "answer_mentioned_correct": 13,
+    "answer_not_mentioned_correct": 2
+  },
+  "cases": {
+    "answer_mentioned_incorrect": [
+      {
+        "id": "dev_2179",
+        "question": "Which film has the director who died earlier, Max And Helen or Held Einer Nacht?",
+        "references": [
+          "Held Einer Nacht",
+          "Held einer Nacht"
+        ],
+        "valid_format": false,
+        "search_calls": 4,
+        "queries": [
+          "Max And Helen film director",
+          "\"Max And Helen\" film director",
+          "\"Max And Helen\" film",
+          "\"Held Einer Nacht\" film director",
+          "Martin Fri\u010d death date"
+        ],
+        "final_text": "<tool_call>\n<function=search>\n<parameter=query>\nMartin Fri\u010d death date\n</parameter>\n</function>\n</tool_call>",
+        "first_literal_hit": {
+          "search_index": 4,
+          "matched_reference": "Held Einer Nacht",
+          "observation": "[1] Title: Hero for a Night\n    Content: Hero for a Night (German: Held einer Nacht) is a 1935 Czech-German comedy film directed by Martin Fri\u010d and starring Vlasta Burian, Betty Bird and Theo Lingen. It was shot at the Barrandov Studios in Prague. The film's sets were designed by the art director \u0160t\u011bp\u00e1n Kopeck\u00fd. A separate Czech-language version Hrdina jedn\u00e9 noci was also produced.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Hero_for_a_Night\n\n[2] Title: List of Czechoslovak films\n    Content: A list of films produced in the historical country of Czechoslovakia. As yet only work has been completed on 1898\u20131935. For films of the Czech Republic from 1991 onwards please see List of Czech Republic films.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/List_of_Czechoslovak_films\n\n[3] Title: Multiple-language version\n    Content: A multiple-language version film (often abbreviated to MLV) or foreign language version is a film, especially from the early talkie era, produced in several different languages for international markets. To offset the marketing restrictions of making sound films in only one language, it became common practice for American and European studios to produce foreign-language versions of their films using the same sets, crew, costumes, etc but often with different actors fluent in each language. The plot was sometimes adjusted with new or removed scenes and script alterations. The first foreign-language versions appeared in 1929 and largely replaced the International Sound Version method for many major releases. The most common languages used for these productions were English, Spanish, French and German.\nThe idea of whether these were different / recut versions of the same film or separate films in their own right is open to debate and interpretation by the viewer. Filming in different years could be used as the basis for this as clearly two versions of a film 10 years apart are considered separate films. However, The Tunnel was filmed three times (1933 Germany, 1933 France, 1935 England...\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Multiple-language_version"
+        }
+      },
+      {
+        "id": "dev_6748",
+        "question": "Who is younger, Jule Mallonee or Mim\u00ed Lazo?",
+        "references": [
+          "Mimi Lazo",
+          "Mim\u00ed Lazo"
+        ],
+        "valid_format": false,
+        "search_calls": 4,
+        "queries": [
+          "Jule Mallonee birth date",
+          "Mim\u00ed Lazo birth date",
+          "Mim\u00ed Lazo birth date",
+          "Mim\u00ed Lazo actress birth year",
+          "Jule Mallonee birth date"
+        ],
+        "final_text": "<tool_call>\n<function=search>\n<parameter=query>\nJule Mallonee birth date\n</parameter>\n</function>\n</tool_call>",
+        "first_literal_hit": {
+          "search_index": 2,
+          "matched_reference": "Mim\u00ed Lazo",
+          "observation": "[1] Title: Lasso (singer)\n    Content: Lasso (born Andr\u00e9s Vicente de Jes\u00fas Lazo Uslar on 18 February 1988), is a Venezuelan singer and composer, and the nephew of actress Mim\u00ed Lazo.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Lasso_(singer)\n\n[2] Title: Larry Poindexter\n    Content: Larry Poindexter (December 16, 1959 \u2013 November 18, 2026) was an American actor, casting director, producer, and singer. His acting career spanned almost five decades, best remembered for the 2003 film adaptation of the original series S.W.A.T., Days of Our Lives , and General Hospital.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Larry_Poindexter\n\n[3] Title: 1977 in film\n    Content: The year 1977 in film involved some significant events, with Star Wars becoming the highest-grossing movie of all-time and notably the releases of Close Encounters of the Third Kind and Annie Hall.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/1977_in_film"
+        }
+      }
+    ],
+    "answer_not_mentioned_incorrect": [
+      {
+        "id": "dev_4229",
+        "question": "Where was the place of death of the director of film The Ages Of Lulu?",
+        "references": [
+          "La Riera de Gaia",
+          "La Riera de Gai\u00e0"
+        ],
+        "valid_format": false,
+        "search_calls": 4,
+        "queries": [
+          "director of film The Ages Of Lulu",
+          "Bigas Luna place of death",
+          "Bigas Luna death place",
+          "Bigas Luna death location city",
+          "Bigas Luna Wikipedia death"
+        ],
+        "final_text": "<tool_call>\n<function=search>\n<parameter=query>\nBigas Luna Wikipedia death\n</parameter>\n</function>\n</tool_call>",
+        "first_literal_hit": null
+      },
+      {
+        "id": "dev_5469",
+        "question": "Who is Thomas Lloyd-Mostyn's paternal grandfather?",
+        "references": [
+          "Edward Lloyd, 1st Baron Mostyn"
+        ],
+        "valid_format": false,
+        "search_calls": 4,
+        "queries": [
+          "Thomas Lloyd-Mostyn paternal grandfather",
+          "Thomas Lloyd-Mostyn father",
+          "Edward Lloyd-Mostyn 2nd Baron Mostyn father",
+          "Edward Lloyd-Mostyn 2nd Baron Mostyn father",
+          "Edward Lloyd-Mostyn 2nd Baron Mostyn father name"
+        ],
+        "final_text": "<tool_call>\n<function=search>\n<parameter=query>\nEdward Lloyd-Mostyn 2nd Baron Mostyn father name\n</parameter>\n</function>\n</tool_call>",
+        "first_literal_hit": null
+      }
+    ],
+    "answer_mentioned_correct": [
+      {
+        "id": "test_25",
+        "question": "The husband of Lady Godiva was Earl of which Anglic kingdom?",
+        "references": [
+          "Mercia"
+        ],
+        "valid_format": true,
+        "search_calls": 1,
+        "queries": [
+          "Lady Godiva husband Earl of which kingdom"
+        ],
+        "final_text": "Answer: Mercia",
+        "first_literal_hit": {
+          "search_index": 1,
+          "matched_reference": "Mercia",
+          "observation": "[1] Title: Lady Godiva\n    Content: Lady Godiva (; died between 1066 and 1086), in Old English G\u014ddgifu, was a late Anglo-Saxon noblewoman who is relatively well documented as the wife of Leofric, Earl of Mercia, and a patron of various churches and monasteries.\nShe is mainly remembered for a legend dating back to at least the 13th century, in which she rode naked \u2013 covered only by her long hair \u2013 through the streets of Coventry to gain a remission of the oppressive taxation that her husband, Leofric, imposed on his tenants. The name \"Peeping Tom\" for a voyeur originates from later versions of this legend, in which a man named Thomas watched her ride and was struck blind or dead.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Lady_Godiva\n\n[2] Title: Leofric, Earl of Mercia\n    Content: Leofric (died 31 August or 30 September 1057) of Mercia founded monasteries at Coventry and Much Wenlock and was a very powerful earl under King Cnut and his successors. Leofric was the husband of Godgifu (upon whom the Lady Godiva legend is based).\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Leofric,_Earl_of_Mercia\n\n[3] Title: Coventry\n    Content: Coventry (  KOV-\u0259n-tree or rarely  KUV-) is a cathedral city and metropolitan borough in the West Midlands county, in England, on the River Sherbourne. Coventry had been a large settlement for centuries. Founded in the early Middle Ages, its city status was formally recognised in a charter of 1345. The city is governed by Coventry City Council, and the West Midlands Combined Authority.\nFormerly part of Warwickshire until 1451, and again from 1842 to 1974, Coventry had a population of 345,324 at the 2021 census, making it the tenth largest city in England and the 13th largest in the United Kingdom.\nIt is the second largest city in the West Midlands region, after Birmingham, from which it is separated by an area of green belt known as the Meriden Gap; and is the third largest in the wider Midlands after Birmingham and Leicester. The city is part of a larger conurbation known as the Coventry and Bedworth Urban Area, which in 2021 had a population of 389,603.\nCoventry is 19 miles (31 km) east-south-east of Birmingham, 24 miles (39 km) south-west of Leicester, 10 miles (16 km) north of Warwick and 94 miles (151 km) north-west of London. Coventry is also the most central city in England,...\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Coventry"
+        }
+      },
+      {
+        "id": "test_36",
+        "question": "What is the capital of the country where yoga originated?",
+        "references": [
+          "New Delhi"
+        ],
+        "valid_format": true,
+        "search_calls": 2,
+        "queries": [
+          "where did yoga originate country",
+          "capital of India"
+        ],
+        "final_text": "Yoga originated in India. The capital of India is New Delhi.\n\nAnswer: New Delhi",
+        "first_literal_hit": {
+          "search_index": 2,
+          "matched_reference": "New Delhi",
+          "observation": "[1] Title: National Capital Region (India)\n    Content: The National Capital Region (NCR; R\u0101\u1e63\u1e6dr\u012bya R\u0101jadh\u0101n\u012b K\u1e63etra) is a region centred on the city of Delhi, a special union territory of India that hosts the country's capital city New Delhi. It encompasses the entirety of Delhi and a number of adjacent districts from the states of Haryana, Uttar Pradesh, and Rajasthan, mostly being a large connected metropolitan area. The NCR and the associated National Capital Region Planning Board (NCRPB) were created in 1985 to plan the development of the region and to evolve \"harmonized policies for the control of land-uses and development of infrastructure\" in the region. Prominent cities of the NCR are New Delhi, Faridabad, Gurgaon, Noida, Ghaziabad and Greater Noida.\nThe NCR is a mixed, rural-urban region, with a population of over 46,069,000 and an urbanisation of 62.6 percent. There are also areas like the Aravalli ridge, forests, wildlife and bird sanctuaries. The Delhi Extended Urban Agglomeration, the inner part of the NCR, had an estimated GDP of $370 billion (measured in terms of GDP PPP) in 2015\u201316. Despite being a part of the NCR, the Government of India's think tank, NITI Aayog, listed the Nuh district of Haryana as the most underdeveloped...\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/National_Capital_Region_(India)\n\n[2] Title: List of capitals of India\n    Content: This is a list of locations which have served as capital cities in India. The current capital city is New Delhi, which replaced Calcutta in 1911.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/List_of_capitals_of_India\n\n[3] Title: Delhi\n    Content: Delhi, officially the National Capital Territory (NCT) of Delhi, is a megacity and a union territory of India containing New Delhi, the capital of India. Straddling the Yamuna river, but spread chiefly to the west, or beyond its right bank, Delhi shares borders with the state of Uttar Pradesh in the east and with the state of Haryana in the remaining directions. Delhi became a union territory on 1 November 1956 and the NCT in 1995. The NCT covers an area of 1,484 square kilometres (573 sq mi). According to the 2011 census, Delhi's city proper population was over 11 million, while the NCT's population was about 16.8 million.\nThe topography of the medieval fort Purana Qila on the banks of the river Yamuna matches the literary description of the citadel Indraprastha in the Sanskrit epic Mahabharata; however, excavations in the area have revealed no signs of an ancient built environment.\nFrom the early 13th century until the mid-19th century, Delhi was the capital of two major empires, the Delhi Sultanate and the Mughal Empire, which covered large parts of South Asia. All three UNESCO World Heritage Sites in the city, the Qutub Minar, Humayun's Tomb, and the Red Fort, belong to this period...\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Delhi"
+        }
+      }
+    ],
+    "answer_not_mentioned_correct": [
+      {
+        "id": "test_97",
+        "question": "When was the person who delivered the \"Quit India\" speech born?",
+        "references": [
+          "October 2, 1869"
+        ],
+        "valid_format": true,
+        "search_calls": 2,
+        "queries": [
+          "who delivered the Quit India speech",
+          "Mahatma Gandhi birth date"
+        ],
+        "final_text": "Answer: October 2, 1869",
+        "first_literal_hit": null
+      },
+      {
+        "id": "test_4020",
+        "question": "By what name is Siddhartha Gautama better known?",
+        "references": [
+          "Siddhattha Gotama",
+          "Buhda",
+          "Shakyamuni Gautama",
+          "The life of the Buddha",
+          "Gotama Buddha",
+          "Sakyamuni",
+          "Buddha and Vishnu",
+          "Shijiamounifo",
+          "Shakhyamuni",
+          "Sakayamuni",
+          "Shakamuni",
+          "The Budda",
+          "Siddh\u0101rtha Gautama",
+          "Buddha - God or Man",
+          "Buhhda",
+          "Thus-come-one",
+          "Budda",
+          "Ph\u1eadt",
+          "Siddhartha Gautam Buddha",
+          "The story of buddha",
+          "Buddah",
+          "\u015a\u0101kyamuni",
+          "Buddha Shakyamuni",
+          "Shakymuni Buddha",
+          "Siddhartha Gautama",
+          "Buddha",
+          "Shakyamuni Buddha",
+          "Recluse Gotama",
+          "BuddHa",
+          "Sidarta Guatema",
+          "Lord Buddha",
+          "Nepal buddha",
+          "Gautama",
+          "Enlightened One",
+          "Shijiamouni",
+          "\u092c\u0941\u0926\u094d\u0927",
+          "Gautama buddha",
+          "Gautam Buddha",
+          "Guatama",
+          "Enlightenment of Buddha",
+          "Birthplace of Gautama Buddha",
+          "Siddhartha Gotoma",
+          "Shaka Nyorai",
+          "Gautama Siddhartha",
+          "Sakyamuni Buddha",
+          "Enlightened one",
+          "The Enlightened One",
+          "Gautama Siddartha",
+          "Prince Siddhartha",
+          "Sage of the Shakyas",
+          "Shakyamuni",
+          "Siddartha Gautama",
+          "The Buddha",
+          "\u0411\u0443\u0434\u0430",
+          "Siddharta Gautama",
+          "Buddha, the Enlightened",
+          "Gautama Buddha",
+          "Shijia Mouni",
+          "Buddha Gautama",
+          "Thus-gone-one",
+          "Siddharta Guatama",
+          "Gotama buddha",
+          "Gowthama Buddha",
+          "Siddhartha gotama",
+          "Butsu",
+          "Buddha \u2013 God or Man",
+          "Siddhartha Gautam",
+          "Shri Buddha",
+          "Awakened One",
+          "\u015a\u0101kyamuni Buddha",
+          "Goutham",
+          "Siddhartha Buddha",
+          "Sage of the Sakyas",
+          "The Awakened One",
+          "Siddhartha Gutama",
+          "Sakhyamuni Buddha",
+          "Siddhartha Guatama",
+          "\u015aakyamuni Buddha"
+        ],
+        "valid_format": true,
+        "search_calls": 0,
+        "queries": [],
+        "final_text": "Answer: Buddha",
+        "first_literal_hit": null
+      }
+    ]
+  },
+  "method": "Normalize using upstream answer normalization; exact token-boundary reference-alias substring in tool evidence, excluding Source and URL lines. Queries include emitted calls even when budget rejects execution.",
+  "limitations": [
+    "Literal mention does not prove entailment, relevance, correctness, or use of evidence.",
+    "No mention does not prove evidence absence: aliases, paraphrases and multi-hop inference may suffice.",
+    "Common or short reference aliases can match incidentally; this is a triage proxy only."
+  ]
+}

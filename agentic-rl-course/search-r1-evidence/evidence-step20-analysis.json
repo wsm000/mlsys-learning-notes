@@ -1,0 +1,188 @@
+{
+  "input": "search-r1-study/eval-step20-wikipedia-70.jsonl",
+  "total_questions": 70,
+  "counts": {
+    "answer_mentioned_incorrect": 12,
+    "answer_mentioned_correct": 24,
+    "answer_not_mentioned_incorrect": 32,
+    "trajectories_with_exact_repeated_query": 3,
+    "answer_not_mentioned_correct": 2,
+    "answer_mentioned_but_invalid_format": 1
+  },
+  "cases": {
+    "answer_mentioned_incorrect": [
+      {
+        "id": "dev_2179",
+        "question": "Which film has the director who died earlier, Max And Helen or Held Einer Nacht?",
+        "references": [
+          "Held Einer Nacht",
+          "Held einer Nacht"
+        ],
+        "valid_format": true,
+        "search_calls": 4,
+        "queries": [
+          "Max And Helen film director",
+          "\"Held Einer Nacht\" film director",
+          "Martin Fri\u010d death date",
+          "\"Martin Fri\u010d\" director death"
+        ],
+        "final_text": "Answer: Max And Helen",
+        "first_literal_hit": {
+          "search_index": 2,
+          "matched_reference": "Held Einer Nacht",
+          "observation": "[1] Title: Hero for a Night\n    Content: Hero for a Night (German: Held einer Nacht) is a 1935 Czech-German comedy film directed by Martin Fri\u010d and starring Vlasta Burian, Betty Bird and Theo Lingen. It was shot at the Barrandov Studios in Prague. The film's sets were designed by the art director \u0160t\u011bp\u00e1n Kopeck\u00fd. A separate Czech-language version Hrdina jedn\u00e9 noci was also produced.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Hero_for_a_Night\n\n[2] Title: List of Czechoslovak films\n    Content: A list of films produced in the historical country of Czechoslovakia. As yet only work has been completed on 1898\u20131935. For films of the Czech Republic from 1991 onwards please see List of Czech Republic films.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/List_of_Czechoslovak_films\n\n[3] Title: Multiple-language version\n    Content: A multiple-language version film (often abbreviated to MLV) or foreign language version is a film, especially from the early talkie era, produced in several different languages for international markets. To offset the marketing restrictions of making sound films in only one language, it became common practice for American and European studios to produce foreign-language versions of their films using the same sets, crew, costumes, etc but often with different actors fluent in each language. The plot was sometimes adjusted with new or removed scenes and script alterations. The first foreign-language versions appeared in 1929 and largely replaced the International Sound Version method for many major releases. The most common languages used for these productions were English, Spanish, French and German.\nThe idea of whether these were different / recut versions of the same film or separate films in their own right is open to debate and interpretation by the viewer. Filming in different years could be used as the basis for this as clearly two versions of a film 10 years apart are considered separate films. However, The Tunnel was filmed three times (1933 Germany, 1933 France, 1935 England...\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Multiple-language_version"
+        }
+      },
+      {
+        "id": "dev_6748",
+        "question": "Who is younger, Jule Mallonee or Mim\u00ed Lazo?",
+        "references": [
+          "Mimi Lazo",
+          "Mim\u00ed Lazo"
+        ],
+        "valid_format": true,
+        "search_calls": 4,
+        "queries": [
+          "Jule Mallonee birthdate",
+          "Mim\u00ed Lazo birthdate",
+          "Jule Mallonee",
+          "Mim\u00ed Lazo"
+        ],
+        "final_text": "Answer: Jule Mallonee",
+        "first_literal_hit": {
+          "search_index": 4,
+          "matched_reference": "Mim\u00ed Lazo",
+          "observation": "[1] Title: Mim\u00ed Lazo\n    Content: Ana Mar\u00eda Lazo, commonly known as Mim\u00ed Lazo, (born November 23, 1958, in Caracas) is a Venezuelan film, television and theatrical actress and producer. Her most notable role was in the 1996 monologue El Aplauso Va Por Dentro in which she toured all throughout South America and Europe.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Mim%C3%AD_Lazo\n\n[2] Title: Lasso (singer)\n    Content: Lasso (born Andr\u00e9s Vicente de Jes\u00fas Lazo Uslar on 18 February 1988), is a Venezuelan singer and composer, and the nephew of actress Mim\u00ed Lazo.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Lasso_(singer)\n\n[3] Title: Mimi (given name)\n    Content: Mimi is a feminine given name and a shorter form (hypocorism) of the given names Michelle, Miriam, Mar\u00eda, Mercy or Mary.\n\nMimi Aguglia (1884\u20131970), Italian actress\nMimi Ajzenstadt (born 1956), Israeli criminologist; President of the Open University of Israel\nMim\u00ed Ard\u00fa (born 1956), Argentine actress\nMimi Benzell (1924\u20131970), American soprano\nMimi Berdal (born 1959), Norwegian lawyer and businessperson\nMaria Francisca Bia (1809\u20131889), Dutch actress called Mimi\nMimi Cazort (1930\u20132014), Canadian gallery curator and author\nMimi Chakib (1913\u20131983), Egyptian actress\nMimi Chakraborty (born 1989), Bengali film and television actress\nMimi Choi, Macau-born Canadian makeup artist\nMimi Coertse (1932\u20132026), South African operatic soprano\nMimi Dietrich, American quilter and writer\nMimi Fari\u00f1a (1945\u20132001), American singer-songwriter, sister of Joan Baez\nMimi Fawaz, Nigerian-Lebanese journalist\nMimi Fox, American jazz guitarist\nMimi Freedman, American documentary filmmaker\nMimi Frellsen (1830\u20131914), Norwegian photographer\nMimi Gardner Gates (born 1943), American art historian\nMimi Gianopulos, American actress\nMimi Gibson (born 1948), American former child actress\nMimi Goese, American musician, former...\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Mimi_(given_name)"
+        }
+      }
+    ],
+    "answer_mentioned_correct": [
+      {
+        "id": "dev_6133",
+        "question": "Who is Sophie Of France (1786-1787)'s maternal grandfather?",
+        "references": [
+          "Francis I, Holy Roman Emperor",
+          "Holy Roman Emperor Francis Stephen",
+          "Holy Roman Emperor Franz Stephan",
+          "Emperor of Germany Franz I",
+          "Franz Anton Stephan von Lothringen-Bar",
+          "empereur germanique Fran\u00e7ois I",
+          "Holy Roman Emperor Francis I",
+          "Holy Roman Emperor Franz I. Stephan",
+          "Franz Stephan von Lothringen",
+          "imperatore del Sacro romano impero Franz I",
+          "Kaiser Franz I. Heiliges R\u00f6misches Reich"
+        ],
+        "valid_format": true,
+        "search_calls": 2,
+        "queries": [
+          "Sophie of France 1786-1787 mother",
+          "Sophie of France 1786 1787 daughter"
+        ],
+        "final_text": "Answer: Francis I, Holy Roman Emperor",
+        "first_literal_hit": {
+          "search_index": 1,
+          "matched_reference": "Francis I, Holy Roman Emperor",
+          "observation": "[1] Title: Marie Antoinette\n    Content: Marie Antoinette (2 November 1755 \u2013 16 October 1793) was the last queen of France before the abolition of the monarchy during the French Revolution. She served from 1774 to 1792, as the wife of King Louis XVI.\nMarie was born in Vienna as an archduchess of the House of Habsburg-Lorraine. She was the youngest daughter of Maria Theresa and Francis I, Holy Roman Emperor. In 1769, Marie Antoinette was betrothed to Louis-Auguste, Dauphin of France, in order to strengthen the Franco-Austrian alliance. The two were married in 1770, thus making Marie Antoinette dauphine of France at the age of fourteen. In 1774, Louis-Auguste inherited the French throne as Louis XVI, becoming king of France, and Marie Antoinette queen consort. \nAs queen, Marie Antoinette became increasingly a target of criticism by opponents of the domestic and foreign policies of Louis XVI and those opposed to the monarchy in general. The French libelles accused her of being profligate, promiscuous, having illegitimate children, and harboring sympathies for France's perceived enemies, including her native Austria. She was falsely accused of defrauding the Crown's jewelers in the Affair of the Diamond Necklace, but the accusations...\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Marie_Antoinette\n\n[2] Title: Louis XVI\n    Content: Louis XVI (Louis-Auguste; French: [lwi s\u025b\u02d0z]; 23 August 1754 \u2013 21 January 1793) was the last king of France before the fall of the monarchy during the French Revolution. The son of Louis, Dauphin of France (son and heir apparent of King Louis XV), and Maria Josepha of Saxony, Louis became the new Dauphin when his father died in 1765. In 1770, he married Austrian Archduchess Marie Antoinette. He became King of France and Navarre on his paternal grandfather's death on 10 May 1774, and reigned until the abolition of the monarchy on 21 September 1792. From 1791 onwards, he used the style of king of the French.\nThe first part of Louis XVI's reign was marked by attempts to reform the French government in accordance with Enlightenment ideas. These included efforts to increase tolerance toward non-Catholics as well as abolishing the death penalty for deserters. The French nobility reacted to the proposed reforms with hostility, and successfully opposed their implementation. Louis implemented deregulation of the grain market, advocated by his economic liberal minister Turgot, but it resulted in an increase in bread prices. In periods of bad harvests, it led to food scarcity which, during a particularly...\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Louis_XVI\n\n[3] Title: Marie Th\u00e9r\u00e8se of France\n    Content: Marie-Th\u00e9r\u00e8se (Marie-Th\u00e9r\u00e8se Charlotte; 19 December 1778 \u2013 19 October 1851) was the eldest child of King Louis XVI and Queen Marie Antoinette of France, and their only child to reach adulthood. In 1799, she married her cousin Louis Antoine, Duke of Angoul\u00eame, the eldest son of Charles X of France, henceforth becoming the Duchess of Angoul\u00eame. She was the only member of her immediate family to survive the French Revolution.\nShe became Dauphine of France upon the accession of her uncle and father-in-law, Charles X, to the French throne in 1824. On 2 August 1830, after the July Revolution, both Charles X and her husband signed an instrument of abdication 20 minutes apart. Some popular sources identify her to be a short-reigning Queen of France in the 20-minute interval between the signatures, but scholarly sources generally consider this to be a myth. She is, however, the undisputed legitimate Queen of France from 1836 to 1844 according to the Legitimists.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Marie_Th%C3%A9r%C3%A8se_of_France"
+        }
+      },
+      {
+        "id": "dev_4869",
+        "question": "Who is the maternal grandfather of Claudia Antonia?",
+        "references": [
+          "Sextus Aelius Catus"
+        ],
+        "valid_format": true,
+        "search_calls": 4,
+        "queries": [
+          "Claudia Antonia maternal grandfather",
+          "\"Claudia Antonia\" mother",
+          "\"Claudia Antonia\" mother Aelia Paetina",
+          "\"Sextus Aelius Catus\" father"
+        ],
+        "final_text": "Answer: Sextus Aelius Catus",
+        "first_literal_hit": {
+          "search_index": 3,
+          "matched_reference": "Sextus Aelius Catus",
+          "observation": "[1] Title: Aelia Paetina\n    Content: Aelia Paetina or Paetina (fl.\u2009early 1st century AD) was the second wife of the Roman Emperor Claudius. Her biological father was a consul of 4 AD, Sextus Aelius Catus, while her mother is unknown.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Aelia_Paetina\n\n[2] Title: Claudia Antonia\n    Content: Claudia Antonia (Classical Latin: ANTONIA\u2022CLAUDII\u2022CAESARIS\u2022FILIA) (c. AD 30\u2013AD 66) was the daughter and oldest surviving child of the Roman Emperor Claudius and the only child of his second wife Aelia Paetina. Antonia was a great great-niece of the Emperor Augustus, great-niece of the Emperor Tiberius, first cousin of the Emperor Caligula, half-sister to Claudia Octavia and Britannicus (her father's children by his third marriage to Valeria Messalina), and cousin, stepsister and sister-in-law of the Emperor Nero.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Claudia_Antonia\n\n[3] Title: Julio-Claudian family tree\n    Content: Around the start of the Common Era, the family trees of the gens Julia and the gens Claudia became intertwined into the Julio-Claudian family tree as a result of marriages and adoptions. Augustus, born Gaius Octavius and named primary heir of his grand-uncle Julius Caesar, would become the first Roman emperor and also the founder of the reigning Julio-Claudian dynasty in Rome.\n    Source: Wikipedia\n    URL: https://en.wikipedia.org/wiki/Julio-Claudian_family_tree"
+        }
+      }
+    ],
+    "answer_not_mentioned_incorrect": [
+      {
+        "id": "dev_4229",
+        "question": "Where was the place of death of the director of film The Ages Of Lulu?",
+        "references": [
+          "La Riera de Gaia",
+          "La Riera de Gai\u00e0"
+        ],
+        "valid_format": false,
+        "search_calls": 4,
+        "queries": [
+          "The Ages Of Lulu director",
+          "Bigas Luna place of death",
+          "Bigas Luna death location",
+          "Bigas Luna died",
+          "Bigas Luna death place hospital"
+        ],
+        "final_text": "<tool_call>\n<function=search>\n<parameter=query>\nBigas Luna death place hospital\n</parameter>\n</function>\n</tool_call>",
+        "first_literal_hit": null
+      },
+      {
+        "id": "dev_5469",
+        "question": "Who is Thomas Lloyd-Mostyn's paternal grandfather?",
+        "references": [
+          "Edward Lloyd, 1st Baron Mostyn"
+        ],
+        "valid_format": false,
+        "search_calls": 4,
+        "queries": [
+          "Thomas Lloyd-Mostyn paternal grandfather",
+          "\"Thomas Lloyd-Mostyn\"",
+          "\"Edward Lloyd-Mostyn, 2nd Baron Mostyn\" father",
+          "\"Edward Lloyd-Mostyn, 2nd Baron Mostyn\" father",
+          "\"Edward Lloyd-Mostyn, 2nd Baron Mostyn\" father"
+        ],
+        "final_text": "<tool_call>\n<function=search>\n<parameter=query>\n\"Edward Lloyd-Mostyn, 2nd Baron Mostyn\" father\n</parameter>\n</function>\n</tool_call>",
+        "first_literal_hit": null
+      }
+    ],
+    "answer_not_mentioned_correct": [
+      {
+        "id": "test_29",
+        "question": "The main actor of Indiana Jones is a licensed what?",
+        "references": [
+          "pilot"
+        ],
+        "valid_format": true,
+        "search_calls": 1,
+        "queries": [
+          "Indiana Jones main actor licensed what"
+        ],
+        "final_text": "Answer: pilot",
+        "first_literal_hit": null
+      },
+      {
+        "id": "test_8",
+        "question": "Can people who have celiac eat camel meat?",
+        "references": [
+          "Yes"
+        ],
+        "valid_format": true,
+        "search_calls": 2,
+        "queries": [
+          "celiac disease camel meat safe",
+          "camel meat gluten free celiac"
+        ],
+        "final_text": "Answer: Yes",
+        "first_literal_hit": null
+      }
+    ]
+  },
+  "method": "Normalize using upstream answer normalization; exact token-boundary reference-alias substring in tool evidence, excluding Source and URL lines. Queries include emitted calls even when budget rejects execution.",
+  "limitations": [
+    "Literal mention does not prove entailment, relevance, correctness, or use of evidence.",
+    "No mention does not prove evidence absence: aliases, paraphrases and multi-hop inference may suffice.",
+    "Common or short reference aliases can match incidentally; this is a triage proxy only."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "label": "step20-wikipedia-70",
+  "source_commit": "4f801ceba56a3e82b22384a949b4d2f7ae302f36",
+  "args": {
+    "limit": 0,
+    "batch_size": 8,
+    "base_model": "Qwen/Qwen3.5-4B",
+    "model_path": "trio://run_buwbr8eff4no/sampler_weights/search-r1-study-wikipedia20-20261207-final-weights",
+    "output": "/home/simin/search-r1-study-20261207/eval-step20-wikipedia-70.jsonl",
+    "max_search_calls": 4,
+    "search_backend": "wikipedia",
+    "search_concurrency": 2,
+    "search_count": 3,
+    "search_timeout": 15.0,
+    "max_assistant_turns": 6,
+    "max_trajectory_tokens": 8192,
+    "max_assistant_tokens": 1024,
+    "max_tool_response_tokens": 1024,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42
+  },
+  "data_sha256": "f12ea967c177b59153c4f66b70822baee0be9953c35050149a60b6871871b236",
+  "source_sha256": {
+    "eval.py": "c4a22c743eac9907e5e9392131462c9be50af48027b0fd5db9cb71a318f5f7f9",
+    "rollout.py": "06b53b544bb44e3e574ccc04036228d41850d4478983734c0d74badc6b1eb78c",
+    "protocol.py": "08c31f008d1ae927f34bee88ca8721e05e04094ec9f906bd2c061dfa42b8a255",
+    "search.py": "ed85cbf7fe5074f3886477d33f54ec1d79897d5332cb17838e1e8f6e217754aa",
+    "reward.py": "34f926f95ffd5c19ddaf9bec6dea9b3de7095ce0117b56541005b7a41e6580ce"
+  },
+  "packages": {
+    "pytrio": "0.2.10",
+    "swanlab": "0.10.4",
+    "transformers": "5.13.0"
+  },
+  "python": "3.13.13",
+  "started_unix": 1796645443.3098228,
+  "limitation": "Online evidence may vary; bottom model/tokenizer immutable revision not established.",
+  "finished_unix": 1796645582.6315694,
+  "elapsed_seconds": 139.3217465877533,
+  "output_sha256": "830d768c1002fc70d6a700e553752c29c3aeddaf8e7686b5310a66f567dac980",
+  "completed": true
+}

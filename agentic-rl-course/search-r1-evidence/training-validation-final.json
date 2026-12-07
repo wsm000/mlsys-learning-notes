@@ -1,0 +1,211 @@
+{
+  "completed": true,
+  "verified_steps": 20,
+  "total_trajectories": 1280,
+  "total_groups": 160,
+  "degenerate_groups": 45,
+  "steps": [
+    {
+      "step": 1,
+      "correct_rate": 0.21875,
+      "format_rate": 0.578125,
+      "mean_search_calls": 2.734375,
+      "degenerate_groups": 2,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 159.28445388562977
+    },
+    {
+      "step": 2,
+      "correct_rate": 0.078125,
+      "format_rate": 0.625,
+      "mean_search_calls": 2.359375,
+      "degenerate_groups": 1,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 112.0746469348669
+    },
+    {
+      "step": 3,
+      "correct_rate": 0.234375,
+      "format_rate": 0.8125,
+      "mean_search_calls": 0.765625,
+      "degenerate_groups": 0,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 89.22091116756201
+    },
+    {
+      "step": 4,
+      "correct_rate": 0.296875,
+      "format_rate": 0.640625,
+      "mean_search_calls": 2.34375,
+      "degenerate_groups": 0,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 153.88745990209281
+    },
+    {
+      "step": 5,
+      "correct_rate": 0.421875,
+      "format_rate": 0.6875,
+      "mean_search_calls": 2.09375,
+      "degenerate_groups": 1,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 123.73828756436706
+    },
+    {
+      "step": 6,
+      "correct_rate": 0.09375,
+      "format_rate": 0.578125,
+      "mean_search_calls": 2.75,
+      "degenerate_groups": 2,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 147.8707184009254
+    },
+    {
+      "step": 7,
+      "correct_rate": 0.3125,
+      "format_rate": 0.671875,
+      "mean_search_calls": 2.125,
+      "degenerate_groups": 1,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 127.26214397698641
+    },
+    {
+      "step": 8,
+      "correct_rate": 0.0625,
+      "format_rate": 0.53125,
+      "mean_search_calls": 2.703125,
+      "degenerate_groups": 4,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 140.41562095284462
+    },
+    {
+      "step": 9,
+      "correct_rate": 0.40625,
+      "format_rate": 0.84375,
+      "mean_search_calls": 1.640625,
+      "degenerate_groups": 2,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 93.72592618316412
+    },
+    {
+      "step": 10,
+      "correct_rate": 0.5,
+      "format_rate": 0.78125,
+      "mean_search_calls": 2.203125,
+      "degenerate_groups": 2,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 116.75981134176254
+    },
+    {
+      "step": 11,
+      "correct_rate": 0.28125,
+      "format_rate": 0.6875,
+      "mean_search_calls": 2.5625,
+      "degenerate_groups": 3,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 134.16256822273135
+    },
+    {
+      "step": 12,
+      "correct_rate": 0.390625,
+      "format_rate": 0.5625,
+      "mean_search_calls": 3.234375,
+      "degenerate_groups": 2,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 139.74794981256127
+    },
+    {
+      "step": 13,
+      "correct_rate": 0.328125,
+      "format_rate": 0.71875,
+      "mean_search_calls": 2.84375,
+      "degenerate_groups": 4,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 149.39975944906473
+    },
+    {
+      "step": 14,
+      "correct_rate": 0.171875,
+      "format_rate": 0.59375,
+      "mean_search_calls": 2.671875,
+      "degenerate_groups": 3,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 144.5421678815037
+    },
+    {
+      "step": 15,
+      "correct_rate": 0.484375,
+      "format_rate": 0.75,
+      "mean_search_calls": 2.4375,
+      "degenerate_groups": 4,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 149.02813946269453
+    },
+    {
+      "step": 16,
+      "correct_rate": 0.3125,
+      "format_rate": 0.5,
+      "mean_search_calls": 3.109375,
+      "degenerate_groups": 2,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 140.33970311656594
+    },
+    {
+      "step": 17,
+      "correct_rate": 0.578125,
+      "format_rate": 0.765625,
+      "mean_search_calls": 2.359375,
+      "degenerate_groups": 1,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 110.2647986933589
+    },
+    {
+      "step": 18,
+      "correct_rate": 0.5625,
+      "format_rate": 0.890625,
+      "mean_search_calls": 2.3125,
+      "degenerate_groups": 4,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 108.90654358454049
+    },
+    {
+      "step": 19,
+      "correct_rate": 0.453125,
+      "format_rate": 0.6875,
+      "mean_search_calls": 2.375,
+      "degenerate_groups": 3,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 98.36093280464411
+    },
+    {
+      "step": 20,
+      "correct_rate": 0.234375,
+      "format_rate": 0.765625,
+      "mean_search_calls": 2.09375,
+      "degenerate_groups": 4,
+      "search_success_rate": 1.0,
+      "update_skipped": false,
+      "step_seconds": 102.96898848563433
+    }
+  ],
+  "optimizer_updates": 20,
+  "warning": "Training rollout rates on changing questions are not held-out evaluation scores."
+}

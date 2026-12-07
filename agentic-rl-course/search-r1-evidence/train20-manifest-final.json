@@ -1,0 +1,81 @@
+{
+  "source_commit": "4f801ceba56a3e82b22384a949b4d2f7ae302f36",
+  "args": {
+    "max_steps": 20,
+    "data": "/home/simin/search-r1-study-20261207/experiments/search-r1/datasets/train.jsonl",
+    "max_train_samples": 0,
+    "base_model": "Qwen/Qwen3.5-4B",
+    "resume_state": null,
+    "lora_rank": 32,
+    "questions_per_batch": 8,
+    "group_size": 8,
+    "max_search_calls": 4,
+    "search_backend": "wikipedia",
+    "search_concurrency": 2,
+    "search_count": 3,
+    "search_timeout": 15.0,
+    "max_assistant_turns": 6,
+    "max_trajectory_tokens": 8192,
+    "max_assistant_tokens": 1024,
+    "max_tool_response_tokens": 1024,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "learning_rate": 4e-05,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "save_every": 5,
+    "seed": 42,
+    "run_name": "search-r1-study-wikipedia20-20261207",
+    "swanlab_project": "agentic-rl-lab-search-r1",
+    "swanlab_mode": "online"
+  },
+  "data_sha256": "a1656efb0c07311522bf3a4dd7f4ef940247a5e699e691d8d959d8038ccbd292",
+  "source_sha256": {
+    "train.py": "79d5abffcac930013a534029137f7a216869604cdf544be79b8446d0744fd21b",
+    "rollout.py": "06b53b544bb44e3e574ccc04036228d41850d4478983734c0d74badc6b1eb78c",
+    "search.py": "ed85cbf7fe5074f3886477d33f54ec1d79897d5332cb17838e1e8f6e217754aa",
+    "protocol.py": "08c31f008d1ae927f34bee88ca8721e05e04094ec9f906bd2c061dfa42b8a255",
+    "reward.py": "34f926f95ffd5c19ddaf9bec6dea9b3de7095ce0117b56541005b7a41e6580ce"
+  },
+  "packages": {
+    "pytrio": "0.2.10",
+    "swanlab": "0.10.4",
+    "transformers": "5.13.0"
+  },
+  "started_unix": 1796642886.4533942,
+  "checkpoints": [
+    {
+      "name": "search-r1-study-wikipedia20-20261207-step-5",
+      "state": "trio://run_buwbr8eff4no/weights/search-r1-study-wikipedia20-20261207-step-5-state",
+      "weights": "trio://run_buwbr8eff4no/sampler_weights/search-r1-study-wikipedia20-20261207-step-5-weights",
+      "time_unix": 1796643530.9481719
+    },
+    {
+      "name": "search-r1-study-wikipedia20-20261207-step-10",
+      "state": "trio://run_buwbr8eff4no/weights/search-r1-study-wikipedia20-20261207-step-10-state",
+      "weights": "trio://run_buwbr8eff4no/sampler_weights/search-r1-study-wikipedia20-20261207-step-10-weights",
+      "time_unix": 1796644156.9868624
+    },
+    {
+      "name": "search-r1-study-wikipedia20-20261207-step-15",
+      "state": "trio://run_buwbr8eff4no/weights/search-r1-study-wikipedia20-20261207-step-15-state",
+      "weights": "trio://run_buwbr8eff4no/sampler_weights/search-r1-study-wikipedia20-20261207-step-15-weights",
+      "time_unix": 1796644873.874024
+    },
+    {
+      "name": "search-r1-study-wikipedia20-20261207-step-20",
+      "state": "trio://run_buwbr8eff4no/weights/search-r1-study-wikipedia20-20261207-step-20-state",
+      "weights": "trio://run_buwbr8eff4no/sampler_weights/search-r1-study-wikipedia20-20261207-step-20-weights",
+      "time_unix": 1796645434.72117
+    },
+    {
+      "name": "search-r1-study-wikipedia20-20261207-final",
+      "state": "trio://run_buwbr8eff4no/weights/search-r1-study-wikipedia20-20261207-final-state",
+      "weights": "trio://run_buwbr8eff4no/sampler_weights/search-r1-study-wikipedia20-20261207-final-weights",
+      "time_unix": 1796645440.5927393
+    }
+  ],
+  "completed": true,
+  "finished_unix": 1796645442.0185165,
+  "rollout_steps_saved": 20
+}
