@@ -1,0 +1,48 @@
+{
+  "task": "kv_cache_block_footprint_probe",
+  "evidence_level": "synthetic_gpu_block_probe",
+  "runtime": {
+    "device": "NVIDIA GeForce RTX 4090 D",
+    "gpu_memory_gb": 23.53,
+    "torch": "2.9.1+cu128",
+    "torch_cuda": "12.8",
+    "native_bf16_supported": true
+  },
+  "config": {
+    "block_shape": [
+      2,
+      128,
+      8,
+      64
+    ],
+    "bytes_per_block_theoretical": 262144,
+    "total_bytes_theoretical": 4194304,
+    "block_count": 16,
+    "dtype": "float16",
+    "repeats": 3
+  },
+  "runs": [
+    {
+      "repeat": 0,
+      "allocation_ms": 98.771,
+      "peak_memory_mb": 4.0,
+      "block_count": 16
+    },
+    {
+      "repeat": 1,
+      "allocation_ms": 0.232,
+      "peak_memory_mb": 4.0,
+      "block_count": 16
+    },
+    {
+      "repeat": 2,
+      "allocation_ms": 0.216,
+      "peak_memory_mb": 4.0,
+      "block_count": 16
+    }
+  ],
+  "decision": {
+    "decision": "measure",
+    "reason": "仅观察代表性 KV block 的显存占用，不代表真实 backend 调度结论。"
+  }
+}
